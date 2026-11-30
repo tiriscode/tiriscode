@@ -1,0 +1,21 @@
+{
+  "name": "tiriscode",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare:pages": "node deploy/prepare-pages.mjs",
+    "deploy:pages": "node deploy/deploy-pages.mjs",
+    "deploy:worker": "node deploy/deploy-worker.mjs",
+    "deploy": "npm run deploy:worker && npm run deploy:pages",
+    "preview": "npm run prepare:pages && wrangler pages dev .deploy/site --functions functions"
+  },
+  "devDependencies": {
+    "wrangler": "4.110.0"
+  },
+  "cloudflare": {
+    "pagesProjectName": "tiriscode",
+    "dhametPublicPath": "/dhamet",
+    "dhametWorkerRoute": "tiriscode.com/dhamet/api/*"
+  },
+  "dhametBuild": "computer-pvs-2.13.38-analytics-v19"
+}
