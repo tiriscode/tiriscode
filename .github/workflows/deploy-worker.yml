@@ -102,8 +102,6 @@ jobs:
                   pages=true
                   ;;
               esac
-              # The game pages and the shared rules and sync code are what a player
-              # runs: they are tested in a real browser before anything is deployed.
               case "$changed" in
                 dhamet/site/*|dhamet/shared/*|dhamet/tests/*)
                   ui=true
@@ -132,12 +130,9 @@ jobs:
         with:
           node-version: 22
 
-      # Refuses a deploy that would leave the stored results out of reach of the new Worker
-      # (renamed Worker, class, binding or D1 database, rewritten migration history).
       - name: Check the stored-data contract
         run: node dhamet/worker/storage-contract.mjs
 
-      # Static checks, rules engine, Worker and Durable Object tests.
       - name: Run Dhamet tests
         run: node dhamet/tests/run-all.mjs --only=lint,engine,worker
 
@@ -156,8 +151,6 @@ jobs:
         with:
           node-version: 22
 
-      # Playwright drives the Chrome that ships with the runner; it is not a
-      # dependency of the repository.
       - name: Install Playwright
         run: npm install --no-save playwright
 

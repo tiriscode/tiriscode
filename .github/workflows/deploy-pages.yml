@@ -1,4 +1,4 @@
-name: Deploy OuglSoft Pages Manually
+name: Deploy TirisCode Pages Manually
 
 on:
   workflow_dispatch:

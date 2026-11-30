@@ -1,8 +1,5 @@
 name: Export Dhamet Results
 
-# Takes a copy of every player's results, points and ranking out of Cloudflare and keeps it as a file
-# of this run. Run it by hand (Actions > Export Dhamet Results > Run workflow), then download the file from
-# the run page and keep it on your own device: the daily cleanup keeps only the latest run of each workflow.
 on:
   workflow_dispatch:
     inputs:
@@ -24,7 +21,7 @@ jobs:
     timeout-minutes: 10
     env:
       DHAMET_BACKUP_CONTROL_SECRET: ${{ secrets.DHAMET_BACKUP_CONTROL_SECRET }}
-      DHAMET_API_BASE: ${{ vars.DHAMET_API_BASE || 'https://ouglsoft.com/dhamet/api' }}
+      DHAMET_API_BASE: ${{ vars.DHAMET_API_BASE || 'https://tiriscode.com/dhamet/api' }}
       INCLUDE_RAW: ${{ inputs.include_raw }}
     steps:
       - name: Check the secret is set

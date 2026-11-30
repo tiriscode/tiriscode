@@ -1,10 +1,5 @@
 name: Restore Dhamet Results
 
-# Puts a copy made by "Export Dhamet Results" back. It only adds: a player is never removed, and a player
-# already stored is replaced only by a copy that holds more games (or the same games and a newer change).
-# 1. Upload the exported file to the repository as dhamet/restore/dhamet-stats-export.json
-#    (it holds player data: delete it after use).
-# 2. Run this workflow with "apply" unticked and read the report, then run it again with "apply" ticked.
 on:
   workflow_dispatch:
     inputs:
@@ -26,7 +21,7 @@ jobs:
     timeout-minutes: 10
     env:
       DHAMET_BACKUP_CONTROL_SECRET: ${{ secrets.DHAMET_BACKUP_CONTROL_SECRET }}
-      DHAMET_API_BASE: ${{ vars.DHAMET_API_BASE || 'https://ouglsoft.com/dhamet/api' }}
+      DHAMET_API_BASE: ${{ vars.DHAMET_API_BASE || 'https://tiriscode.com/dhamet/api' }}
       APPLY: ${{ inputs.apply }}
     steps:
       - name: Checkout repository
