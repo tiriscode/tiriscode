@@ -1,0 +1,108 @@
+name: Clean Dhamet D1
+
+on:
+  schedule:
+    - cron: "23 2 * * *"
+  workflow_dispatch:
+    inputs:
+      clean_actions_history:
+        description: "Also delete older Actions runs (the daily schedule always does)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dhamet-d1-cleanup
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install deployment dependency
+        run: npm ci
+
+      - name: Apply pending D1 migrations
+        run: npx wrangler d1 migrations apply dhamet2_test --remote --config dhamet/worker/wrangler.toml
+
+      - name: Count expired rows before cleanup
+        run: |
+          npx wrangler d1 execute dhamet2_test --remote --config dhamet/worker/wrangler.toml --command "SELECT (SELECT COUNT(*) FROM sessions WHERE expires_at <= CAST(strftime('%s','now') AS INTEGER)) AS expired_sessions, (SELECT COUNT(*) FROM password_reset_tokens WHERE expires_at <= CAST(strftime('%s','now') AS INTEGER) OR used_at IS NOT NULL) AS spent_reset_tokens, (SELECT COUNT(*) FROM oauth_states WHERE expires_at <= CAST(strftime('%s','now') AS INTEGER) OR used_at IS NOT NULL) AS spent_signin_tokens, (SELECT COUNT(*) FROM users) AS users_total"
+
+      - name: Delete expired D1 data in bounded batches
+        run: npx wrangler d1 execute dhamet2_test --remote --config dhamet/worker/wrangler.toml --file dhamet/worker/maintenance/cleanup.sql
+
+      - name: Count expired rows after cleanup
+        run: |
+          npx wrangler d1 execute dhamet2_test --remote --config dhamet/worker/wrangler.toml --command "SELECT (SELECT COUNT(*) FROM sessions WHERE expires_at <= CAST(strftime('%s','now') AS INTEGER)) AS expired_sessions, (SELECT COUNT(*) FROM password_reset_tokens WHERE expires_at <= CAST(strftime('%s','now') AS INTEGER) OR used_at IS NOT NULL) AS spent_reset_tokens, (SELECT COUNT(*) FROM oauth_states WHERE expires_at <= CAST(strftime('%s','now') AS INTEGER) OR used_at IS NOT NULL) AS spent_signin_tokens, (SELECT COUNT(*) FROM users) AS users_total"
+
+  cleanup-actions-history:
+    name: Keep latest Actions run per workflow
+    if: github.event_name == 'schedule' || inputs.clean_actions_history == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Delete older completed workflow runs
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const workflows = await github.paginate(github.rest.actions.listRepoWorkflows, {
+              owner,
+              repo,
+              per_page: 100,
+            });
+            let deleted = 0;
+            const failures = [];
+
+            for (const workflow of workflows) {
+              const runs = await github.paginate(github.rest.actions.listWorkflowRuns, {
+                owner,
+                repo,
+                workflow_id: workflow.id,
+                per_page: 100,
+              });
+              runs.sort((a, b) => {
+                const time = Date.parse(b.created_at || '') - Date.parse(a.created_at || '');
+                return time || String(b.id).localeCompare(String(a.id));
+              });
+              const olderCompleted = runs.slice(1).filter((run) => run.status === 'completed');
+
+              for (let offset = 0; offset < olderCompleted.length; offset += 10) {
+                const batch = olderCompleted.slice(offset, offset + 10);
+                await Promise.all(batch.map(async (run) => {
+                  try {
+                    await github.rest.actions.deleteWorkflowRun({ owner, repo, run_id: run.id });
+                    deleted += 1;
+                  } catch (error) {
+                    failures.push(`${workflow.name} #${run.run_number}: ${error.message}`);
+                  }
+                }));
+              }
+            }
+
+            core.info(`Deleted ${deleted} older completed workflow runs.`);
+            if (failures.length) {
+              failures.forEach((failure) => core.warning(failure));
+              core.setFailed(`Failed to delete ${failures.length} workflow runs.`);
+            }
