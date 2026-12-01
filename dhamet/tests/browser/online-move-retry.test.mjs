@@ -1,7 +1,3 @@
-// Online move sending, at function level (the room client is replaced by a stand-in; no second
-// browser is involved): a lost request keeps the whole capture chain in the outbox, is retried,
-// and the outbox is cleared only when the server confirms. When every attempt fails the chain
-// stays available for recovery.
 import assert from 'node:assert/strict';
 import { openBrowser } from '../helpers/browser.mjs';
 
@@ -44,7 +40,6 @@ try {
     return { calls, seen, outbox: outbox ? JSON.parse(outbox) : null, pendingSteps: (Online._pendingSteps || []).length, gaveUp: !!Online._moveRetryGaveUp, moveIndex: Online.moveIndex };
   }, failures);
 
-  // one lost request, then confirmed
   const recovered = await run(1);
   assert.equal(recovered.calls, 2, 'the move was sent again after the failure');
   assert.deepEqual(recovered.seen, [2, 2], 'the outbox held the whole chain (2 steps) at every attempt');
@@ -53,7 +48,6 @@ try {
   assert.equal(recovered.gaveUp, false);
   assert.equal(recovered.moveIndex, 1);
 
-  // every attempt lost: the chain stays available
   const gaveUp = await run(10);
   assert.equal(gaveUp.gaveUp, true, 'sending gave up after the allowed retries');
   assert.equal(gaveUp.calls, 4, 'one send and three retries');

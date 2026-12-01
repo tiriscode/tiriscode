@@ -1,14 +1,7 @@
-/*
- * Silent online-backend router.
- *
- * A confirmed capacity decision is global and remains active until its recorded
- * reset. A transport/D1 failure is local to the current player only: the next
- * player starts a fresh check and no browser can change the global decision.
- */
 (function (root) {
   'use strict';
 
-  var DEFAULT_BACKUP_URL = 'https://dhamet2.ouglsoft.com/pages/loby.html?emergency=1';
+  var DEFAULT_BACKUP_URL = 'https://dhamet2.tiriscode.com/pages/loby.html?emergency=1';
   var OFFICIAL_LOBBY_URL = '/dhamet/pages/loby.html';
   var STATUS_URL = '/dhamet/api/backend-route';
   var FIREBASE_MIRROR_URL = 'https://dhamet2-default-rtdb.firebaseio.com/system/backupRoute.json';
@@ -22,7 +15,7 @@
   function safeUrl(value) {
     try {
       var url = new URL(String(value || DEFAULT_BACKUP_URL), DEFAULT_BACKUP_URL);
-      if (url.protocol !== 'https:' || url.hostname !== 'dhamet2.ouglsoft.com') return DEFAULT_BACKUP_URL;
+      if (url.protocol !== 'https:' || url.hostname !== 'dhamet2.tiriscode.com') return DEFAULT_BACKUP_URL;
       return url.toString();
     } catch (_) { return DEFAULT_BACKUP_URL; }
   }
@@ -113,9 +106,6 @@
     return false;
   }
 
-  // Where the player belongs right now: the official lobby, or the backup with
-  // the mode to open it in. Cloudflare is retried before the Firebase mirror is
-  // consulted.
   async function readRoute() {
     var mirrorPromise = null;
     for (var attempt = 0; attempt < WORKER_ATTEMPTS; attempt += 1) {
@@ -125,8 +115,6 @@
         if (control.available) return { official: true };
         return { official: false, backupUrl: control.backupUrl, mode: 'transient' };
       } catch (_) {
-        // Firebase is consulted only after Cloudflare has actually failed,
-        // avoiding an unnecessary Firebase read during normal operation.
         if (!mirrorPromise) mirrorPromise = readFirebaseMirror();
         if (attempt + 1 < WORKER_ATTEMPTS) await delay(RETRY_DELAY_MS);
       }
@@ -147,9 +135,6 @@
     }
   }
 
-  // One slow or failed lobby request is not a routing decision. The route is
-  // read first, and the player leaves the official lobby only when it says so
-  // (or cannot be read at all).
   async function verifyRouteAfterTransportFailure() {
     if (resolvingEntry || redirecting) return;
     resolvingEntry = true;
@@ -169,8 +154,6 @@
     if (String(path || '').indexOf('/dhamet/api/lobby/') !== 0) return false;
     var status = Number(error && error.status || 0) || 0;
     if (status > 0 && status < 500 && status !== 429) return false;
-    // This is a per-player check only. It does not persist or announce a
-    // global capacity decision; later players check again.
     verifyRouteAfterTransportFailure();
     return true;
   }

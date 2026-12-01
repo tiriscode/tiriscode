@@ -1,6 +1,3 @@
-// The players' results survive every way the storage can be left by a Worker that stops half way, an older
-// layout, the leftovers of earlier builds, a rollback, and the cleaning of a finished game's storage. Runs the
-// real RealtimeObject against an in-memory storage that can be cut off after any number of writes.
 import assert from 'node:assert/strict';
 import { FakeStorage } from '../helpers/fake-storage.mjs';
 import { stageWorker } from '../helpers/stage-worker.mjs';
@@ -12,17 +9,12 @@ const REALTIME = { players: { u1: { online: true } }, roomList: {} };
 const stats = players(260, (n) => n + 1);
 const expected = { profiles: stats.profiles, leaderboardV1: stats.leaderboardV1 };
 const FORMATS = {
-  // the oldest: everything in `root` / `versions`
   'older root/versions keys': (st) => { st.map.set('root', { ...REALTIME, ...combinedValue(stats).root }); st.map.set('versions', { ...combinedValue(stats).versions, players: T0 }); },
-  // stats stored inside the realtime value
   'stats inside the realtime value': (st) => { st.map.set('state', { root: { ...REALTIME, ...combinedValue(stats).root }, versions: { ...combinedValue(stats).versions, players: T0 } }); },
-  // the combined `statsState` value
   'combined statsState value': (st) => { st.map.set('state', { root: REALTIME, versions: { '': T0, players: T0 } }); st.map.set('statsState', combinedValue(stats)); },
 };
 const results = {};
 
-// 1. the migration is cut off after every possible number of writes (it runs while the object loads): nothing is
-//    hidden at any point, a restart finishes the job, and what is stored is then the released layout
 for (const [name, build] of Object.entries(FORMATS)) {
   const probe = new FakeStorage(); build(probe); await open(probe);
   const totalWrites = probe.log.length;
@@ -44,9 +36,6 @@ for (const [name, build] of Object.entries(FORMATS)) {
   results[name] = 'cut at every write: ok (' + (totalWrites + 1) + ' cases)';
 }
 
-// 2. the layout of an earlier failed release is lying beside the released one (entries of another shape, a meta
-//    entry of its own, a combined copy holding a few players that started from nothing): every ranked player stays,
-//    the few new ones are taken in, and the leftovers are left alone
 {
   const storage = new FakeStorage(); releasedLayout(storage, stats);
   storage.map.set('state', { root: REALTIME, versions: { '': T0 } });
@@ -64,8 +53,6 @@ for (const [name, build] of Object.entries(FORMATS)) {
   results.leftoversOfFailedReleases = 'ok';
 }
 
-// 3. a release that only knows the combined value records after this one migrated: what it recorded is taken back
-//    in when it holds more games, and nothing else changes
 {
   const storage = new FakeStorage(); releasedLayout(storage, stats);
   const old = combinedValue(JSON.parse(JSON.stringify(stats)));
@@ -84,7 +71,6 @@ for (const [name, build] of Object.entries(FORMATS)) {
   results.olderReleaseResultsTakenBack = 'ok';
 }
 
-// 4. the storage of an object that holds results is never emptied, even if its games namespace is empty
 {
   const storage = new FakeStorage(); releasedLayout(storage, stats);
   storage.map.set('state', { root: { ...REALTIME, games: {} }, versions: { '': T0, games: T0 } });
@@ -93,19 +79,16 @@ for (const [name, build] of Object.entries(FORMATS)) {
   assert.equal(storage.deleteAllCalls, 0, 'the storage was not emptied');
   assert.deepEqual(view(await open(storage)), expected);
   assert.ok(!('games' in (await open(storage)).root), 'the empty games namespace is removed instead');
-  // the alarm goes through the same check
   const withGames = new FakeStorage(); releasedLayout(withGames, stats); withGames.map.set('state', { root: { games: {} }, versions: { '': T0 } });
   const b = await open(withGames); await b.alarm().catch(() => null);
   assert.equal(withGames.deleteAllCalls, 0);
   assert.ok(withGames.map.has('stats:profile:u30'));
-  // and a rate-limit object that holds players (a Worker that put results into it) is not emptied either
   const rate = new FakeStorage(); releasedLayout(rate, stats); rate.map.set('state', { root: { kind: 'rate-limit', purgeAt: 1, window: { resetAt: 1 } }, versions: { '': T0 } });
   const c = await open(rate); await c.alarm().catch(() => null);
   assert.equal(rate.deleteAllCalls, 0);
   results.resultsStorageNeverEmptied = 'ok';
 }
 
-// 5. a finished game's own storage (no results in it) is still cleaned
 {
   const storage = new FakeStorage();
   storage.map.set('state', { root: { games: {} }, versions: { '': T0 } });
@@ -115,7 +98,6 @@ for (const [name, build] of Object.entries(FORMATS)) {
   results.finishedGameStorageCleaned = 'ok';
 }
 
-// 6. match markers older than their purge time are removed in batches by the alarm, the others stay
 {
   const storage = new FakeStorage(); releasedLayout(storage, players(5, () => 2));
   storage.map.set('state', { root: REALTIME, versions: { '': T0 } });

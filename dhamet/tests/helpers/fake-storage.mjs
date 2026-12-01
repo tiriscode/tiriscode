@@ -1,10 +1,7 @@
-// In-memory stand-in for a Durable Object's storage (the parts the object uses), with the
-// limits that matter: at most 128 keys per put or delete, and an optional failure on a key.
 import assert from 'node:assert/strict';
 
 export class FakeStorage {
   constructor() { this.map = new Map(); this.log = []; this.failOn = null; this.failAfter = null; this.deleteAllCalls = 0; }
-  // Cuts the object off after `n` more writes (puts or deletes), as a limit or a restart would.
   _tick() { if (this.failAfter !== null && this.failAfter-- <= 0) throw new Error('storage cut off'); }
   async get(keys) {
     if (Array.isArray(keys)) { const out = new Map(); for (const k of keys) if (this.map.has(k)) out.set(k, structuredClone(this.map.get(k))); return out; }

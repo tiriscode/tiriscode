@@ -1,10 +1,3 @@
-/* ========================================================================== 
-   DHAMET UNIFIED THEME — ELECTRIC DESERT
-   Single source of truth for every application color, gradient and elevation.
-   Loaded after the legacy layout styles so desktop, mobile portrait and mobile
-   landscape share the same visual identity without changing game geometry.
-   ========================================================================== */
-
 :root {
   --rgb-white: 255 255 255;
   --rgb-black: 0 0 0;
@@ -23,19 +16,19 @@
   --rgb-success-600: 22 132 91;
   --rgb-success-700: 14 101 68;
   --rgb-success-800: 10 72 49;
-  --rgb-gold-400: 255 216 117;
-  --rgb-gold-500: 255 200 87;
-  --rgb-gold-600: 255 176 32;
-  --rgb-gold-700: 185 113 0;
-  --rgb-gold-800: 112 68 0;
+  --rgb-gold-400: 255 213 82;
+  --rgb-gold-500: 243 182 20;
+  --rgb-gold-600: 221 148 0;
+  --rgb-gold-700: 168 98 0;
+  --rgb-gold-800: 106 58 0;
   --rgb-danger-300: 255 160 168;
   --rgb-danger-400: 255 107 120;
   --rgb-danger-500: 201 56 66;
   --rgb-danger-600: 164 39 50;
   --rgb-danger-700: 124 27 38;
   --rgb-danger-800: 80 18 27;
-  --rgb-violet-mid: 139 92 246;
-  --rgb-violet-bright: 180 92 255;
+  --rgb-azure-mid: 44 155 255;
+  --rgb-azure-bright: 116 192 255;
   --color-surface-inverse: rgb(var(--rgb-neutral-900));
   --color-on-dark: rgb(var(--rgb-white));
   --color-on-primary: rgb(var(--rgb-white));
@@ -93,20 +86,20 @@
   --mode-badge-bg: rgb(var(--rgb-white) / .84);
   --mode-badge-text: rgb(var(--rgb-light-primary-700));
   --lobby-rooms-accent: rgb(var(--rgb-light-primary-500));
-  --lobby-players-accent: rgb(var(--rgb-secondary-600));
+  --lobby-players-accent: rgb(var(--rgb-gold-500));
   --row-room-badge-bg: rgb(var(--rgb-light-primary-500) / .12);
   --row-room-badge-text: rgb(var(--rgb-light-primary-700));
-  --row-player-badge-bg: rgb(var(--rgb-secondary-500) / .12);
-  --row-player-badge-text: rgb(var(--rgb-secondary-700));
+  --row-player-badge-bg: rgb(var(--rgb-gold-500) / .18);
+  --row-player-badge-text: rgb(var(--rgb-gold-800));
   --shadow-xs: 0 4px 12px rgb(var(--rgb-light-primary-700) / .06);
   --shadow-sm-unified: 0 10px 26px rgb(var(--rgb-light-primary-700) / .10);
-  --shadow-md-unified: 0 18px 42px rgb(var(--rgb-light-primary-700) / .15), 0 3px 10px rgb(var(--rgb-light-primary-700) / .05);
-  --shadow-lg-unified: 0 28px 68px rgb(var(--rgb-light-primary-700) / .20);
+  --shadow-md-unified: 0 18px 42px rgb(var(--rgb-light-primary-700) / .15), 0 3px 10px rgb(var(--rgb-light-primary-700) / .05), inset 0 3px 0 rgb(var(--rgb-gold-500));
+  --shadow-lg-unified: 0 28px 68px rgb(var(--rgb-light-primary-700) / .20), inset 0 3px 0 rgb(var(--rgb-gold-500));
   --shadow-primary: 0 18px 38px rgb(var(--rgb-light-primary-500) / .24);
   --shadow-secondary: 0 16px 34px rgb(var(--rgb-secondary-600) / .20);
   --shadow-warning: 0 14px 30px rgb(var(--rgb-gold-700) / .18);
-  --radius-card: 22px;
-  --radius-control: 14px;
+  --radius-card: 16px;
+  --radius-control: 10px;
   --fs-title: 30px;
   --primary-green: var(--color-success);
   --primary-gold: var(--color-warning);
@@ -158,40 +151,40 @@
   --surface-stroke: var(--color-border);
   --surface-stroke-strong: var(--color-border-strong);
   --icon-dark-bg: var(--color-surface-solid);
-  --piece-shadow: rgb(15 23 42 / .30);
-  --rgb-sand-50: 248 250 250;
-  --rgb-sand-100: 238 244 244;
-  --rgb-sand-200: 221 232 232;
-  --rgb-sand-300: 198 215 214;
-  --rgb-light-primary-200: 205 224 233;
-  --rgb-light-primary-300: 155 193 208;
-  --rgb-light-primary-400: 63 133 157;
-  --rgb-light-primary-500: 23 89 118;
-  --rgb-light-primary-600: 18 71 96;
-  --rgb-light-primary-700: 13 54 76;
-  --rgb-light-primary-800: 9 41 60;
-  --rgb-primary-100: 235 245 249;
-  --rgb-primary-200: 211 230 238;
-  --rgb-primary-300: 159 200 216;
-  --rgb-primary-400: 79 151 178;
-  --rgb-primary-500: 32 104 134;
-  --rgb-primary-600: 22 80 106;
-  --rgb-primary-700: 15 59 82;
-  --rgb-primary-800: 11 43 62;
-  --rgb-primary-900: 7 27 40;
-  --rgb-secondary-100: 222 245 241;
-  --rgb-secondary-200: 181 226 219;
-  --rgb-secondary-300: 100 199 187;
-  --rgb-secondary-400: 40 174 161;
-  --rgb-secondary-500: 15 139 130;
-  --rgb-secondary-600: 10 111 105;
-  --rgb-secondary-700: 7 83 80;
-  --rgb-ink: 19 38 55;
-  --rgb-muted-ink: 75 91 104;
-  --rgb-dark-surface: 11 34 49;
-  --rgb-dark-surface-alt: 8 27 40;
-  --rgb-dark-border: 38 83 99;
-  --rgb-dark-muted: 178 205 213;
+  --piece-shadow: rgb(3 14 48 / .32);
+  --rgb-sand-50: 246 249 255;
+  --rgb-sand-100: 234 241 252;
+  --rgb-sand-200: 214 226 246;
+  --rgb-sand-300: 188 206 238;
+  --rgb-light-primary-200: 200 220 250;
+  --rgb-light-primary-300: 150 188 240;
+  --rgb-light-primary-400: 44 120 225;
+  --rgb-light-primary-500: 5 64 174;
+  --rgb-light-primary-600: 4 48 140;
+  --rgb-light-primary-700: 3 34 106;
+  --rgb-light-primary-800: 2 24 80;
+  --rgb-primary-100: 230 240 255;
+  --rgb-primary-200: 196 218 252;
+  --rgb-primary-300: 140 186 250;
+  --rgb-primary-400: 70 150 245;
+  --rgb-primary-500: 10 100 220;
+  --rgb-primary-600: 5 70 180;
+  --rgb-primary-700: 4 48 134;
+  --rgb-primary-800: 4 32 98;
+  --rgb-primary-900: 3 17 60;
+  --rgb-secondary-100: 218 243 255;
+  --rgb-secondary-200: 170 226 255;
+  --rgb-secondary-300: 100 205 255;
+  --rgb-secondary-400: 20 168 245;
+  --rgb-secondary-500: 0 136 220;
+  --rgb-secondary-600: 0 104 180;
+  --rgb-secondary-700: 2 78 140;
+  --rgb-ink: 6 21 59;
+  --rgb-muted-ink: 67 87 127;
+  --rgb-dark-surface: 6 26 76;
+  --rgb-dark-surface-alt: 3 18 56;
+  --rgb-dark-border: 30 70 140;
+  --rgb-dark-muted: 166 185 226;
   --color-bg: rgb(var(--rgb-sand-50));
   --color-bg-alt: rgb(var(--rgb-sand-100));
   --color-surface: rgb(var(--rgb-white) / .94);
@@ -212,54 +205,36 @@
   --gradient-surface: linear-gradient(150deg, rgb(var(--rgb-white) / .99) 0%, rgb(var(--rgb-sand-100) / .97) 58%, rgb(var(--rgb-light-primary-200) / .82) 100%);
   --gradient-game-panel: linear-gradient(150deg, rgb(var(--rgb-white) / .99) 0%, rgb(var(--rgb-sand-100) / .96) 56%, rgb(var(--rgb-secondary-100) / .84) 100%);
   --gradient-mode-pvc: linear-gradient(145deg, rgb(var(--rgb-white)) 0%, rgb(var(--rgb-light-primary-200) / .94) 64%, rgb(var(--rgb-secondary-100) / .86) 100%);
-  --gradient-mode-pvp: linear-gradient(145deg, rgb(var(--rgb-white)) 0%, rgb(var(--rgb-secondary-100) / .96) 62%, rgb(var(--rgb-light-primary-200) / .84) 100%);
+  --gradient-mode-pvp: linear-gradient(145deg, rgb(var(--rgb-white)) 0%, rgb(var(--rgb-gold-100) / .96) 62%, rgb(var(--rgb-gold-200) / .84) 100%);
   --gradient-lobby-rooms: linear-gradient(150deg, rgb(var(--rgb-white)) 0%, rgb(var(--rgb-light-primary-200) / .88) 100%);
-  --gradient-lobby-players: linear-gradient(150deg, rgb(var(--rgb-white)) 0%, rgb(var(--rgb-secondary-100) / .95) 100%);
+  --gradient-lobby-players: linear-gradient(150deg, rgb(var(--rgb-white)) 0%, rgb(var(--rgb-gold-100) / .95) 100%);
   --gradient-row-room: linear-gradient(140deg, rgb(var(--rgb-white)) 0%, rgb(var(--rgb-light-primary-200) / .78) 100%);
-  --gradient-row-player: linear-gradient(140deg, rgb(var(--rgb-white)) 0%, rgb(var(--rgb-secondary-100) / .88) 100%);
-  --rgb-board-dark: 17 36 50;
-  --rgb-board-dark-alt: 45 80 96;
-  --rgb-board-grid-light: 25 57 76;
-  --rgb-board-diag-light: 176 105 45;
-  --rgb-board-grid-dark: 218 236 239;
-  --rgb-board-diag-dark: 255 202 114;
+  --gradient-row-player: linear-gradient(140deg, rgb(var(--rgb-white)) 0%, rgb(var(--rgb-gold-100) / .88) 100%);
+  --rgb-board-dark: 4 22 74;
+  --rgb-board-dark-alt: 14 50 128;
+  --rgb-board-grid-light: 4 36 112;
+  --rgb-board-diag-light: 184 112 0;
+  --rgb-board-grid-dark: 214 230 255;
+  --rgb-board-diag-dark: 255 213 82;
   --game-board-grid: rgb(var(--rgb-board-grid-light));
   --game-board-diag: rgb(var(--rgb-board-diag-light));
   --game-board-start: rgb(var(--rgb-board-light));
   --game-board-end: rgb(var(--rgb-board-light-alt));
   --piece-white-light: rgb(var(--rgb-white));
-  --piece-white-mid: rgb(240 247 248);
-  --piece-white-dark: rgb(199 220 226);
+  --piece-white-mid: rgb(238 244 255);
+  --piece-white-dark: rgb(188 208 244);
   --piece-white-dot: rgb(var(--rgb-light-primary-700));
-  --piece-black-light: rgb(43 76 92);
-  --piece-black-mid: rgb(22 49 65);
-  --piece-black-dark: rgb(8 27 39);
+  --piece-black-light: rgb(26 56 132);
+  --piece-black-mid: rgb(9 30 96);
+  --piece-black-dark: rgb(3 14 52);
   --piece-black-dot: rgb(var(--rgb-secondary-200));
-  --gradient-primary: linear-gradient(135deg, rgb(21 86 114) 0%, rgb(24 125 132) 58%, rgb(53 160 145) 100%);
-  --gradient-secondary: linear-gradient(135deg, rgb(25 75 96) 0%, rgb(28 112 119) 58%, rgb(64 151 140) 100%);
-  --gradient-game-control: linear-gradient(145deg, rgb(19 69 94) 0%, rgb(25 108 119) 58%, rgb(49 143 132) 100%);
+  --gradient-primary: linear-gradient(135deg, rgb(4 48 140) 0%, rgb(5 82 200) 58%, rgb(44 155 255) 100%);
+  --gradient-secondary: linear-gradient(135deg, rgb(3 60 130) 0%, rgb(0 104 180) 58%, rgb(20 168 245) 100%);
+  --gradient-game-control: linear-gradient(145deg, rgb(4 44 126) 0%, rgb(6 78 190) 58%, rgb(24 140 245) 100%);
   --gradient-game-control-danger: linear-gradient(145deg, rgb(128 40 48) 0%, rgb(177 61 70) 100%);
-  --gradient-modal-header: linear-gradient(135deg, rgb(18 66 90) 0%, rgb(24 105 116) 58%, rgb(48 143 132) 100%);
-  /* ------------------------------------------------------------------------
-     RAW PALETTE
-     Concrete color channels are intentionally confined to this file.
-     ------------------------------------------------------------------------ */
-  /* ------------------------------------------------------------------------
-     SEMANTIC COLOR ROLES — LIGHT
-     ------------------------------------------------------------------------ */
-  /* ------------------------------------------------------------------------
-     GAME / CANVAS ROLES
-     JavaScript resolves these values through js/theme-colors.js.
-     ------------------------------------------------------------------------ */
-  /* ------------------------------------------------------------------------
-     GRADIENTS, SHADOWS, SHAPE AND TYPE
-     ------------------------------------------------------------------------ */
-  /* ------------------------------------------------------------------------
-     LEGACY COMPATIBILITY ALIASES
-     Existing layouts use these names; their values are now centrally owned.
-     ------------------------------------------------------------------------ */
-  --rgb-board-light: 250 253 253;
-  --rgb-board-light-alt: 222 241 244;
+  --gradient-modal-header: linear-gradient(135deg, rgb(3 40 120) 0%, rgb(5 70 176) 58%, rgb(20 130 235) 100%);
+  --rgb-board-light: 247 250 255;
+  --rgb-board-light-alt: 212 228 252;
 }
 
 :root.dark {
@@ -277,14 +252,14 @@
   --game-danger: rgb(var(--rgb-danger-400));
   --game-soufla-green: rgb(var(--rgb-success-500));
   --game-soufla-red: rgb(var(--rgb-danger-400));
-  --gradient-profile: linear-gradient(135deg, rgb(var(--rgb-primary-700)) 0%, rgb(var(--rgb-primary-500)) 58%, rgb(var(--rgb-violet-mid)) 100%);
+  --gradient-profile: linear-gradient(135deg, rgb(var(--rgb-primary-700)) 0%, rgb(var(--rgb-primary-500)) 58%, rgb(var(--rgb-azure-mid)) 100%);
   --gradient-action-sync: linear-gradient(145deg, rgb(var(--rgb-secondary-700)) 0%, rgb(var(--rgb-secondary-400)) 100%);
   --gradient-action-soufla: linear-gradient(145deg, rgb(var(--rgb-gold-700)) 0%, rgb(var(--rgb-gold-500)) 56%, rgb(var(--rgb-danger-400)) 100%);
   --gradient-action-undo: linear-gradient(145deg, rgb(var(--rgb-gold-700)) 0%, rgb(var(--rgb-gold-500)) 100%);
   --gradient-action-settings: linear-gradient(145deg, rgb(var(--rgb-neutral-700)) 0%, rgb(var(--rgb-neutral-500)) 100%);
   --gradient-action-save: linear-gradient(145deg, rgb(var(--rgb-success-700)) 0%, rgb(var(--rgb-success-500)) 100%);
   --gradient-action-resume: linear-gradient(145deg, rgb(var(--rgb-primary-700)) 0%, rgb(var(--rgb-primary-400)) 100%);
-  --gradient-action-new: linear-gradient(145deg, rgb(var(--rgb-primary-600)) 0%, rgb(var(--rgb-violet-mid)) 100%);
+  --gradient-action-new: linear-gradient(145deg, rgb(var(--rgb-primary-600)) 0%, rgb(var(--rgb-azure-mid)) 100%);
   --gradient-action-chat: linear-gradient(145deg, rgb(var(--rgb-primary-600)) 0%, rgb(var(--rgb-secondary-400)) 100%);
   --gradient-action-audio: linear-gradient(145deg, rgb(var(--rgb-secondary-700)) 0%, rgb(var(--rgb-secondary-400)) 100%);
   --gradient-action-mic: linear-gradient(145deg, rgb(var(--rgb-danger-600)) 0%, rgb(var(--rgb-danger-400)) 100%);
@@ -299,20 +274,20 @@
   --mode-badge-bg: rgb(var(--rgb-white) / .14);
   --mode-badge-text: rgb(var(--rgb-white));
   --lobby-rooms-accent: rgb(var(--rgb-primary-400));
-  --lobby-players-accent: rgb(var(--rgb-secondary-400));
+  --lobby-players-accent: rgb(var(--rgb-gold-500));
   --row-room-badge-bg: rgb(var(--rgb-primary-400) / .16);
   --row-room-badge-text: rgb(var(--rgb-primary-100));
-  --row-player-badge-bg: rgb(var(--rgb-secondary-400) / .16);
-  --row-player-badge-text: rgb(var(--rgb-secondary-100));
+  --row-player-badge-bg: rgb(var(--rgb-gold-500) / .18);
+  --row-player-badge-text: rgb(var(--rgb-gold-400));
   --shadow-xs: 0 4px 14px rgb(var(--rgb-black) / .22);
   --shadow-sm-unified: 0 12px 30px rgb(var(--rgb-black) / .32);
-  --shadow-md-unified: 0 20px 48px rgb(var(--rgb-black) / .44), inset 0 1px 0 rgb(var(--rgb-white) / .04);
-  --shadow-lg-unified: 0 30px 76px rgb(var(--rgb-black) / .55);
+  --shadow-md-unified: 0 20px 48px rgb(var(--rgb-black) / .44), inset 0 3px 0 rgb(var(--rgb-gold-500) / .9);
+  --shadow-lg-unified: 0 30px 76px rgb(var(--rgb-black) / .55), inset 0 3px 0 rgb(var(--rgb-gold-500) / .9);
   --shadow-primary: 0 16px 36px rgb(var(--rgb-primary-900) / .56);
   --shadow-secondary: 0 16px 36px rgb(var(--rgb-black) / .44);
   --shadow-warning: 0 14px 32px rgb(var(--rgb-black) / .38);
   --btn-start: rgb(var(--rgb-primary-400));
-  --btn-end: rgb(var(--rgb-violet-bright));
+  --btn-end: rgb(var(--rgb-azure-bright));
   --board-depth-shadow: rgb(var(--rgb-black) / .56);
   --color-bg: rgb(var(--rgb-primary-900));
   --color-bg-alt: rgb(var(--rgb-dark-surface-alt));
@@ -336,48 +311,44 @@
   --gradient-surface: linear-gradient(150deg, rgb(var(--rgb-dark-surface) / .99) 0%, rgb(var(--rgb-primary-800) / .96) 58%, rgb(var(--rgb-secondary-700) / .28) 100%);
   --gradient-game-panel: linear-gradient(150deg, rgb(var(--rgb-dark-surface) / .99) 0%, rgb(var(--rgb-primary-800) / .96) 58%, rgb(var(--rgb-secondary-700) / .32) 100%);
   --gradient-mode-pvc: linear-gradient(145deg, rgb(var(--rgb-primary-800)) 0%, rgb(var(--rgb-primary-600)) 64%, rgb(var(--rgb-secondary-700)) 100%);
-  --gradient-mode-pvp: linear-gradient(145deg, rgb(var(--rgb-secondary-700)) 0%, rgb(var(--rgb-secondary-600)) 62%, rgb(var(--rgb-primary-700)) 100%);
+  --gradient-mode-pvp: linear-gradient(145deg, rgb(var(--rgb-primary-700)) 0%, rgb(var(--rgb-primary-800)) 58%, rgb(var(--rgb-gold-700) / .9) 100%);
   --gradient-lobby-rooms: linear-gradient(150deg, rgb(var(--rgb-primary-800)) 0%, rgb(var(--rgb-primary-700)) 100%);
-  --gradient-lobby-players: linear-gradient(150deg, rgb(var(--rgb-dark-surface)) 0%, rgb(var(--rgb-secondary-700) / .52) 100%);
+  --gradient-lobby-players: linear-gradient(150deg, rgb(var(--rgb-dark-surface)) 0%, rgb(var(--rgb-gold-800) / .52) 100%);
   --gradient-row-room: linear-gradient(140deg, rgb(var(--rgb-primary-800)) 0%, rgb(var(--rgb-primary-700)) 100%);
-  --gradient-row-player: linear-gradient(140deg, rgb(var(--rgb-dark-surface)) 0%, rgb(var(--rgb-secondary-700) / .48) 100%);
+  --gradient-row-player: linear-gradient(140deg, rgb(var(--rgb-dark-surface)) 0%, rgb(var(--rgb-gold-800) / .48) 100%);
   --gradient-game-control: linear-gradient(145deg, rgb(var(--rgb-primary-700)) 0%, rgb(var(--rgb-primary-500)) 58%, rgb(var(--rgb-secondary-600)) 100%);
   --gradient-modal-header: linear-gradient(135deg, rgb(var(--rgb-primary-700)) 0%, rgb(var(--rgb-primary-500)) 58%, rgb(var(--rgb-secondary-600)) 100%);
-  --rgb-board-dark: 20 42 58;
-  --rgb-board-dark-alt: 58 96 112;
-  --rgb-board-grid-dark: 222 238 242;
-  --rgb-board-diag-dark: 255 202 114;
+  --rgb-board-dark: 3 16 58;
+  --rgb-board-dark-alt: 9 36 100;
+  --rgb-board-grid-dark: 214 230 255;
+  --rgb-board-diag-dark: 255 213 82;
   --game-board-start: rgb(var(--rgb-board-dark));
   --game-board-end: rgb(var(--rgb-board-dark-alt));
   --game-board-grid: rgb(var(--rgb-board-grid-dark));
   --game-board-diag: rgb(var(--rgb-board-diag-dark));
-  --board-point: rgb(98 229 216);
+  --board-point: rgb(116 192 255);
   --board-highlight: rgb(var(--rgb-white) / .28);
   --board-shadow: rgb(var(--rgb-black) / .54);
-  --mark-move: rgb(72 228 205);
-  --mark-move-strong: rgb(133 255 235);
+  --mark-move: rgb(90 200 255);
+  --mark-move-strong: rgb(170 226 255);
   --mark-danger: rgb(255 107 120);
   --mark-danger-strong: rgb(255 160 168);
-  --mark-undo: rgb(255 202 114);
-  --mark-label-bg: rgb(8 31 44 / .94);
+  --mark-undo: rgb(255 213 82);
+  --mark-label-bg: rgb(4 20 64 / .94);
   --mark-overlay-dark: rgb(var(--rgb-black) / .72);
   --piece-white-light: rgb(255 255 255);
-  --piece-white-mid: rgb(239 248 248);
-  --piece-white-dark: rgb(194 224 229);
-  --piece-white-dot: rgb(83 211 196);
-  --piece-black-light: rgb(34 68 84);
-  --piece-black-mid: rgb(13 38 52);
-  --piece-black-dark: rgb(4 21 31);
-  --piece-black-dot: rgb(255 202 114);
-  --piece-white-edge: rgb(8 57 80);
-  --piece-white-edge-soft: rgb(52 157 184);
-  --piece-black-edge: rgb(154 52 18);
-  --piece-black-edge-soft: rgb(194 65 12);
+  --piece-white-mid: rgb(236 243 255);
+  --piece-white-dark: rgb(184 206 246);
+  --piece-white-dot: rgb(44 155 255);
+  --piece-black-light: rgb(22 50 124);
+  --piece-black-mid: rgb(6 24 84);
+  --piece-black-dark: rgb(2 10 44);
+  --piece-black-dot: rgb(255 213 82);
+  --piece-white-edge: rgb(4 36 112);
+  --piece-white-edge-soft: rgb(44 130 230);
+  --piece-black-edge: rgb(168 98 0);
+  --piece-black-edge-soft: rgb(221 148 0);
 }
-
-/* ========================================================================== 
-   GLOBAL VISUAL FOUNDATION
-   ========================================================================== */
 
 html,
 body {
@@ -430,10 +401,6 @@ h3,
 .z-lobby-subtitle {
   color: var(--color-text-muted);
 }
-
-/* ========================================================================== 
-   SHARED SURFACES, CONTROLS AND BUTTON HIERARCHY
-   ========================================================================== */
 
 .z-auth-card,
 .z-auth-seo-card,
@@ -609,10 +576,6 @@ button.ghost {
   }
 }
 
-/* ========================================================================== 
-   AUTHENTICATION / FIRST IMPRESSION
-   ========================================================================== */
-
 .z-auth-wrap {
   position: relative;
 }
@@ -656,10 +619,6 @@ button.ghost {
 .z-reset-brand img {
   filter: drop-shadow(0 16px 28px rgb(var(--rgb-primary-500) / .22));
 }
-
-/* ========================================================================== 
-   MODE SELECTION — TWO DISTINCT GAME EXPERIENCES
-   ========================================================================== */
 
 .z-mode-grid {
   perspective: 1000px;
@@ -736,10 +695,6 @@ button.ghost {
   }
 }
 
-/* ========================================================================== 
-   DASHBOARD / PLAYER PROFILE
-   ========================================================================== */
-
 .z-dash-profile-card {
   position: relative;
   overflow: hidden;
@@ -792,10 +747,6 @@ button.ghost {
   border-color: var(--color-border) !important;
   box-shadow: var(--shadow-sm-unified) !important;
 }
-
-/* ========================================================================== 
-   LOBBY / LIVE PRESENCE
-   ========================================================================== */
 
 .z-lobby-panel {
   position: relative;
@@ -892,10 +843,6 @@ button.ghost {
   background: var(--color-surface-muted) !important;
   border-color: var(--color-border) !important;
 }
-
-/* ========================================================================== 
-   GAME SCREEN — BOARD, TURN, STATS AND ACTIONS
-   ========================================================================== */
 
 body.z-game-page .app {
   background: transparent;
@@ -1009,10 +956,6 @@ canvas#board {
   border-color: rgb(var(--rgb-danger-500) / .34) !important;
 }
 
-/* ========================================================================== 
-   MODALS, ALERTS AND FEEDBACK
-   ========================================================================== */
-
 .dialog {
   border-color: var(--color-border-strong) !important;
   box-shadow: var(--shadow-lg-unified) !important;
@@ -1029,11 +972,6 @@ canvas#board {
   background: var(--color-danger-soft) !important;
   border-color: rgb(var(--rgb-danger-500) / .34) !important;
 }
-
-/* ========================================================================== 
-   MOBILE: SHARED IDENTITY FOR PORTRAIT AND LANDSCAPE
-   Layout dimensions remain controlled by mobile.css.
-   ========================================================================== */
 
 body.z-mobile-on {
   --fs-title: 22px;
@@ -1109,9 +1047,6 @@ body.z-mobile-on .z-mobile-shell-menu {
     animation-iteration-count: 1 !important;
   }
 }
-
-/* Compact title scale is explicit so the desktop refresh does not crowd either
-   mobile orientation. */
 
 body.z-mobile-on h1,
 body.z-mobile-on .z-page-title,
@@ -1231,8 +1166,6 @@ html.dark .z-mode-card p {
   color: rgb(var(--rgb-white) / .86) !important;
 }
 
-/* Login and lobby actions use one strong, harmonious family instead of pale tints. */
-
 .z-auth-page #btnLogin,
 .z-auth-page #btnRegister,
 .z-auth-page #btnRecover,
@@ -1260,8 +1193,6 @@ html.dark .z-mode-card p {
   opacity: .48 !important;
   filter: saturate(.55) !important;
 }
-
-/* Modal family: clearly new surface, header, close control and footer hierarchy. */
 
 .modal,
 .dialog {
@@ -1337,8 +1268,6 @@ html.dark .modal-footer {
   background: var(--color-surface-solid) !important;
 }
 
-/* Mobile shell icons stay crisp in dark mode. */
-
 html.dark body.z-mobile-on .z-mobile-shell-btn {
   color: rgb(var(--rgb-white)) !important;
   background: linear-gradient(145deg, rgb(var(--rgb-primary-800)), rgb(var(--rgb-primary-600))) !important;
@@ -1350,8 +1279,6 @@ html.dark body.z-mobile-on .z-mobile-shell-btn img {
   filter: brightness(0) invert(1) drop-shadow(0 1px 1px rgb(var(--rgb-black) / .32)) !important;
   opacity: 1 !important;
 }
-
-/* Game controls: one coherent color family, with destructive actions only in red. */
 
 body.z-mobile-on[data-mobile-page="game"] .z-mobile-game-controls-grid .btn,
 body.z-mobile-on[data-mobile-page="game"] .z-mobile-game-controls-grid .soufla-row .btn,
@@ -1382,13 +1309,9 @@ body.z-mobile-on[data-mobile-page="game"] .z-mobile-game-controls-grid .btn:not(
   display: none !important;
 }
 
-/* Portrait buttons are reduced by about 40%; icons consume essentially the full tile. */
-
 body.z-mobile-on[data-mobile-orientation="portrait"][data-mobile-page="game"] .z-mobile-game-controls-grid {
   gap: 4px !important;
 }
-
-/* Landscape retains button height; the icon fills the available vertical area. */
 
 body.z-mobile-on[data-mobile-orientation="landscape"][data-mobile-page="game"] .z-mobile-game-controls-grid .btn,
 body.z-mobile-on[data-mobile-orientation="landscape"][data-mobile-page="game"] .z-mobile-game-controls-grid .soufla-row {
@@ -1396,10 +1319,6 @@ body.z-mobile-on[data-mobile-orientation="landscape"][data-mobile-page="game"] .
   height: 50px !important;
   padding: 0 !important;
 }
-
-/* Capture timer is always above the end-capture button while the chain is active. */
-
-/* Desktop game controls use the same restrained ocean family as mobile. */
 
 body.z-game-page:not(.z-mobile-on) .side .btn,
 body.z-game-page:not(.z-mobile-on) .controls-box .btn,
@@ -1439,11 +1358,11 @@ body.z-game-page:not(.z-mobile-on) #btnSync.z-sync-issue {
   background: var(--gradient-primary) !important;
   color: rgb(var(--rgb-white)) !important;
   border-color: rgb(var(--rgb-white) / .22) !important;
-  box-shadow: 0 10px 24px rgb(10 48 66 / .22), inset 0 1px 0 rgb(var(--rgb-white) / .22) !important;
+  box-shadow: 0 10px 24px rgb(var(--rgb-primary-800) / .30), inset 0 1px 0 rgb(var(--rgb-white) / .22) !important;
 }
 
 .z-auth-page #btnGuest {
-  background: linear-gradient(145deg, rgb(33 52 67), rgb(41 79 91)) !important;
+  background: linear-gradient(145deg, rgb(var(--rgb-primary-900)), rgb(var(--rgb-primary-700))) !important;
 }
 
 .z-lobby-list.players .z-row::before {
@@ -1497,22 +1416,22 @@ html.dark body.z-mobile-on .z-mobile-shell-btn img{
 }
 
 .modal-backdrop {
-  background: rgb(5 24 34 / .78) !important;
+  background: rgb(var(--rgb-primary-900) / .80) !important;
   backdrop-filter: blur(14px) saturate(1.1) !important;
 }
 
 .modal,
 .dialog {
-  background: linear-gradient(155deg, rgb(var(--rgb-white) / .99), rgb(229 240 240 / .98), rgb(213 231 233 / .96)) !important;
-  border: 1px solid rgb(42 118 125 / .36) !important;
+  background: linear-gradient(155deg, rgb(var(--rgb-white) / .99), rgb(var(--rgb-sand-100) / .98), rgb(var(--rgb-sand-200) / .96)) !important;
+  border: 1px solid rgb(var(--rgb-light-primary-400) / .38) !important;
   border-radius: 24px !important;
-  box-shadow: 0 34px 92px rgb(7 40 55 / .38), inset 0 1px 0 rgb(var(--rgb-white) / .34) !important;
+  box-shadow: 0 34px 92px rgb(var(--rgb-primary-900) / .42), inset 0 1px 0 rgb(var(--rgb-white) / .34), inset 0 3px 0 rgb(var(--rgb-gold-500)) !important;
 }
 
 html.dark .modal,
 html.dark .dialog {
-  background: linear-gradient(155deg, rgb(12 38 52 / .99), rgb(13 50 61 / .98), rgb(18 65 69 / .96)) !important;
-  border-color: rgb(88 181 173 / .34) !important;
+  background: linear-gradient(155deg, rgb(var(--rgb-primary-800) / .99), rgb(var(--rgb-dark-surface) / .98), rgb(var(--rgb-primary-700) / .96)) !important;
+  border-color: rgb(var(--rgb-primary-300) / .34) !important;
 }
 
 .modal-header {
@@ -1522,8 +1441,6 @@ html.dark .dialog {
 .modal-body {
   color: var(--color-text) !important;
 }
-
-/* Language controls: readable native select and mobile language menu. */
 
 #authLangSel,
 #langSel,
@@ -1557,8 +1474,6 @@ html.dark .dialog {
   background: rgb(var(--rgb-white) / .15) !important;
 }
 
-/* Stronger page guidance text. */
-
 .z-mode-sub,
 .z-lobby-subtitle {
   color: var(--color-text-strong) !important;
@@ -1584,12 +1499,6 @@ html.dark .z-lobby-subtitle {
   color: rgb(var(--rgb-white)) !important;
 }
 
-/* Light board: same hue family, slightly brighter only. */
-
-/* Active capture timer: explicit red outline and 20% height increase only while live. */
-
-/* Dark mode icon treatment outside game controls: preserve glyph, remove white discs. */
-
 html.dark body.z-mobile-on .z-mobile-shell-btn img,
 html.dark body.z-mobile-on[data-mobile-page="auth"] .btn-ico,
 html.dark body.z-mobile-on[data-mobile-page="lobby"] .btn-ico,
@@ -1610,14 +1519,9 @@ html.dark body.z-mobile-on[data-mobile-page="dashboard"] .btn {
   overflow: visible;
 }
 
-/* Mode icons retain their real SVG silhouette in dark mode. The surrounding
-   tile is translucent, never an opaque white square. */
 
 
 
-
-
-/* Login footer content and external links remain readable over dark surfaces. */
 
 html.dark .z-auth-foot,
 html.dark .z-auth-foot a,
@@ -1629,57 +1533,51 @@ html.dark body.z-mobile-on .z-mobile-footer-nav a {
 }
 
 html.dark body.z-mobile-on .z-mobile-footer-nav a {
-  background: rgb(8 37 51 / .76) !important;
+  background: rgb(var(--rgb-primary-900) / .78) !important;
   border-color: rgb(var(--rgb-secondary-300) / .22) !important;
 }
 
 html.dark body.z-mobile-on .z-mobile-footer-rights {
-  background: rgb(8 37 51 / .88) !important;
+  background: rgb(var(--rgb-primary-900) / .90) !important;
 }
-
-/* Brighter light board with explicit contrast roles for lines, routes, markers
-   and pieces. Hue identity stays in the existing blue/teal/ocher family. */
 
 :root:not(.dark) {
   --mark-label-bg: rgb(var(--rgb-white) / .94);
   --mark-overlay-light: rgb(var(--rgb-white) / .88);
   --piece-white-light: rgb(var(--rgb-white));
-  --piece-white-mid: rgb(244 249 248);
-  --piece-white-dark: rgb(211 226 230);
-  --rgb-board-grid-light: 18 62 82;
-  --rgb-board-diag-light: 138 71 25;
+  --piece-white-mid: rgb(240 246 255);
+  --piece-white-dark: rgb(196 214 246);
+  --rgb-board-grid-light: 4 36 112;
+  --rgb-board-diag-light: 150 84 0;
   --game-board-grid: rgb(var(--rgb-board-grid-light));
   --game-board-diag: rgb(var(--rgb-board-diag-light));
-  --board-point: rgb(12 88 105);
+  --board-point: rgb(var(--rgb-light-primary-500));
   --board-highlight: rgb(var(--rgb-white) / .78);
-  --board-shadow: rgb(15 45 61 / .24);
-  --mark-move: rgb(0 123 122);
-  --mark-move-strong: rgb(0 89 92);
+  --board-shadow: rgb(var(--rgb-primary-800) / .26);
+  --mark-move: rgb(0 112 190);
+  --mark-move-strong: rgb(0 78 150);
   --mark-danger: rgb(212 49 61);
   --mark-danger-strong: rgb(148 20 31);
-  --mark-undo: rgb(174 101 8);
-  --piece-white-dot: rgb(20 73 95);
-  --piece-black-light: rgb(48 88 102);
-  --piece-black-mid: rgb(18 53 68);
-  --piece-black-dark: rgb(6 26 38);
-  --piece-black-dot: rgb(96 226 207);
+  --mark-undo: rgb(176 102 0);
+  --piece-white-dot: rgb(4 48 134);
+  --piece-black-light: rgb(30 62 140);
+  --piece-black-mid: rgb(10 32 100);
+  --piece-black-dark: rgb(3 14 54);
+  --piece-black-dot: rgb(140 210 255);
   --game-board-start: rgb(var(--rgb-board-light));
   --game-board-end: rgb(var(--rgb-board-light-alt));
   --board-bg-start: var(--game-board-start);
   --board-bg-end: var(--game-board-end);
   --piece-white-edge: rgb(var(--rgb-primary-900));
   --piece-white-edge-soft: rgb(var(--rgb-light-primary-600));
-  --piece-black-edge: rgb(154 52 18);
-  --piece-black-edge-soft: rgb(194 65 12);
+  --piece-black-edge: rgb(176 102 0);
+  --piece-black-edge-soft: rgb(221 148 0);
 }
 
 canvas#board {
   border-color: var(--game-board-grid) !important;
   box-shadow: inset 0 0 0 1px rgb(var(--rgb-white) / .18), 0 14px 34px rgb(var(--rgb-primary-900) / .20) !important;
 }
-
-/* Soufla must use the same icon treatment as the other game buttons.
-   No dedicated white plate, no extra background, no enlarged desktop tile. */
 
 
 
@@ -1695,8 +1593,6 @@ body.z-mobile-on[data-mobile-page="game"] .z-mobile-game-controls-grid .soufla-r
 }
 
 
-
-/* Lobby titles act as real card headers, similar to table heads. */
 
 .z-lobby-panel {
   padding-top: 0 !important;
@@ -1722,8 +1618,6 @@ html.dark .z-lobby-panel:nth-child(2) .z-lobby-h2 {
   border-bottom: 1px solid rgb(var(--rgb-white) / .12);
 }
 
-/* Auth page in dark mode: keep every entry and footer link readable and on-brand. */
-
 html.dark .z-auth-page #btnLogin,
 html.dark .z-auth-page #btnRegister,
 html.dark .z-auth-page #btnRecover,
@@ -1740,7 +1634,7 @@ html.dark body.z-mobile-on[data-mobile-page="auth"] #btnLoginGoogle {
 
 html.dark .z-auth-page #btnGuest,
 html.dark body.z-mobile-on[data-mobile-page="auth"] #btnGuest {
-  background: linear-gradient(145deg, rgb(22 43 58), rgb(29 75 91)) !important;
+  background: linear-gradient(145deg, rgb(var(--rgb-primary-900)), rgb(var(--rgb-primary-700))) !important;
   color: rgb(var(--rgb-white)) !important;
 }
 
@@ -1755,8 +1649,6 @@ html.dark body.z-mobile-on[data-mobile-page="auth"] .z-mobile-footer-nav a {
   color: rgb(var(--rgb-white)) !important;
 }
 
-/* Dark mode mode-selection icons: keep a visible glyph, not a pale square. */
-
 
 
 
@@ -1764,10 +1656,6 @@ html.dark body.z-mobile-on[data-mobile-page="auth"] .z-mobile-footer-nav a {
 html.dark body.z-mobile-on[data-mobile-page="mode"] .z-mode-card p {
   color: rgb(var(--rgb-white) / .88) !important;
 }
-
-/* Light board: a little brighter, while lines, diagonals, routes and pieces stay clearer. */
-
-/* A single structural header model applies to desktop and mobile. */
 
 .z-lobby-panel {
   padding: 0 14px 14px !important;
@@ -1810,8 +1698,6 @@ body.z-mobile-on[data-mobile-page="lobby"] .z-lobby-h2 {
   border-radius: 20px 20px 0 0 !important;
   font-size: var(--fs-body) !important;
 }
-
-/* Player rows stay on one line: avatar, name, status, action. */
 
 .z-player-row {
   min-height: 42px;
@@ -1931,8 +1817,6 @@ body.z-mobile-on[data-mobile-page="lobby"] .z-player-row .z-row-actions .btn {
   font-size: .72rem;
 }
 
-/* Disabled invitations must read as unavailable, not as an active action. */
-
 .z-player-row .z-invite-btn.is-invite-disabled,
 .z-player-row .z-invite-btn:disabled {
   opacity: 1 !important;
@@ -1951,20 +1835,9 @@ html.dark .z-player-row .z-invite-btn:disabled {
   border-color: rgb(var(--rgb-danger-400) / .42) !important;
 }
 
-/* Desktop keeps the original pictogram and its label. Mobile uses the
-   localized word only, because Soufla has no universally recognizable icon. */
-
-/* Online refresh uses the same transparent icon treatment as other controls. */
 
 
 
-
-
-/* Keep the orientation control above the bottom drawer handle and away from
-   the gameplay control grid. */
-
-/* This selector deliberately outranks the general lobby action gradient.
-   Disabled invitations are neutral and unmistakably unavailable on every size. */
 
 .z-lobby-panel .z-player-row .z-row-actions .z-invite-btn.is-invite-disabled:disabled,
 body.z-mobile-on[data-mobile-page="lobby"] .z-lobby-panel .z-player-row .z-row-actions .z-invite-btn.is-invite-disabled:disabled {
@@ -1985,14 +1858,6 @@ html.dark body.z-mobile-on[data-mobile-page="lobby"] .z-lobby-panel .z-player-ro
   border-color: rgb(var(--rgb-neutral-500) / .68) !important;
   box-shadow: inset 0 1px 0 rgb(var(--rgb-white) / .08) !important;
 }
-
-/* The orientation control sits on the physical bottom edge with no gap below it. */
-
-/* The orientation control occupies the bottom edge but must remain above the
-   drawer handle, whose full-width surface stays available everywhere else. */
-
-/* The mobile login artwork replaces only the stretched mobile brand image.
-   Desktop keeps the compact application icon. */
 
 .z-auth-mobile-hero {
   display: none;
@@ -2019,15 +1884,9 @@ body.z-mobile-on[data-mobile-page="auth"] .z-auth-mobile-hero {
   border-radius: 0 !important;
 }
 
-/* Keep the orientation action at its existing position, but always above the
-   bottom drawer handle and its pointer layer. */
-
 body.z-mobile-on[data-mobile-page="game"] .z-mobile-game-drawer-handle {
   z-index: 1 !important;
 }
-
-/* The dimensional mode still uses the same canvas and must never make it
-   transparent while a redraw is pending or fails. */
 
 body.board-depth canvas#board {
   background: linear-gradient(180deg, var(--board-bg-start) 0%, var(--board-bg-end) 100%) !important;
@@ -2047,17 +1906,6 @@ body.board-depth canvas#board {
   line-height: 1.65 !important;
 }
 
-/* Strong, opposing outlines keep the flat pieces separate from every board line. */
-
-/* One compact orientation control on every mobile page and in both rotations. */
-
-/* The title/subtitle pair shares one overlay and sits slightly above the
-   visual centre of the mobile login artwork. */
-
-/* Very light application-derived board gradient in light mode. */
-
-/* The log itself owns vertical scrolling in every layout. */
-
 .log,
 body.z-mobile-on[data-mobile-page="game"] .z-mobile-game-drawer .log {
   overflow-y: auto !important;
@@ -2066,17 +1914,7 @@ body.z-mobile-on[data-mobile-page="game"] .z-mobile-game-drawer .log {
   scrollbar-gutter: stable;
 }
 
-/* Restore the original orientation control exactly: compact translucent shell
-   and the original 20px two-device glyph. The same shared component is used on
-   every mobile page. */
 
-/* Strong, comfortable 2D piece separation in the two difficult combinations. */
-
-/* On phones the timer row itself is the one end-capture control. There is no
-   small white clock layered over a hidden button. */
-
-
-/* Unified capture timer colors: white glyphs everywhere; desktop timer uses the shared game-control green. */
 .timer-row,
 .timer-row .clock,
 .timer-row #killClock,

@@ -1,6 +1,3 @@
-// A move is published only after it is stored. When storage fails the object returns to
-// the stored position, so the retry of the same action is applied (not answered as the
-// duplicate of a move that was never saved).
 import assert from 'node:assert/strict';
 import { FakeStorage } from '../helpers/fake-storage.mjs';
 import { stageWorker } from '../helpers/stage-worker.mjs';

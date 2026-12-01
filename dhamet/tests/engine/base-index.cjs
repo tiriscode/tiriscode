@@ -1,6 +1,4 @@
 'use strict';
-// Every official action states the position it was made in (baseMoveIndex). A missing value
-// is an explicit error, a different value is "stale" (not applied), the right value applies.
 const { State, Rules, Authority: Auth } = require('./load.cjs');
 const out = {};
 const fresh = () => State.normalizeGameRecord({ state: { snapshot: State.createInitialGameState({ starter: 1, forcedEnabled: true }) }, turn: 1, moveIndex: 0, ply: 0, status: 'active' });
@@ -18,7 +16,6 @@ out.moveStaleBase = r.ok && r.committed === false ? r.reason : 'applied';
 r = Auth.applyMoveIntent(game, intent({ baseMoveIndex: 0 }), { side: 1 });
 out.moveRightBase = r.ok && r.committed ? 'applied' : (r.error || r.reason);
 
-// An undo request needs a position past the forced opening: play on with legal strict moves.
 const R = require('./reference.cjs');
 let g2 = r.game;
 for (let i = 0; i < 16; i++) {

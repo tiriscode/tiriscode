@@ -1,5 +1,3 @@
-// The deploy guard of the stored data: the real Worker files satisfy the contract, and
-// every kind of change that would hide the stored results from a new deploy is caught.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -12,7 +10,6 @@ const { checkStorageContract } = await import(new URL('file://' + path.join(work
 
 assert.deepEqual(checkStorageContract(workerDir), [], 'the Worker files keep the stored data reachable');
 
-// A scratch copy of the Worker's files that a case edits.
 const scratch = (edit) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'contract-'));
   for (const name of ['wrangler.toml', 'storage-contract.json']) fs.copyFileSync(path.join(workerDir, name), path.join(dir, name));
@@ -46,7 +43,6 @@ for (const [name, edit] of Object.entries(cases)) {
   assert.ok(found.length > 0, `"${name}" is caught`);
   caught[name] = found.length;
 }
-// Changes that do not touch the stored data stay allowed.
 assert.deepEqual(scratch(rewrite('wrangler.toml', 'TURN_TTL_SECONDS = "3600"', 'TURN_TTL_SECONDS = "7200"')), [], 'a changed variable is allowed');
 assert.deepEqual(scratch((dir) => fs.writeFileSync(path.join(dir, 'migrations', '0007_add.sql'), 'CREATE TABLE IF NOT EXISTS x (id TEXT);\n')), [], 'a new additive D1 migration is allowed');
 assert.deepEqual(scratch((dir) => fs.appendFileSync(path.join(dir, 'wrangler.toml'), '\n[[migrations]]\ntag = "v2"\nnew_sqlite_classes = ["Another"]\n')), [], 'a new class in a new migration is allowed');

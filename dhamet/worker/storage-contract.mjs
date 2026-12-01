@@ -1,14 +1,3 @@
-// The deploy-time guard of the stored data (results, points, ranking, accounts).
-//
-// The results live in a Durable Object (class RealtimeObject, object name "global") and the
-// accounts in D1. Both are found again by a new Worker only through names: the Worker name,
-// the binding names, the class name, the D1 database id and the migration history. A deploy
-// that changes one of them does not delete anything, but the new Worker then opens an empty
-// object or database, and the data "disappears" until the deploy is rolled back.
-//
-// checkStorageContract() compares the Worker's files with storage-contract.json and returns
-// the list of violations (empty when the deploy is safe). It is used by the deploy script,
-// which refuses to deploy on any violation, and by the tests.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -95,7 +84,6 @@ export function checkStorageContract(workerDir, contractOverride) {
 
 export { parseWrangler };
 
-// `node dhamet/worker/storage-contract.mjs` prints the violations and exits 1 when there are any.
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const found = checkStorageContract(path.dirname(fileURLToPath(import.meta.url)));
   if (found.length) {

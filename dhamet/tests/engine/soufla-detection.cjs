@@ -33,7 +33,6 @@ function check(b, side) {
       const miss = [...verdict.options].filter((x) => !optA.has(x)); const extra = [...optA].filter((x) => !verdict.options.has(x));
       if (miss.length || extra.length) { stats.optionBad++; note('options', { board: b.join(','), m: R.key(m), miss: miss.slice(0, 3), extra: extra.slice(0, 3) }); continue; }
       if (pend.penalizer !== -side || pend.offenderSide !== side) note('sides', { penalizer: pend.penalizer });
-      // every option must be executable through the app's own resolvers
       const afterViolation = a.board;
       for (const o of pend.options.slice(0, 6)) {
         const rr = A.TurnResolution.resolveSouflaPenalty({ currentBoard: afterViolation, currentDeferredPromotions: [], pending: pend, option: o, penalizer: -side });
@@ -49,7 +48,6 @@ function check(b, side) {
       }
     }
   }
-  // illegal attempts
   const physKeys = new Set(phys.map(R.key));
   for (let k = 0; k < 25; k++) {
     const from = Math.floor(rand() * 81); const len = 1 + Math.floor(rand() * 3); const path = []; let cur = from;

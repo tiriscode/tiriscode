@@ -1,7 +1,6 @@
 'use strict';
 const A = require('./load.cjs'); const R = require('./reference.cjs'); const Rules = A.Rules;
 let bad = [];
-// 1. adjacency per cell and direction + wide/narrow classification
 for (let i = 0; i < 81; i++) {
   const [r, c] = R.rcOf(i);
   for (let d = 0; d < 8; d++) {
@@ -15,11 +14,9 @@ for (let i = 0; i < 81; i++) {
   if (Rules.pointType(i) !== refType) bad.push(`pointType ${r}.${c}`);
 }
 console.log('geometry mismatches:', bad.length, bad.slice(0, 5));
-// 2. initial board
 const ib = R.initialBoard(); const ab = Rules.compact.fromBoard(Rules.createInitialBoard());
 let d = 0; for (let i = 0; i < 81; i++) if (ib[i] !== ab[i]) d++;
 console.log('initial board mismatches:', d, '| pieces', R.counts(ib), '| centre empty:', ab[R.idx(4, 4)] === 0);
-// 3. forced opening vs document
 const cellsOf = (p) => p.map((s) => { const [r, c] = s.split('.').map(Number); return [r, c]; });
 const sameSeq = (app, ref) => JSON.stringify(app) === JSON.stringify(cellsOf(ref));
 let ob = [];
@@ -31,7 +28,6 @@ let ob = [];
   }
 });
 console.log('opening mismatches:', ob.length, ob);
-// 4. does the opening (as written in the document) run through the strict reference rules?  (each forced ply must be legal + a *strict* move)
 function playOpening(starter, choice) {
   const ref = starter === R.TOP ? R.OPEN_TOP : R.OPEN_BOT; const ch = starter === R.TOP ? R.CHOICE_TOP : R.CHOICE_BOT;
   let b = R.initialBoard(); let side = starter; const log = [];

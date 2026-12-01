@@ -1,5 +1,3 @@
-// Deleting the account from the dashboard really sends the deletion request to the server and
-// ends on the success message (it used to stop on a missing function before any request).
 import assert from 'node:assert/strict';
 import { openBrowser } from '../helpers/browser.mjs';
 

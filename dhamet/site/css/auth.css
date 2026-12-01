@@ -1,7 +1,3 @@
-/* ========================================================================== AUTH.CSS ========================================================================== */
-
-/* ========================================================================== AUTH LAYOUT & FORMS ========================================================================== */
-
 .z-auth-page {
   min-height: 100vh;
   display: flex;
@@ -116,8 +112,6 @@
   gap: 10px;
 }
 
-/* ========================================================================== AUTH BRANDING & LANGUAGE CONTROLS ========================================================================== */
-
 .z-auth-seo-card .seo-small {
   display: none;
 }
@@ -168,8 +162,6 @@
   display: block !important;
 }
 
-/* ========================================================================== AUTH FOOTER ========================================================================== */
-
 .z-auth-foot {
   position: fixed;
   left: 0;
@@ -196,8 +188,6 @@
   text-decoration: none;
   opacity: .92;
 }
-
-/* ========================================================================== AUTH SEO CONTENT ========================================================================== */
 
 :root.dark .z-auth-card::before, :root.dark .z-auth-seo-card::before {
   background: radial-gradient(circle at top right, rgb(var(--rgb-secondary-400) / .12), transparent 36%);
@@ -232,8 +222,6 @@
 .z-auth-seo-card .seo-large, .z-auth-msg.is-show {
   display: block;
 }
-
-/* ========================================================================== AUTH PRIMARY ACTIONS ========================================================================== */
 
 .z-auth-page .z-auth-google-top {
   background: var(--z-auth-action-bg) !important;
@@ -309,8 +297,6 @@
   height: 18px;
 }
 
-/* ========================================================================== AUTH FEEDBACK & SUPPORT LINKS ========================================================================== */
-
 .z-auth-msg {
   display: none;
   margin: 12px 0;
@@ -378,8 +364,6 @@ html.dark .z-auth-card, html.dark .z-auth-seo-card {
   border-color: rgb(var(--rgb-primary-400) / .2);
 }
 
-/* ========================================================================== AUTH DARK THEME HARMONIZATION ========================================================================== */
-
 html.dark .z-auth-page, html.dark .z-auth-wrap, html.dark .z-auth-main, html.dark .z-auth-foot {
   color: var(--text);
 }
@@ -389,8 +373,6 @@ html.dark .z-auth-row input, html.dark .z-auth-row select {
   border-color: rgb(var(--rgb-primary-400) / .2);
   color: var(--text);
 }
-
-/* ========================================================================== RESET PASSWORD PAGE ========================================================================== */
 
 .z-reset-page {
   min-height: 100svh;

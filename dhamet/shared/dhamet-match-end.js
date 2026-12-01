@@ -1,13 +1,3 @@
-/*
- * Dhamet shared match-ending helpers v4.
- *
- * Natural endings are always counted from the authoritative board. Non-natural
- * endings are assessed only in a very small, clearly late endgame and only when
- * a tightly bounded rules-based search proves a forced win or forced draw. The
- * identity of the player who left and ordinary material or mobility advantage
- * are never sufficient on their own. This adjudicator is authoritative server
- * logic for online play; computer games do not invoke it for non-natural ends.
- */
 (function (root) {
   'use strict';
 
@@ -21,17 +11,11 @@
   const BOT = Rules ? Rules.BOT : -1;
 
   const POLICY = Object.freeze({
-    // Administrative adjudication is intentionally limited to imminent endings:
-    // either eight pieces or fewer remain, or one side has only a lone king and
-    // no more than ten pieces remain in total. Natural endings are still checked
-    // before this gate and always count.
     maxEndgamePieces: 8,
     maxLoneKingPieces: 10,
     minNormalInitialPieces: 40,
     minCapturedRatio: 0.85,
     minFallbackPly: 48,
-    // The search is bounded by a count of positions only, so the same position
-    // gets the same outcome on every device and on the server.
     maxSearchNodes: 600,
     searchDepthByPieces: Object.freeze([
       Object.freeze({ maxPieces: 4, depth: 12 }),
@@ -152,8 +136,6 @@
     return State.activateDeferredPromotions(board, pending, mover);
   }
 
-  // Only called for a settled position: assessInterruptedPosition resolves a
-  // pending soufla / open chain first, so no outcome is read before that.
   function naturalOutcome(board, mover) {
     const counts = countBoard(board);
     if (counts.top === 0) return { terminal: true, winner: BOT, outcome: 'win', reason: 'no_pieces' };
@@ -368,9 +350,6 @@
       sideToMove: mover,
     });
 
-    // The soufla comes first: while its owner has not claimed or given up the
-    // right, the position is not final and no result (draw, no pieces, no
-    // moves) may be read from it.
     if (hasUnresolvedTurn(game)) {
       return {
         count: false,

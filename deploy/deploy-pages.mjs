@@ -33,13 +33,13 @@ function run(cmd, args, cwd = root) {
 
 const prep = spawnSync('node', ['deploy/prepare-pages.mjs'], { cwd: root, stdio: 'inherit', shell: process.platform === 'win32' });
 if (prep.status !== 0) process.exit(prep.status || 1);
-if (!project) fail('Set cloudflare.pagesProjectName in package.json to the main OuglSoft Pages project name.');
+if (!project) fail('Set cloudflare.pagesProjectName in package.json to the main Pages project name.');
 if (!fs.existsSync(path.join(root, '.deploy', 'site', 'dhamet', 'index.html'))) fail('Prepared Dhamet index is missing.');
 const apkDir = path.join(root, '.deploy', 'site', 'assets', 'downloads', 'apps');
 for (const name of fs.existsSync(apkDir) ? fs.readdirSync(apkDir) : []) {
   if (!name.endsWith('.apk')) continue;
   if (fs.statSync(path.join(apkDir, name)).size > 25 * 1024 * 1024) {
-    fail(name + ' exceeds the Pages 25 MiB asset limit. Upload it to the OUGLSOFT_APK_DOWNLOADS R2 bucket (key assets/downloads/apps/' + name + ') and keep it out of site/assets/downloads/apps/.');
+    fail(name + ' exceeds the Pages 25 MiB asset limit. Upload it to the R2 bucket bound as TIRISCODE_APK_DOWNLOADS (key assets/downloads/apps/' + name + ') and keep it out of site/assets/downloads/apps/.');
   }
 }
 run('npx', ['--yes', 'wrangler', 'pages', 'deploy', '.deploy/site', '--project-name', project, '--branch', branch]);

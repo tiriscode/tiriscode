@@ -1,5 +1,3 @@
-// The per-address request window (login, leaderboard) is kept in the object's memory only:
-// no storage write and no alarm per request, and the limit still holds.
 import assert from 'node:assert/strict';
 import { FakeStorage } from '../helpers/fake-storage.mjs';
 import { stageWorker } from '../helpers/stage-worker.mjs';

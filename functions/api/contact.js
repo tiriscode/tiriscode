@@ -1,6 +1,6 @@
-const DEFAULT_TO = 'contact@ouglsoft.com';
+const DEFAULT_TO = 'contact@tiriscode.com';
 const DEFAULT_CC = '';
-const DEFAULT_FROM = 'OuglSoft Contact <contact@ouglsoft.com>';
+const DEFAULT_FROM = 'TirisCode Contact <contact@tiriscode.com>';
 const MAX_CONTENT_LENGTH = 16 * 1024;
 
 function json(body, status = 200) {
@@ -38,7 +38,7 @@ function splitEmails(value) {
 
 function subjectLine(subject) {
   const compact = clean(subject, 120).replace(/[\r\n]+/g, ' ');
-  return compact ? `OuglSoft website contact: ${compact}` : 'OuglSoft website contact message';
+  return compact ? `TirisCode website contact: ${compact}` : 'TirisCode website contact message';
 }
 
 async function readPayload(request) {
@@ -60,7 +60,7 @@ async function sendWithResend(env, payload) {
   const from = clean(env.CONTACT_FROM_EMAIL || DEFAULT_FROM, 220);
 
   const text = [
-    `Source: OuglSoft website`,
+    `Source: TirisCode website`,
     `Name: ${payload.name}`,
     `Email: ${payload.email}`,
     `Subject: ${payload.subject}`,
@@ -72,8 +72,8 @@ async function sendWithResend(env, payload) {
 
   const html = `
     <div style="font-family:Arial,sans-serif;line-height:1.6;color:#111827">
-      <h2>New OuglSoft website contact message</h2>
-      <p><strong>Source:</strong> OuglSoft website</p>
+      <h2>New TirisCode website contact message</h2>
+      <p><strong>Source:</strong> TirisCode website</p>
       <p><strong>Name:</strong> ${escapeHtml(payload.name)}</p>
       <p><strong>Email:</strong> ${escapeHtml(payload.email)}</p>
       <p><strong>Subject:</strong> ${escapeHtml(payload.subject)}</p>

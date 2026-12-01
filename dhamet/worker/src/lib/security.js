@@ -1,10 +1,3 @@
-/*
- * Shared Cloudflare security/token helpers.
- *
- * Official owner for base64url conversion and cryptographically random tokens.
- * Password hashing and session semantics remain in cloudflare/src/index.js.
- */
-
 export function base64url(bytes) {
   let bin = '';
   const u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);

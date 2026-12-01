@@ -33,19 +33,6 @@ import {
   bumpVersions,
 } from '../lib/realtime-tree.js';
 
-/*
- * Cloudflare Durable Object for realtime data and authoritative GameRoom state.
- *
- * Scope rules:
- * - global scope keeps lobby/account-adjacent realtime data.
- * - game:<id> scopes isolate live games, chat, spectators, and WebRTC signaling.
- * - Official PvP moves are reduced here with shared/dhamet-authority.js.
- *
- * This file intentionally contains no DOM, client UI, AI player, or duplicated
- * Dhamet move rules. It owns storage, websocket fanout, participant checks, and
- * the server-authoritative application of already-shared rule logic.
- */
-
 const Rules = globalThis.DhametRules;
 const MoveCore = globalThis.DhametMove;
 const SouflaCore = globalThis.DhametSoufla;
@@ -116,11 +103,6 @@ function splitPersistedVersions(versionsValue, rootSplit) {
   return { realtime, stats };
 }
 
-// The stats domain (profiles and leaderboard) is stored one entry per player
-// (`stats:profile:<uid>`, `stats:leaderboard:<uid>`), the ranking order in chunks, and the per-match
-// markers apart from the profiles. This is the layout of the released Worker and the only one: the
-// older places (`state`, `statsState`, `root`, `versions`) are read as well and moved into it, and
-// nothing is removed before its replacement is written, so no player stored anywhere is hidden.
 const STATS_PROFILE_PREFIX = 'stats:profile:';
 const STATS_LEADERBOARD_PREFIX = 'stats:leaderboard:';
 const STATS_ORDER_PREFIX = 'stats:leaderboard-order:';
@@ -204,8 +186,6 @@ function isPlainMap(value) {
   return !!value && typeof value === 'object' && !Array.isArray(value);
 }
 
-// Every stored player carries the time of its own last change (a profile `updatedAt`, a leaderboard
-// row `lastActivity`). That time, not a version counter, tells which of two copies is the newer one.
 function statsEntryStamp(top, value) {
   if (!value || typeof value !== 'object') return 0;
   const n = (x) => Number(x) || 0;
@@ -214,9 +194,6 @@ function statsEntryStamp(top, value) {
   return 0;
 }
 
-// How much history a stored player holds: the number of games it counts. Games only ever add up, so of
-// two copies of one player the one with more games contains the other; a copy that is merely newer may
-// have been started from nothing (a release that could not see the earlier results) and holds less.
 function statsEntryWeight(top, value) {
   if (!value || typeof value !== 'object') return 0;
   const n = (x) => Math.max(0, Number(x) || 0);
@@ -228,12 +205,9 @@ function statsEntryWeight(top, value) {
   return 0;
 }
 
-// Takes from `other` (another stored copy of the stats) the players `base` lacks or holds in a smaller or
-// older form. Of two copies of a player the one with more games wins; with equal games the newer one.
 function mergeNewerStats(base, other) {
   const unchanged = { stats: base, changed: false };
   if (!other || !isPlainMap(other.root)) return unchanged;
-  // First pass: what would be taken. Nothing is copied when the answer is "nothing".
   const takes = [];
   for (const top of STATS_ENTRY_KEYS) {
     const theirs = other.root[top];
@@ -244,7 +218,6 @@ function mergeNewerStats(base, other) {
       if (entry === undefined || entry === null) continue;
       const mine = mineAll ? mineAll[uid] : undefined;
       const path = top + '/' + uid;
-      // The entry's own time; the version of its path only when the entry carries none.
       const stamp = statsEntryStamp(top, entry) || Number(other.versions && other.versions[path]) || 0;
       let take;
       if (mine === undefined || mine === null) take = true;
@@ -260,7 +233,6 @@ function mergeNewerStats(base, other) {
   if (!takes.length) return unchanged;
   const root = clone(base.root);
   const versions = Object.assign({}, base.versions);
-  // The versions of an entry's paths (`profiles/<uid>`, `profiles/<uid>/stats`, ...), grouped once.
   const theirPaths = new Map();
   for (const path of Object.keys(other.versions || {})) {
     const parts = path.split('/');
@@ -275,7 +247,6 @@ function mergeNewerStats(base, other) {
     for (const own of theirPaths.get(path) || []) versions[own] = other.versions[own];
     versions[top] = Math.max(Number(versions[top]) || 0, Number(other.versions && other.versions[top]) || 0, stamp);
   }
-  // The stored order no longer matches the players; it is rebuilt from them.
   for (const key of ['leaderboardOrderV2', 'leaderboardOrderSchema']) { delete root[key]; delete versions[key]; }
   return { stats: { root, versions }, changed: true };
 }
@@ -303,7 +274,6 @@ function normalizeGameMoveBody(body) {
   return body;
 }
 
-// The rollback history of an active game is bounded by the authority (UNDO_HISTORY_PLIES), so every write of a game stays the same size however long it runs.
 export class RealtimeObject {
   constructor(ctx, env) {
     this.ctx = ctx;
@@ -358,8 +328,6 @@ export class RealtimeObject {
     const merged = mergePersistedState(baseState, packedStats);
     const splitRoot = splitPersistedRoot(merged.root);
     const legacyStats = splitRoot.stats;
-    // The oldest `root` key is read even when `state` exists (a release that kept both): a player found
-    // only there comes in, and of two copies the one with more games wins.
     if (packed && legacyRoot && typeof legacyRoot === 'object') {
       Object.assign(legacyStats, mergeNewerStats({ root: legacyStats, versions: {} }, { root: splitPersistedRoot(legacyRoot).stats, versions: {} }).stats.root);
     }
@@ -373,8 +341,6 @@ export class RealtimeObject {
       const prefix = text.startsWith(STATS_PROFILE_PREFIX) ? STATS_PROFILE_PREFIX : STATS_LEADERBOARD_PREFIX;
       return isGuestUid(text.slice(prefix.length));
     });
-    // The stored entries and any older copy still lying around (a combined value written by a release that was
-    // put back in service): a player found in only one comes in, of two copies the one with more games wins.
     const combined = mergeNewerStats({ root: { profiles: persistedProfiles, leaderboardV1: persistedLeaderboard }, versions: {} }, { root: legacyStats, versions: {} }).stats.root;
     const profiles = Object.assign({}, combined.profiles);
     const leaderboard = Object.assign({}, combined.leaderboardV1);
@@ -605,8 +571,6 @@ export class RealtimeObject {
       statsWrites[STATS_ORDER_META_KEY] = { schema: 2, chunkSize: STATS_ORDER_CHUNK_SIZE, count: nextOrder.length, chunks: chunks.length, updatedAt: now() };
     }
     const statsChanged = this._statsStorageMigrationPending || Object.keys(statsWrites).length > 0 || statsDeletes.length > 0;
-    // The player entries are written before the realtime value, and nothing is deleted before everything is
-    // written: whatever step the Worker stops at, every player is still readable from where it was.
     await storagePutBatches(this.ctx.storage, statsWrites);
     await storagePutBatches(this.ctx.storage, writes);
     const deletes = [];
@@ -711,9 +675,6 @@ export class RealtimeObject {
   _isSocketExpired(sess, atValue) {
     if (!sess || !sess.official) return false;
     const expiresAt = Number(sess.authExpiresAt) || 0;
-    // Sockets created by older deployments do not carry an expiry attachment;
-    // close them once after deployment so the client reconnects through current
-    // authentication instead of remaining authorized indefinitely.
     if (!expiresAt) return true;
     return Number(atValue || now()) >= expiresAt;
   }
@@ -881,10 +842,6 @@ export class RealtimeObject {
     const absenceMs = Number(PresenceCore && PresenceCore.POLICY && PresenceCore.POLICY.opponentAbsenceMs) || 120000;
     const disconnectedAt = Number(presence && presence.disconnectedAt) || 0;
     const lastSeenAt = Number(presence && (presence.updatedAt || presence.connectedAt || presence.joinedAt)) || 0;
-    // A persisted online flag is only advisory. The active game socket above is
-    // authoritative; without it, the last persisted timestamp must age out.
-    // Legacy matches may not have disconnectedAt. Their last persisted presence
-    // remains a conservative fallback until the socket-based state is written.
     const ttl = Number(PresenceCore && PresenceCore.POLICY && PresenceCore.POLICY.gamePresenceTtlMs) || 45000;
     const baseline = disconnectedAt || lastSeenAt || Number(game && (game.acceptedAt || game.startedAt || game.createdAt)) || at;
     const claimAt = baseline + absenceMs + (disconnectedAt ? 0 : ttl);
@@ -2501,9 +2458,6 @@ export class RealtimeObject {
     try {
       await this._save();
     } catch (err) {
-      // Nothing is published that is not stored. Memory returns to the stored
-      // position, so a retry of the same action is applied instead of being answered
-      // as the duplicate of a move that was never saved.
       this.root = beforeRoot;
       this.versions = versionsBefore;
       throw err;
@@ -2754,9 +2708,6 @@ export class RealtimeObject {
     return json({ ok: true, committed: true, game, moveIndex: reduced.moveIndex || game.moveIndex || 0, ply: reduced.ply || game.ply || 0 });
   }
 
-  // Request-rate window of one client identity. It lives in the object's memory only:
-  // a window lasts at most a minute or so, so nothing is written to storage per request,
-  // and losing it when the object is evicted merely starts a fresh window.
   _consumeRequestRate(body) {
     const limit = Math.max(1, Math.min(10000, Number(body && body.limit || 1) || 1));
     const windowMs = Math.max(1000, Math.min(24 * 60 * 60 * 1000, Number(body && body.windowMs || 60000) || 60000));
@@ -2842,9 +2793,6 @@ export class RealtimeObject {
       next.reconnectGraceUntil = at + ROOM_RECONNECT_GRACE_MS;
       next.lastLiveAt = Number(current.lastLiveAt || at) || at;
       delete next.unlistedAt;
-      // Keep the private return-to-match record for as long as the authoritative
-      // game itself remains recoverable. Public listing still ends after the
-      // short reconnect grace below.
       next.leaseUntil = Math.max(Number(next.leaseUntil || 0) || 0, at + ABANDONED_GAME_RETENTION_MS);
       next.cleanupAt = next.leaseUntil;
     } else {
@@ -2985,8 +2933,6 @@ export class RealtimeObject {
     const hasGames = !!(hasGameNamespace && this.root.games && Object.keys(this.root.games).length);
     const hasPendingStats = !!(this.pendingOfficialStats && Object.keys(this.pendingOfficialStats).length);
     if (!hasGameNamespace || hasGames || hasPendingStats) return false;
-    // Only the storage of a finished game may be emptied. An object that holds players' results (the
-    // global one) is never emptied, whatever else it holds: its empty games namespace is just removed.
     if (this._holdsPlayerStats()) {
       delete this.root.games;
       bumpVersions(this.versions, ['games']);
@@ -3339,8 +3285,6 @@ export class RealtimeObject {
     return { root: split.stats, versions: splitPersistedVersions(this.versions || { '': now() }, split).stats };
   }
 
-  // A copy of every player's stored stats for the owner to keep outside this object. It only reads.
-  // With `raw` the stored keys are added exactly as they are on disk, whatever their layout.
   async _exportStats(body) {
     const stats = this._currentStats();
     const result = { ok: true, format: 1, exportedAt: now(), counts: this._statsCounts(stats), stats };
@@ -3352,9 +3296,6 @@ export class RealtimeObject {
     return json(result);
   }
 
-  // Adds the players of an exported copy to what is stored. It never removes a player and never
-  // lowers one: a player already stored is replaced only by a copy that holds more games (or the same
-  // games and a newer change). Without `apply` it only reports what would change.
   async _importStats(body) {
     const given = body && body.stats && typeof body.stats === 'object' ? body.stats : null;
     if (!given || !isPlainMap(given.root)) return json({ ok: false, error: 'stats/import-invalid' }, 400);
@@ -3452,7 +3393,6 @@ export class RealtimeObject {
     const maintenanceChangedPaths = new Set();
     let shouldReschedule = true;
     try {
-      // Rate objects written by earlier versions are removed once their window has passed.
       if (this.root && this.root.kind === 'rate-limit') {
         const purgeAt = Number(this.root.purgeAt || 0) || 0;
         if ((!purgeAt || purgeAt <= at) && !this._holdsPlayerStats()) {
@@ -3773,9 +3713,7 @@ export class RealtimeObject {
           for (const key of Object.keys(cur)) {
             ws.send(JSON.stringify({ type: 'child', event: 'child_added', id: sub.id, path: childPath(sub.path, key), key, value: cur[key], version: this._versionForPath(childPath(sub.path, key)) }));
           }
-        } else if (sub.event === 'child_changed' || sub.event === 'child_removed') {
-          // Changed/removed live streams do not emit existing children at attach time.
-        } else {
+        } else if (sub.event !== 'child_changed' && sub.event !== 'child_removed') {
           ws.send(JSON.stringify({ type: 'value', id: sub.id, path: sub.path, value: getAt(this.root, sub.path), version: this._versionForPath(sub.path) }));
         }
       } catch (_) {}

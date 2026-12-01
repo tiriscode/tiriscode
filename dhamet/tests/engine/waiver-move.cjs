@@ -1,5 +1,4 @@
 'use strict';
-// صاحب حق السوفلة يتنازل بمباشرة نقلة جديدة: ماذا تُسجّل النتيجة؟
 const A = require('./load.cjs'); const R = require('./reference.cjs'); const { State, Rules, Authority: Auth } = A;
 function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const rand = rng(11); const pm = (m, by, base, id) => ({ gameId: 'g', clientMoveId: id, baseMoveIndex: base, move: { by, from: m.from, to: m.path[m.path.length - 1], path: m.path.slice(), jumps: m.jumps || [] } });

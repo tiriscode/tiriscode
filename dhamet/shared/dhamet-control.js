@@ -1,10 +1,3 @@
-/*
- * Dhamet shared GameRoom control helpers v2.
- *
- * Runtime-neutral helpers for official PvP control actions. This module only
- * normalizes intent payloads and derives rollback metadata from GameRecord data.
- * It contains no DOM, storage, WebSocket, Cloudflare, or UI behavior.
- */
 (function (root) {
   'use strict';
 
@@ -110,8 +103,6 @@
     if (!snap) return { ok: false, error: 'control/invalid-state' };
     if (snap.inChain) return { ok: false, error: 'control/in-chain' };
     if (Number(g.ply || 0) <= 0) return { ok: false, error: 'control/no-undo' };
-    // A settled penalty (removal or forced capture) is final: the move that
-    // earned it can no longer be taken back.
     if (g.lastMove && g.lastMove.kind === 'soufla') return { ok: false, error: 'control/undo-closed-after-soufla' };
     const previous = previousStateForUndo(g);
     if (!previous) return { ok: false, error: 'control/missing-previous-state' };
@@ -146,7 +137,6 @@
     const prev = states[String(prevPly)];
     const payload = State && typeof State.normalizeStatePayload === 'function' ? State.normalizeStatePayload(prev || {}) : prev;
     if (!payload || !payload.snapshot) return null;
-    // The soufla right the game held in that position, stored beside the state.
     const soufla = prev && prev.soufla && typeof prev.soufla === 'object' ? clone(prev.soufla) : null;
     return { ply: prevPly, state: payload, soufla };
   }

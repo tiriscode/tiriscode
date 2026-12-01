@@ -1,6 +1,3 @@
-// A handler that fails after it has returned its promise (an expired session, a storage
-// error) must be answered by the Worker as a JSON error with its status, never thrown
-// out of the Worker as an unhandled exception.
 import assert from 'node:assert/strict';
 import { stageWorker } from '../helpers/stage-worker.mjs';
 
@@ -16,7 +13,7 @@ const routes = [
 ];
 const seen = {};
 for (const [method, path] of routes) {
-  const request = new Request('https://ouglsoft.com' + path, { method, headers: { 'content-type': 'application/json' }, body: method === 'POST' ? '{}' : undefined });
+  const request = new Request('https://tiriscode.com' + path, { method, headers: { 'content-type': 'application/json' }, body: method === 'POST' ? '{}' : undefined });
   let res;
   try { res = await worker.fetch(request, env, { waitUntil() {} }); }
   catch (err) { assert.fail(`${method} ${path} threw out of the Worker: ${err && err.message}`); }

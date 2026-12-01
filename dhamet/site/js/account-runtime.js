@@ -1,4 +1,3 @@
-/* Dhamet account/profile/stat client v1. */
 (function () {
   'use strict';
   function safeJson(text) { try { return JSON.parse(text); } catch (_) { return null; } }
@@ -48,9 +47,6 @@
     } catch (_) { return ''; }
   }
   function pendingKey(uid) { return PVC_PENDING_PREFIX + String(uid || '').trim() + '.v2'; }
-  // When the browser storage is full or unavailable the queue lives in memory
-  // for the life of the page, so a result is not lost just because it could not
-  // be written down.
   var pvcMemoryPending = {};
   function readPendingPvcResults(uid) {
     var ownerUid = String(uid || currentUid() || '').trim();
@@ -100,8 +96,6 @@
     var status = Number(error && error.status || 0) || 0;
     return !status || status === 429 || status >= 500;
   }
-  // 401: the session ended. The result is kept and sent after signing in again
-  // (the sign-in listener below flushes it); retrying now could not succeed.
   function sessionEndedPvcError(error) {
     return Number(error && error.status || 0) === 401;
   }

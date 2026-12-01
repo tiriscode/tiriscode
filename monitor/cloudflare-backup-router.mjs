@@ -4,10 +4,10 @@ import { appendFileSync } from 'node:fs';
 const now = Date.now();
 const activationThreshold = clampNumber(process.env.DHAMET_ACTIVATION_THRESHOLD, 90, 1, 100);
 const forceMode = String(process.env.FORCE_MODE || 'auto').trim().toLowerCase();
-const statusEndpoint = String(process.env.DHAMET_ROUTE_STATUS_ENDPOINT || 'https://ouglsoft.com/dhamet/api/backend-route').trim();
-const controlEndpoint = String(process.env.DHAMET_ROUTE_CONTROL_ENDPOINT || 'https://ouglsoft.com/dhamet/api/backend-route/control').trim();
+const statusEndpoint = String(process.env.DHAMET_ROUTE_STATUS_ENDPOINT || 'https://tiriscode.com/dhamet/api/backend-route').trim();
+const controlEndpoint = String(process.env.DHAMET_ROUTE_CONTROL_ENDPOINT || 'https://tiriscode.com/dhamet/api/backend-route/control').trim();
 const controlSecret = required('DHAMET_BACKUP_CONTROL_SECRET');
-const backupUrl = String(process.env.DHAMET_BACKUP_URL || 'https://dhamet2.ouglsoft.com/pages/loby.html?emergency=1').trim();
+const backupUrl = String(process.env.DHAMET_BACKUP_URL || 'https://dhamet2.tiriscode.com/pages/loby.html?emergency=1').trim();
 const firebaseRouteControlUrl = String(process.env.FIREBASE_ROUTE_CONTROL_URL || 'https://dhamet2-default-rtdb.firebaseio.com/system/backupRoute.json').trim();
 const graphqlEndpoint = 'https://api.cloudflare.com/client/v4/graphql';
 const confirmationRequiredRuns = Math.max(2, Math.min(3, Math.floor(clampNumber(process.env.DHAMET_CONFIRMATION_REQUIRED_RUNS, 3, 2, 3))));
@@ -257,9 +257,6 @@ function confirmedAutoDecision(initialMetrics, previousControl = {}) {
       readings = [...previous.readings, currentReading].slice(-confirmationRequiredRuns);
       spacing = 'scheduled-follow-up';
     } else {
-      // Manual re-runs or duplicate schedule delivery must not be counted as a
-      // separate confirmation. Keep the prior timestamp so the next normal
-      // five-minute run can advance the sequence.
       count = previous.count;
       firstObservedAt = previous.firstObservedAt || previous.lastObservedAt || checkedAt;
       lastObservedAt = previous.lastObservedAt || checkedAt;
@@ -388,8 +385,6 @@ async function writeFirebaseControl(control) {
   const headers = { authorization: `Bearer ${token}`, accept: 'application/json' };
   const incoming = publicMirrorControl(control);
 
-  // Conditional writes prevent an older delayed workflow from replacing a
-  // newer routing decision in Firebase.
   for (let attempt = 0; attempt < 3; attempt += 1) {
     const currentResponse = await fetchWithTimeout(firebaseRouteControlUrl, {
       method: 'GET',
@@ -454,8 +449,6 @@ async function persistControl(control) {
 const previous = await readPreviousControl();
 const previousBackupActive = previous && previous.enabled === true && String(previous.mode || '') === 'backup-emergency' && Number(previous.validUntil || 0) > now;
 
-// If a confirmed emergency decision is already active, repair the Firebase
-// mirror once and ask the workflow to disable itself until the daily wake-up.
 if (forceMode === 'auto' && previousBackupActive) {
   const mirror = await writeFirebaseControl(previous);
   setGithubOutput('disable_monitor', 'true');
@@ -515,8 +508,6 @@ if (shouldDisableMonitor) {
   setGithubOutput('disable_monitor', 'true');
   setGithubOutput('disable_reason', 'capacity-threshold-confirmed');
 }
-// A reading above the threshold that is still waiting for its follow-up confirmations: the
-// workflow runs this script again (after a pause) only while this is "true".
 setGithubOutput('confirmation_pending', forceMode === 'auto' && confirmation && confirmation.state === 'pending' ? 'true' : 'false');
 console.log(JSON.stringify({
   ok: true,

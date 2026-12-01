@@ -1,12 +1,9 @@
-// Pressing "end capture" while the forced opening still requires the rest of the chain must be
-// refused without stopping the capture clock; the clock stops only when ending is accepted.
 import assert from 'node:assert/strict';
 import { openBrowser, openGame } from '../helpers/browser.mjs';
 
 const env = await openBrowser();
 try {
   const page = await openGame(env);
-  // play the forced opening up to the human's chain ply (through the game's own helpers)
   const at = await page.evaluate(() => {
     for (let guard = 0; guard < 12; guard++) {
       const info = getForcedOpeningInfo();

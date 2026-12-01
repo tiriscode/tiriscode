@@ -1,5 +1,3 @@
-// Against the computer, undoing the computer's move leaves the player time to undo their own move as
-// well: the computer waits a few seconds before it replays, and a second undo cancels that replay.
 import assert from 'node:assert/strict';
 import { openBrowser, openGame } from '../helpers/browser.mjs';
 
@@ -10,7 +8,6 @@ try {
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e && e.message || e)));
 
-  // a quiet position, the human to move, no forced opening
   const setup = () => page.evaluate(() => {
     const ai = aiSide(); const human = humanSide();
     const board = Array.from({ length: 9 }, () => Array(9).fill(0));
@@ -26,7 +23,6 @@ try {
     if (Game.player !== human) return { ok: false };
     const ok = applyMove(from, to, false, null);
     Turn.finishTurnAndSoufla();
-    // as the board click handler does after the human's move
     if (!Game.awaitingPenalty && !Game.gameOver && Game.player === aiSide()) window.AI.scheduleMove();
     return { ok: ok !== false, history: Game.history.length };
   });
@@ -35,12 +31,10 @@ try {
   await setup();
   const first = await humanMoves();
   assert.equal(first.ok, true, 'the human move is played');
-  // the computer answers
   await page.waitForFunction(() => Game.player === humanSide() && Game.history.length >= 2, null, { timeout: 20000 });
   const afterComputer = await state();
   assert.equal(afterComputer.history, 2);
 
-  // the player undoes the computer's move: it is the computer's turn again, but it does not replay at once
   const undoneAt = Date.now();
   const undone = await page.evaluate(() => window.performLocalUndo());
   assert.equal(undone, true);
@@ -54,7 +48,6 @@ try {
   assert.equal(still.history, 1);
   results.notThinkingAfterMs = Date.now() - undoneAt;
 
-  // a second undo takes back the player's own move, and the computer never replays
   const undoneTwice = await page.evaluate(() => window.performLocalUndo());
   assert.equal(undoneTwice, true);
   const back = await state();
@@ -66,7 +59,6 @@ try {
   assert.equal(quiet.history, 0);
   results.secondUndoCancelsReplay = 'ok';
 
-  // left alone, the computer does play after the delay
   await humanMoves();
   await page.waitForFunction(() => Game.player === humanSide() && Game.history.length >= 2, null, { timeout: 20000 });
   await page.evaluate(() => window.performLocalUndo());

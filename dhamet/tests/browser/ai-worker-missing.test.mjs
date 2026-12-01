@@ -1,5 +1,3 @@
-// The computer must still answer when its worker cannot be used (no Worker support, or the
-// worker file fails to load): its Soufla right is resolved locally instead of freezing the game.
 import assert from 'node:assert/strict';
 import { openBrowser } from '../helpers/browser.mjs';
 
@@ -17,7 +15,6 @@ try {
     await page.goto(`${env.site.origin}/pages/game.html`, { waitUntil: 'load' });
     await page.waitForFunction(() => typeof Game !== 'undefined' && Game.board && typeof UI !== 'undefined', null, { timeout: 15000 });
 
-    // the human ignores a capture that is available; the computer holds the right to punish it
     const setup = await page.evaluate(() => {
       const ai = aiSide(); const human = humanSide();
       const board = Array.from({ length: 9 }, () => Array(9).fill(0));

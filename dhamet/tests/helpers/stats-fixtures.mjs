@@ -1,9 +1,5 @@
-// Players and their stored form for the stats tests. The layout written here is the one the released Worker
-// reads and writes (one key per player, the ranking in chunks, a meta entry), so a test that fills a storage
-// with it checks the real data format, and a test that reads a storage back checks what a rollback would find.
 export const T0 = 1_700_000_000_000;
 
-// `count` players u0..u<count-1>; `games(n)` is the number of games of player n.
 export function players(count, games = (n) => n) {
   const profiles = {}; const leaderboardV1 = {}; const order = [];
   for (let n = 0; n < count; n++) {
@@ -15,13 +11,11 @@ export function players(count, games = (n) => n) {
   return { profiles, leaderboardV1, order };
 }
 
-// The stats as the combined value of the older releases (`statsState`, or inside `state` / `root`).
 export const combinedValue = (stats) => ({
   root: { profiles: stats.profiles, leaderboardV1: stats.leaderboardV1, leaderboardOrderV2: stats.order, leaderboardOrderSchema: 2 },
   versions: { profiles: T0, leaderboardV1: T0, leaderboardOrderV2: T0, '': T0 },
 });
 
-// Writes the stats into `storage` exactly as the released Worker stores them.
 export function releasedLayout(storage, stats, chunkSize = 500) {
   for (const [uid, profile] of Object.entries(stats.profiles)) storage.map.set('stats:profile:' + uid, structuredClone(profile));
   for (const [uid, row] of Object.entries(stats.leaderboardV1)) storage.map.set('stats:leaderboard:' + uid, structuredClone(row));
@@ -31,7 +25,6 @@ export function releasedLayout(storage, stats, chunkSize = 500) {
   storage.map.set('stats:leaderboard-order-meta', { schema: 2, chunkSize, count: stats.order.length, chunks: chunks.length, updatedAt: T0 });
 }
 
-// What a storage holds, as the released Worker would read it back: the players and the ranking order.
 export function readReleasedLayout(storage) {
   const profiles = {}; const leaderboardV1 = {}; const order = [];
   for (const [key, value] of [...storage.map.entries()].sort(([a], [b]) => (a < b ? -1 : 1))) {

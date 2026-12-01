@@ -1,8 +1,3 @@
-// Names the linter accepts as defined without a declaration in the file that uses them.
-// Three groups: what the browser provides, what the Cloudflare Worker provides, and the
-// names the Dhamet scripts share with one another (they are classic scripts loaded one
-// after the other, so a name declared at the top level of one file is used by the next).
-
 const names = (text) => Object.fromEntries(text.trim().split(/\s+/).map((name) => [name, 'readonly']));
 
 export const browserGlobals = names(`
@@ -32,9 +27,6 @@ export const nodeGlobals = names(`
   require module exports __dirname __filename
 `);
 
-// Shared between the Dhamet scripts of the site (declared at the top level of one file,
-// used from others). A new name that is not declared in its own file or listed here is
-// reported, which is what catches a misspelled or missing name before it reaches players.
 export const appGlobals = names(`
   AI Game Input Modal Online Turn UI Visual ZAuth ZShell
   BOARD_N BOT TOP FO_BOT FO_TOP DIAG_A_SEGMENTS DIAG_B_SEGMENTS
@@ -50,8 +42,6 @@ export const appGlobals = names(`
   setupInitialBoard snapshotState syncEndKillAvailability t toViewRC valueAt
 `);
 
-// Names the browser tests use inside page.evaluate (they run in the game page, not in Node):
-// browser classes the base list leaves out, and the page's own globals.
 export const pageTestGlobals = names(`
   Storage MouseEvent ErrorEvent PromiseRejectionEvent I18N CloudflareAuth DhametGameRoomClient DhametRules
   DhametTurnResolutionShared applyForcedOpeningInfo finishForcedOpeningAppliedTurn boardIdxFromClient

@@ -1,10 +1,3 @@
-/*
- * Dhamet shared authoritative match reducer v6.
- *
- * Pure GameRoom transition logic. This is the single shared place that turns a
- * player MoveIntent into an official match state. It deliberately contains no
- * DOM, storage, WebSocket, Cloudflare, scoring, or account logic.
- */
 (function (root) {
   'use strict';
 
@@ -31,9 +24,6 @@
 
   const TOP = Rules.TOP;
   const BOT = Rules.BOT;
-  // How many plies back an undo can reach. The game record keeps its starting
-  // position and this many recent positions, so that every write stays the same
-  // size however long the match runs.
   const UNDO_HISTORY_PLIES = 8;
 
   const clone = Utils.cloneJson;
@@ -52,9 +42,6 @@
     return State.normalizeGameRecord(game);
   }
 
-  // Every action states the position it was made in. A missing or invalid value is an
-  // explicit error (never a skipped check); a different value means the position has
-  // moved on, so the action is not applied.
   function checkBaseMoveIndex(record, normalized) {
     const base = normalized ? normalized.baseMoveIndex : null;
     if (!Number.isInteger(base) || base < 0) return { ok: false, error: 'action/missing-base-move-index', game: record };
@@ -200,19 +187,12 @@
     const currentMoveCount = Math.max(0, Number(currentSnap && currentSnap.moveCount || 0) || 0);
     const baseMoveCount = Math.max(0, Number(base && base.moveCount || 0) || 0);
     const decision = applied && applied.decision ? applied.decision : null;
-    // A soufla resolution settles the already-recorded offending turn. Removal
-    // keeps the current post-violation position; force replays exactly one turn
-    // from the turn-start snapshot. Neither creates a second game turn.
     const resolvedMoveCount = decision && decision.kind === 'force'
       ? Math.max(currentMoveCount, baseMoveCount + 1)
       : Math.max(currentMoveCount, baseMoveCount);
 
     const pending = State.normalizeDeferredPromotions(applied && applied.deferredPromotions);
     if (applied && applied.promotionPending) pending.push(clone(applied.promotionPending));
-    // The forced capture is the offender's replacement turn. Once it finishes,
-    // the penalizer's next turn starts immediately, so any crown that had been
-    // waiting through the offender's turn must become active in the authoritative
-    // state now. A new crown earned by the forced offender remains deferred.
     const activated = State.activateDeferredPromotions(board, pending, nextTurn);
     if (!activated || !activated.ok) return null;
     const resolvedBoard = activated.board;
@@ -248,10 +228,6 @@
       : null;
   }
 
-  // Records the position reached at `ply` in the rollback history, together
-  // with the soufla right the game holds in it, and drops the positions no undo
-  // can reach any more (older ones, and any left ahead by an undo). An undo
-  // returns the board and the soufla right together.
   function recordStateHistory(nextGame, ply, statePayload) {
     const states = nextGame.states && typeof nextGame.states === 'object' ? nextGame.states : {};
     const kept = {};
@@ -263,7 +239,6 @@
     nextGame.states = kept;
   }
 
-  // Records an evaluated result on the game; a terminal one ends the game.
   function recordResult(nextGame, result, ts) {
     if (!result) return;
     nextGame.result = result;
@@ -277,9 +252,6 @@
     nextGame.soufla = null;
   }
 
-  // Playing a move instead of claiming a pending soufla gives that right up
-  // (1.7.7). Giving it up settles the position the right was attached to, so
-  // the end-of-game rules are read from that position before the move is played.
   function settleWaivedSoufla(record) {
     if (!getSouflaPendingFromGame(record, record)) return null;
     const mi = Number(record.moveIndex || 0) + 1;
@@ -347,8 +319,6 @@
       board: resolvedPenalty.preActivationBoard,
       jumps: applied && Array.isArray(applied.jumps) ? applied.jumps.slice() : [],
       captures: applied ? Number(applied.captures || 0) || 0 : 0,
-      // The shared resolver already placed any newly earned crown in the
-      // pre-activation queue. Do not enqueue it a second time here.
       promotionPending: null,
       deferredPromotions: resolvedPenalty.preActivationPromotions,
       removed: resolvedPenalty.removed,
@@ -361,8 +331,6 @@
     if (!statePayload) return { ok: false, error: 'authority/state-build-failed' };
 
     const mi = Number(record.moveIndex || 0) + 1;
-    // Resolving a soufla settles/replaces the already-counted offending turn.
-    // It is a new authoritative action (moveIndex) but never a second game ply.
     const ply = Math.max(0, Number(record.ply || 0) || 0);
     const ts = nowMs();
     const fx = Soufla.buildFx(pending, decision);
@@ -515,7 +483,6 @@
     if (ur.requesterSide != null && actorSide === side(ur.requesterSide)) return { ok: false, error: 'control/requester-cannot-respond', game: record };
     const baseCheck = checkBaseMoveIndex(record, normalized);
     if (baseCheck) return baseCheck;
-    // The answer applies only to the position the request was made in.
     if (ur.moveIndex != null && Number(ur.moveIndex) !== Number(record.moveIndex || 0)) {
       return { ok: true, committed: false, reason: 'stale-request', game: record };
     }
@@ -564,7 +531,6 @@
     nextGame.ply = prev.ply;
     nextGame.turn = side(prev.state.snapshot.player, record.turn);
     nextGame.state = prev.state;
-    // The right the position held before the undone move comes back with it.
     nextGame.soufla = prev.soufla ? clone(prev.soufla) : null;
     nextGame.undoRequest = null;
     nextGame.result = null;
@@ -763,7 +729,6 @@
     const jumpCheck = validateJumps(move, applied);
     if (!jumpCheck.ok) return jumpCheck;
 
-    // Only a legal move counts as giving the soufla right up.
     const waived = settleWaivedSoufla(record);
     if (waived) return waived;
 
@@ -822,13 +787,8 @@
     if (serverSoufla && serverSoufla.penalizer != null) nextGame.soufla = { availableFor: serverSoufla.penalizer, pending: serverSoufla };
     else nextGame.soufla = null;
     recordStateHistory(nextGame, ply, statePayload);
-    // An undo request belongs to the position it was made in: any new move ends it.
     nextGame.undoRequest = null;
 
-    // A detected soufla gives the opponent an immediate penalty right before
-    // any new move or terminal claim is settled. The violating board is not the
-    // final legal consequence until removal/force is chosen, so defer result
-    // evaluation to applySouflaDecision in that case.
     let result = !serverSoufla && Result && typeof Result.fromSnapshot === 'function'
       ? Result.fromSnapshot(statePayload.snapshot, { mode: 'pvp', moveIndex: mi, ply, source: 'gameroom-authority', endedAt: ts })
       : null;

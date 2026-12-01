@@ -1,18 +1,6 @@
-/*
- * Official GameRoom live-view helper.
- *
- * This file defines the narrow policy for live game subscriptions. It contains
- * no DOM, UI, Cloudflare storage, WebSocket implementation, AI, or Dhamet move
- * rules. It only normalizes the subscription request and checks whether a user
- * may observe the official GameRecord.
- */
 (function (root) {
   'use strict';
 
-  // Version of the exchange between a browser page and the GameRoom Worker. The page and
-  // the Worker are deployed separately, so the number is raised by any change that would make
-  // an older page and a newer Worker (or the reverse) disagree about a move, a Soufla decision,
-  // an undo or the end of a match. Pages from before the number existed count as version 1.
   var PROTOCOL = 1;
   var PROTOCOL_HEADER = 'x-dhamet-protocol';
 

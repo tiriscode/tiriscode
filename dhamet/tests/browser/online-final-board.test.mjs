@@ -1,6 +1,3 @@
-// Online match end, at function level: the official final board is installed before the end
-// screen opens. The loser's page still shows the position before the winning capture; the
-// result dialog must never open over it.
 import assert from 'node:assert/strict';
 import { openBrowser, openGame } from '../helpers/browser.mjs';
 
@@ -9,11 +6,10 @@ try {
   const page = await openGame(env);
   const out = await page.evaluate(() => {
     const human = humanSide(); const ai = aiSide();
-    // before the last capture: the loser (human) still has two pieces on the board
     const before = Array.from({ length: 9 }, () => Array(9).fill(0));
     before[4][4] = human; before[6][6] = human; before[2][2] = ai;
     const after = Array.from({ length: 9 }, () => Array(9).fill(0));
-    after[2][2] = ai;                       // official final position: the loser has nothing left
+    after[2][2] = ai;
     Game.board = before; Game.player = human; Game.forcedEnabled = false; Game.forcedPly = 10; Game.gameOver = false;
     const snap = snapshotState(); snap.board = after; snap.player = human; snap.inChain = false;
     const game = { moveIndex: 12, turn: human, state: { snapshot: snap }, lastMove: null };

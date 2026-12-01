@@ -40,11 +40,6 @@
   }
 
 
-  // A saved game keeps one rollback snapshot per turn. Consecutive snapshots
-  // differ in a few fields (the board, the side to move, the last move), so
-  // they are stored as a first full snapshot followed by deltas, with each
-  // board written as one 81-digit string. The saved size then grows by about
-  // a quarter of what full snapshots cost, and nothing is lost.
   const HISTORY_FORMAT = 'delta-v1';
 
   function packBoard(board) {
@@ -155,7 +150,6 @@
     return out;
   }
 
-  // The record as it is stored: the rollback history is packed. Idempotent.
   function normalizeSaveRecord(input) {
     const out = normalizeRecordCore(input);
     if (!out) return null;
@@ -166,8 +160,6 @@
     return out;
   }
 
-  // The record as the game uses it: the rollback history is full snapshots,
-  // whether the stored one was packed or an older save with full snapshots.
   function validateRestoreRecord(input, options) {
     const src = safeObject(input);
     const opts = options && typeof options === 'object' ? options : {};
@@ -204,9 +196,6 @@
       try { if (storage) storage.removeItem(key()); } catch (_) {}
     }
 
-    // The player is told once when saving starts failing (full storage or a
-    // record over the limit), not on every move, and again only after a save
-    // has succeeded in between.
     let failing = false;
 
     function saveNow() {

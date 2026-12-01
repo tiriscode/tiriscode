@@ -20,14 +20,13 @@ function play(g) {
   let id = 0; let steps = 0;
   while (game.status === 'active' && steps++ < Number(MAXPLY) * 2) {
     const side = game.turn; const level = aiSide[side];
-    // a pending soufla means the *other* side has just violated and `side` is the penalizer
     const pend = game.soufla && game.soufla.pending;
     if (pend) {
       if (level) {
         S.aiPenalty++; let dec;
         try { const t0 = Date.now(); dec = AI.analyzePenalty(inputOf(game, level), pend, null); const dt = Date.now() - t0; S.totalMs += dt; S.maxMs = Math.max(S.maxMs, dt); } catch (e) { bug('aiThrow', { where: 'penalty', msg: String(e && e.stack || e).slice(0, 300) }); return; }
         if (!dec) { bug('aiPenaltyBad', { why: 'null decision' }); return; }
-        if (dec.kind === 'waive') S.aiWaived++; // giving the right up: the penalizer just plays on, as below
+        if (dec.kind === 'waive') S.aiWaived++;
         else {
           const d = { kind: dec.kind, offenderIdx: dec.offenderIdx, path: dec.path, jumps: dec.jumps, captures: dec.captures };
           const r = Auth.applySouflaDecision(game, { by: side, baseMoveIndex: game.moveIndex, decision: d, clientDecisionId: 'd' + (++id) }, { side });
@@ -35,30 +34,26 @@ function play(g) {
           game = r.game; continue;
         }
       } else {
-      // human (random) penalizer: choose waive / remove / force at random
       const roll = rand();
-      if (roll < 0.15) { /* waive: just move below */ }
-      else { const o = pick(pend.options); const d = o.kind === 'remove' ? { kind: 'remove', offenderIdx: o.offenderIdx } : { kind: 'force', offenderIdx: o.offenderIdx, path: o.path, jumps: o.jumps, captures: o.captures }; const r = Auth.applySouflaDecision(game, { by: side, baseMoveIndex: game.moveIndex, decision: d, clientDecisionId: 'd' + (++id) }, { side }); if (!r.ok || !r.committed) { bug('rejected', { what: 'human penalty', err: r.error || r.reason }); return; } game = r.game; continue; }
+      if (roll >= 0.15) { const o = pick(pend.options); const d = o.kind === 'remove' ? { kind: 'remove', offenderIdx: o.offenderIdx } : { kind: 'force', offenderIdx: o.offenderIdx, path: o.path, jumps: o.jumps, captures: o.captures }; const r = Auth.applySouflaDecision(game, { by: side, baseMoveIndex: game.moveIndex, decision: d, clientDecisionId: 'd' + (++id) }, { side }); if (!r.ok || !r.committed) { bug('rejected', { what: 'human penalty', err: r.error || r.reason }); return; } game = r.game; continue; }
       }
     }
-    // choose a move
     const board = activatedBoard(game, side);
     let move;
     if (level) {
       let res; const t0 = Date.now();
       try { res = AI.analyzePosition(inputOf(game, level)); } catch (e) { bug('aiThrow', { where: 'move', msg: String(e && e.stack || e).slice(0, 400) }); return; }
       const dt = Date.now() - t0; S.totalMs += dt; S.maxMs = Math.max(S.maxMs, dt); S.aiMoves++;
-      if (!res || !res.move) { bug('aiNull', { board: board.join(','), side, score: res && res.score }); // legit only if the position has no legal move
+      if (!res || !res.move) { bug('aiNull', { board: board.join(','), side, score: res && res.score });
         const ro = R.outcome(board, side); if (ro.status === 'ongoing') return; else break; }
       move = res.move;
-      // legality against the reference: only if not in forced opening (covered elsewhere) – must be a strict move
       if (game.ply >= 10) { let strict; try { strict = R.strictMoves(board, side, 30000); } catch (e) { strict = null; } if (strict && !strict.moves.some((m) => R.key(m) === R.key({ from: move.from, path: move.path }))) { bug('aiIllegal', { board: board.join(','), side, move: R.key({ from: move.from, path: move.path }) }); return; } }
     } else {
       let strict, phys; try { strict = R.strictMoves(board, side, 30000); phys = R.physicalMoves(board, side, 30000); } catch (e) { return; }
       if (!strict.moves.length) { break; }
       if (game.ply >= 10 && strict.info.L > 0 && rand() < Number(PVIOL)) { const bad = phys.filter((m) => !strict.moves.some((x) => R.key(x) === R.key(m))); if (bad.length) { move = pick(bad); S.humanViolations++; } }
       if (!move) {
-        if (game.ply < 10) { // forced opening: ask the engine's own table through the rules module (not the AI)
+        if (game.ply < 10) {
           const opts = globalThis.DhametRules.forcedOpeningExpectedOptions(game.state.snapshot); const o = pick(opts); move = { from: o.from, path: o.path.slice(), jumps: [] };
         } else move = pick(strict.moves);
       }
@@ -70,8 +65,6 @@ function play(g) {
   if (game.status === 'ended') { const w = game.winner; if (w) S.wins++; else S.draws++; const k = game.endedReason || (game.result && game.result.reason) || '?'; S.endReasons[k] = (S.endReasons[k] || 0) + 1; S.plies.push(game.ply); }
   else { S.capped++; const c = R.counts(flat(game)); S.plies.push('cap:' + game.ply + ' ' + JSON.stringify(c)); }
 }
-// Giving the right up is a legal choice: where it wins at once and removal / force cannot, the computer must take it,
-// and the penalizer's next move must then be a legal strict move.
 function waiveSpots() {
   const spotRand = rng(99); const bySide = (side) => { const b = Array(81).fill(0); const pen = -side;
     const put = (v) => { let i; do { i = Math.floor(spotRand() * 81); } while (b[i]); b[i] = v; };

@@ -1,4 +1,3 @@
-// Runtime errors are reported once each, bounded per page, as GA "exception" events.
 import assert from 'node:assert/strict';
 import { openBrowser, openGame } from '../helpers/browser.mjs';
 
@@ -9,10 +8,10 @@ try {
     const seen = [];
     window.gtag = function () { if (arguments[0] === 'event') seen.push({ name: arguments[1], params: arguments[2] }); };
     const fire = (message, line) => window.dispatchEvent(new ErrorEvent('error', { message, filename: 'https://x.test/js/some-file.js?v=1', lineno: line }));
-    fire('boom', 10); fire('boom', 10);                       // same error twice: one event
+    fire('boom', 10); fire('boom', 10);
     window.dispatchEvent(new PromiseRejectionEvent('unhandledrejection', { promise: Promise.resolve(), reason: new Error('rejected') }));
-    fire('x'.repeat(400), 1);                                  // long text is cut
-    for (let i = 0; i < 10; i++) fire('other ' + i, i + 20);   // bounded per page
+    fire('x'.repeat(400), 1);
+    for (let i = 0; i < 10; i++) fire('other ' + i, i + 20);
     return seen;
   });
   assert.ok(events.every((e) => e.name === 'exception' && e.params && e.params.fatal === false));

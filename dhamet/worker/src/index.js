@@ -4,23 +4,12 @@ import { json, bad, requestBody, now, jsonHeaders, redirect, logIgnored } from '
 import { base64url, fromBase64url, randomToken } from './lib/security.js';
 import { createGameRouteHandlers } from './routes/game.js';
 import { createLobbyRouteHandlers } from './routes/lobby.js';
+import { trustedAppOrigin } from './lib/app-origin.js';
 import { authorizeBackupControl, maybeBlockNewOfficialOnlineWork, readBackupControl, writeBackupControl } from './lib/backup-route.js';
 import '../shared/dhamet-privacy.js';
 import '../shared/dhamet-stats.js';
 import '../shared/dhamet-live.js';
 export { RealtimeObject } from './durable/realtime-object.js';
-
-/*
- * Dhamet Cloudflare backend
- * Cloudflare authentication and sharded realtime rooms.
- * Deploy this Worker on /dhamet/api/* and bind D1 + Durable Object as configured in wrangler.toml.
- *
- * Design note:
- * - global realtime paths stay in the global Durable Object.
- * - live game paths are routed to one Durable Object per game id.
- *   This isolates active matches, chat, WebRTC signaling, and spectators without
- *   changing the existing board rules or client-side move legality code.
- */
 
 const LiveCore = globalThis.DhametLive;
 if (!LiveCore) throw new Error('Worker requires shared DhametLive');
@@ -30,8 +19,6 @@ const SESSION_TTL_SECONDS = 60 * 60 * 24 * 30;
 const RESET_TTL_SECONDS = 60 * 30;
 const OAUTH_STATE_TTL_SECONDS = 60 * 10;
 const DEFAULT_ICON = 'assets/icons/users/user1.png';
-// Keep password hashing within Cloudflare Workers' free CPU budget.
-// The iteration count is stored per user, so it can be raised later without breaking old accounts.
 const PBKDF2_ITERATIONS = 25000;
 
 function requestRateIdentity(request, category) {
@@ -108,14 +95,6 @@ function sanitizeIcon(icon) {
   icon = String(icon || '').trim().replace(/^(?:\.\.\/)+/g, '').replace(/^\/+/, '');
   if (/^assets\/icons\/users\/(user\d+|autouser1|autouser2|computeruser)\.png$/i.test(icon)) return icon;
   return DEFAULT_ICON;
-}
-
-function originFromRequest(request, env) {
-  try {
-    if (env.APP_ORIGIN) return String(env.APP_ORIGIN).replace(/\/$/, '');
-    const u = new URL(request.url);
-    return u.origin;
-  } catch (_) { return ''; }
 }
 
 function parseCookies(request) {
@@ -529,16 +508,15 @@ async function authRequestReset(request, env) {
   const email = safeEmail(body.email);
   if (!validEmail(email)) return bad('invalid-email', 400, 'auth/invalid-email');
   const row = await db.prepare('SELECT * FROM users WHERE email = ?1 AND deleted_at IS NULL').bind(email).first();
-  // Always return ok to avoid account enumeration.
   if (!row || !row.password_hash) return json({ ok: true });
   const token = randomToken(32);
   const tokenHash = await sha256Hex(token);
   await db.prepare('INSERT INTO password_reset_tokens (token_hash, user_id, created_at, expires_at, used_at) VALUES (?1, ?2, ?3, ?4, NULL)')
     .bind(tokenHash, row.id, unixNow(), unixNow() + RESET_TTL_SECONDS)
     .run();
-  const origin = originFromRequest(request, env);
+  const origin = trustedAppOrigin(request, env);
   const url = `${origin}/pages/reset-password.html?resetToken=${encodeURIComponent(token)}`;
-  const from = env.RESEND_FROM_EMAIL || 'Dhamet Test <noreply@ouglsoft.com>';
+  const from = env.RESEND_FROM_EMAIL || 'Dhamet Test <noreply@tiriscode.com>';
   try {
     await sendResendEmail(env, {
       from,
@@ -575,8 +553,6 @@ async function authResetPassword(request, env) {
   const salt = randomToken(16);
   const h = await hashPassword(password, salt, PBKDF2_ITERATIONS);
 
-  // Save the password first, then verify the exact stored hash before consuming the token.
-  // This prevents a silent half-success where the user sees no message and cannot tell what happened.
   const updateRes = await db.prepare(`UPDATE users
     SET password_hash = ?1,
         password_salt = ?2,
@@ -616,8 +592,8 @@ async function googleStart(request, env) {
   const returnPathRaw = String(url.searchParams.get('returnPath') || '/pages/dashboard.html');
   const returnPath = /^\/[A-Za-z0-9_./-]{1,160}$/.test(returnPathRaw) ? returnPathRaw : '/pages/dashboard.html';
   const activeSession = reauth ? await requireSession(env, request) : null;
-  const origin = originFromRequest(request, env);
-  const redirectUri = env.GOOGLE_REDIRECT_URI || `${origin}/api/auth/google/callback`;
+  const origin = trustedAppOrigin(request, env);
+  const redirectUri = `${origin}/api/auth/google/callback`;
   const state = randomToken(24);
   const verifier = randomToken(48);
   const challenge = await sha256Base64url(verifier);
@@ -641,14 +617,14 @@ async function googleCallback(request, env) {
   const url = new URL(request.url);
   const code = url.searchParams.get('code') || '';
   const state = url.searchParams.get('state') || '';
-  const origin = originFromRequest(request, env);
+  const origin = trustedAppOrigin(request, env);
   const fail = () => redirect(`${origin}/index.html?oauth=failed`);
   if (!code || !state) return fail();
   const db = requireDb(env);
   const st = await db.prepare('SELECT * FROM oauth_states WHERE state = ?1 AND expires_at > ?2 AND used_at IS NULL').bind(state, unixNow()).first();
   if (!st) return fail();
   await db.prepare('UPDATE oauth_states SET used_at = ?1 WHERE state = ?2').bind(unixNow(), state).run();
-  const redirectUri = env.GOOGLE_REDIRECT_URI || `${origin}/api/auth/google/callback`;
+  const redirectUri = `${origin}/api/auth/google/callback`;
   const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
     method: 'POST',
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
@@ -910,12 +886,8 @@ async function accountPvcResultEndpoint(request, env) {
   const session = await requireSession(env, request);
   const user = session && session.user ? session.user : null;
   const contentLength = Math.max(0, Number(request.headers.get('content-length') || 0) || 0);
-  // Results use a compact payload only; no replay, sample, or model data is accepted.
   if (contentLength > 16_384) return json({ ok: false, error: 'pvc/result-too-large' }, 413);
   const body = await requestBody(request);
-  // A result is submitted only for a registered account. A session that is not
-  // one (an expired one replaced by a guest session) is "unauthorized", not a
-  // success: the client keeps the result and sends it again after signing in.
   if (!user || user.kind !== 'registered') {
     return json({ ok: false, error: 'auth/session-expired' }, 401);
   }
@@ -1142,7 +1114,7 @@ function publicBackendRouteControl(control) {
     status: available ? (enabled ? 'backup-confirmed' : 'cloudflare') : 'unknown',
     enabled,
     mode: available ? (enabled ? 'backup-emergency' : 'cloudflare') : 'unknown',
-    backupUrl: value.backupUrl || 'https://dhamet2.ouglsoft.com/pages/loby.html?emergency=1',
+    backupUrl: value.backupUrl || 'https://dhamet2.tiriscode.com/pages/loby.html?emergency=1',
     reason: value.reason || '',
     source: value.source || '',
     threshold: Number(value.threshold || 0) || 0,
@@ -1157,7 +1129,7 @@ function publicBackendRouteControl(control) {
 }
 
 function backupEntryUrl(control, emergencyMode) {
-  const target = new URL((control && control.backupUrl) || 'https://dhamet2.ouglsoft.com/pages/loby.html?emergency=1');
+  const target = new URL((control && control.backupUrl) || 'https://dhamet2.tiriscode.com/pages/loby.html?emergency=1');
   target.searchParams.set('emergency', emergencyMode || '1');
   return target.toString();
 }
@@ -1177,8 +1149,6 @@ async function onlineEntryEndpoint(request, env) {
 }
 
 async function backendRouteStatusEndpoint(env) {
-  // Successful controls are cached briefly. Failed D1 reads are never cached,
-  // so every new entry attempt checks again without changing the global mode.
   const control = await readBackupControl(env);
   return json({ ok: true, control: publicBackendRouteControl(control) }, 200, { 'cache-control': 'no-store' });
 }
@@ -1197,9 +1167,6 @@ async function backendRouteControlEndpoint(request, env) {
 }
 
 
-// The owner's copy of the results, ranking and players (export), and putting such a copy back (import).
-// Both use the same secret as the backup-route control and are answered 401 without it, which is also
-// the case while that secret is not set.
 async function adminStatsEndpoint(request, env, url, action) {
   if (!await authorizeBackupControl(request, env)) {
     return json({ ok: false, error: 'admin/unauthorized' }, 401, { 'cache-control': 'no-store' });
@@ -1245,9 +1212,6 @@ async function healthEndpoint(env) {
   }
 }
 
-// Every route is awaited here, so a failure that happens after the handler returned its
-// promise (an expired session, a storage error) is thrown inside this function and is
-// answered by the catch of fetch() below instead of escaping it.
 async function routeRequest(request, env, ctx) {
   const url = normalizePublicUrl(request, env);
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: jsonHeaders });

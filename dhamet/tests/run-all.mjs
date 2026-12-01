@@ -1,21 +1,3 @@
-// Runs every Dhamet check and exits non-zero if any of them fails.
-//
-//   node dhamet/tests/run-all.mjs                  everything
-//   node dhamet/tests/run-all.mjs --only=lint,engine,worker,browser
-//
-// Environment:
-//   DHAMET_ESLINT        path of an eslint executable (default: npx --yes eslint@9)
-//   DHAMET_CHROME        path of a Chrome/Chromium executable for the browser tests
-//   DHAMET_ROOT          run the tests against another copy of the code (to see a test fail on an old version)
-//   DHAMET_SKIP_BROWSER  set to 1 to skip the browser tests on purpose (the skip is reported as such);
-//                        without it, missing Playwright or Chrome is a failure, not a skip.
-//
-// The groups:
-//   lint     static checks (undefined names, `self`, empty blocks) over all the code and the tests
-//   engine   the shared rules engine against an independent reference, matches played end to end,
-//            the authority's edge cases, the Soufla/crown/undo scenarios
-//   worker   the Durable Object and Worker code with a stand-in storage
-//   browser  the pages in a real Chrome (Playwright)
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -48,7 +30,6 @@ const run = (group, name, command, args, options = {}) => {
   }
 };
 
-// ---------------------------------------------------------------- lint
 if (wants('lint')) {
   if (path.basename(root) !== 'dhamet') {
     results.push({ group: 'lint', name: 'eslint', ok: false, problems: ['the code folder must be named "dhamet" (the lint configuration refers to it)'], seconds: '0.0', out: '' });
@@ -61,7 +42,6 @@ if (wants('lint')) {
   }
 }
 
-// ---------------------------------------------------------------- engine
 const lastJsonLines = (out) => out.split('\n').filter((l) => l.startsWith('{')).map((l) => JSON.parse(l));
 const zero = (obj, keys) => keys.filter((k) => obj[k] !== 0).map((k) => `${k} = ${JSON.stringify(obj[k])} (expected 0)`);
 const equal = (label, a, b) => (a === b ? [] : [`${label}: ${JSON.stringify(a)} !== ${JSON.stringify(b)}`]);
@@ -139,11 +119,9 @@ const engine = [
 ];
 if (wants('engine')) for (const [name, args, check] of engine) run('engine', name, process.execPath, [path.join(here, 'engine', `${name}.cjs`), ...args], { check });
 
-// ---------------------------------------------------------------- worker
 const testsIn = (dir) => fs.readdirSync(path.join(here, dir)).filter((f) => f.endsWith('.test.mjs')).sort();
 if (wants('worker')) for (const file of testsIn('worker')) run('worker', file.replace(/\.test\.mjs$/, ''), process.execPath, [path.join(here, 'worker', file)]);
 
-// ---------------------------------------------------------------- browser
 if (wants('browser')) {
   const files = testsIn('browser');
   if (process.env.DHAMET_SKIP_BROWSER === '1') {
@@ -163,7 +141,6 @@ if (wants('browser')) {
   }
 }
 
-// ---------------------------------------------------------------- summary
 const failed = results.filter((r) => !r.ok);
 console.log(`\n${results.length - failed.length}/${results.length} checks passed${failed.length ? `; failed: ${failed.map((r) => `${r.group}/${r.name}`).join(', ')}` : ''}`);
 process.exit(failed.length ? 1 : 0);

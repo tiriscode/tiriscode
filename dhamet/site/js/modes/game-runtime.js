@@ -1,11 +1,3 @@
-/*
- * Dhamet game runtime.
- *
- * Owns the browser-side Game object, turn orchestration, forced opening, local
- * move application, PvC result tracking, and page-level game glue.
- * It coordinates the mode, AI, UI, and shared-rule modules that are loaded
- * before it.
- */
 const DhametRulesShared = globalThis.DhametRules;
 const DhametStateShared = globalThis.DhametState;
 const DhametTurnResolutionShared = globalThis.DhametTurnResolution;
@@ -612,8 +604,6 @@ function expireUnclaimedSouflaOnMoveStart() {
   const pending = Game.availableSouflaForHuman;
   if (!pending || Game._souflaApplying) return false;
   if (Number(pending.penalizer) !== Number(Game.player)) return false;
-  // The right must be exercised before the penalizer starts a new move. Once
-  // the first board-changing segment begins, the previous soufla is waived.
   Game.availableSouflaForHuman = null;
   if (Game.souflaPending === pending) Game.souflaPending = null;
   Game.awaitingPenalty = false;
@@ -729,20 +719,13 @@ function consumeTurnClearForMove() {
 }
 
 function hasUnresolvedSoufla() {
-  // A claimable but unopened Soufla right does not pause the turn. The right
-  // expires naturally when its owner starts a board-changing move.
   return !!(!Game._souflaApplying && (Game.awaitingPenalty || Game.souflaPending));
 }
 
-// While a soufla right exists, claimable or already being decided, the
-// position is not final: no result may be read from it.
 function souflaBlocksResult() {
   return hasUnresolvedSoufla() || !!(!Game._souflaApplying && Game.availableSouflaForHuman);
 }
 
-// Starting a move gives a claimable soufla up and settles the position the
-// right was attached to: in local play a result is read from it before the
-// move is played. Online, the server settles it when it receives the move.
 function endsOnSouflaWaiver() {
   if (window.Online && window.Online.isActive) return false;
   if (!expireUnclaimedSouflaOnMoveStart()) return false;
@@ -753,8 +736,6 @@ function endsOnSouflaWaiver() {
 const Turn = {
   ctx: null,
 
-  // The context of a turn that starts from the current position: the side to
-  // move, its longest captures, and the rollback snapshot of the turn start.
   buildContext() {
     const { longestByPiece, Lmax, candidates } = computeLongestForPlayer(Game.player);
     return {
@@ -780,9 +761,6 @@ const Turn = {
       UI.log({ kind: "promote", idx: promoted.idx, side: promoted.side, actor: resolveTurnActorLabel(promoted.side), ts: Date.now() });
     }
 
-    // Promotion becomes active at the start of this turn. A pending soufla
-    // right must be resolved before any terminal result is evaluated, because
-    // the violating position is not yet the final legal consequence of the turn.
     if (hasUnresolvedSoufla()) {
       this.ctx = null;
       Game.killTimer.hardStop();
@@ -810,8 +788,6 @@ const Turn = {
     UI.updateStatus();
 
     if (isForcedOpeningActive() && Game.player === humanSide()) {
-      // Mandatory-opening paths are corrective guidance only. Keep them hidden
-      // until the player taps a wrong piece or an invalid destination.
       if (Visual && typeof Visual.clearForcedOpeningArrow === "function") {
         Visual.clearForcedOpeningArrow(true);
       }
@@ -881,8 +857,6 @@ const Turn = {
         if (pending.penalizer === humanSide()) {
           Game.availableSouflaForHuman = pending;
         } else {
-          // The right belongs to the opponent: it is not claimable here, but the
-          // position stays open until the server settles it.
           Game.availableSouflaForHuman = null;
           Game.souflaPending = pending;
         }
@@ -943,8 +917,6 @@ const Turn = {
     this.passTurn(endedBy);
   },
 
-  // The turn of `endedBy` is over and no soufla is left open: the opponent
-  // takes the board.
   passTurn(endedBy) {
     switchPlayer();
     Turn.start();
@@ -995,8 +967,6 @@ const Turn = {
     );
     if (!pending) return null;
 
-    // Browser and online integration expect a Map while the pure shared rules
-    // layer exposes a serializable [index, length][] list.
     pending.longestByPiece = new Map(
       Array.isArray(pending.longestByPiece) ? pending.longestByPiece : [],
     );
@@ -1125,8 +1095,6 @@ function pushHistoryBeforeMove() {
   const ctx = typeof Turn !== "undefined" && Turn ? Turn.ctx : null;
   if (ctx && ctx.historyPushed) return false;
 
-  // One history entry represents one complete player turn, not each segment of
-  // a capture chain.  The turn-start snapshot is the exact rollback target.
   const snap = ctx && ctx.snapshot
     ? JSON.parse(JSON.stringify(ctx.snapshot))
     : snapshotState({ includeTurnCtx: false });
@@ -1182,9 +1150,6 @@ function restoreSnapshot(snap, opts) {
 
   try {
     if (!snap.turnCtx && typeof Turn !== "undefined" && Turn) {
-      // A snapshot without a turn context (an older save): rebuild it from the
-      // restored position when a turn can start there, otherwise leave none so
-      // that the next move starts one. The previous game's context never stays.
       Turn.ctx = Game.inChain || hasUnresolvedSoufla() ? null : Turn.buildContext();
     } else if (snap.turnCtx && typeof Turn !== "undefined" && Turn) {
       const tc = snap.turnCtx || {};
@@ -1578,8 +1543,6 @@ function souflaRedPaths(decision, pending) {
     : [];
 }
 
-// The penalizer may give the right up (1.7.7): nothing is removed or forced and
-// the turn passes exactly as it would have without a soufla.
 function waiveSouflaRight(pending) {
   const offender = -pending.penalizer;
   Game.awaitingPenalty = false;
@@ -1744,9 +1707,6 @@ function applySouflaDecision(requestedDecision, pending) {
     } catch {}
   }
 
-  // Commit the logical result synchronously before installing the visual
-  // effects. The board is redrawn once, after the complete penalty state and
-  // all Soufla effects are ready.
   Game.awaitingPenalty = false;
   Game.souflaPending = null;
   Game.availableSouflaForHuman = null;
@@ -1795,9 +1755,6 @@ function switchPlayer() {
       Visual.markTurnBoundary();
   } catch {}
   Game.killTimer.hardStop();
-  // Terminal rules are evaluated by Turn.start() after deferred promotions
-  // for the new side have been activated. Checking here would inspect a
-  // stale pre-promotion board and can declare a false no-move loss.
   UI.updateStatus();
 }
 
@@ -1841,8 +1798,6 @@ function checkEndConditions() {
       try { PvCResultRecorder.startNewGame(); } catch {}
     });
   } catch {}
-  // Shown last and unguarded: the result is already queued, and a failure to
-  // draw the dialog must surface instead of being swallowed.
   UI.showGameOverModal?.(Game.winner);
 }
 
@@ -2063,8 +2018,6 @@ const PvCResultRecorder = (() => {
     state.undoCount = Math.max(0, Number(state.undoCount || 0) || 0) + 1;
   }
 
-  // The level a computer move was actually computed with, which differs from
-  // the selected one whenever the bounded local fallback answered instead.
   function noteComputerLevel(level) {
     if (mode() !== "vs_cpu") return;
     const state = ensure();
@@ -2133,10 +2086,6 @@ const PvCResultRecorder = (() => {
       terminalType = "strict";
       terminalConfidence = "high";
     } else if (["disconnect", "abort", "cancel", "leave", "resign"].includes(reason) && resolvedWinner == null) {
-      // Non-natural computer-game endings are deliberately never adjudicated or
-      // submitted. The player can continue to a natural ending when they want a
-      // counted result; abandoning or cancelling the local game remains local
-      // and uncounted, with no browser search and no Cloudflare result request.
       const response = { ok: true, counted: false, reason: "non_counted_ending" };
       reset();
       logResult(response);
@@ -2215,8 +2164,6 @@ const AI = DhametAIEngine.create({
 });
 globalThis.AI = AI;
 if (typeof window !== "undefined") window.AI = AI;
-
-/* Moved from pages/game.html to keep page markup declarative. */
 
       const DhametDOMShared = window.DhametDOM || {};
       const qs = DhametDOMShared.qs || ((sel, root = document) => root.querySelector(sel));
@@ -2365,11 +2312,9 @@ if (typeof window !== "undefined") window.AI = AI;
           };
           push(base);
 
-          // Arabic "player" prefix variants
           if (/^لاعب\s+/u.test(base)) push(base.replace(/^لاعب\s+/u, "").trim());
           else push("لاعب " + base);
 
-          // English/French prefix variants (in case UI language differs from log language)
           if (/^Player\s+/i.test(base)) push(base.replace(/^Player\s+/i, "").trim());
           else push("Player " + base);
 
@@ -2390,7 +2335,6 @@ if (typeof window !== "undefined") window.AI = AI;
             }
           } catch (_) {}
 
-          // Also pick up names rendered in the UI (they may include a "you" tag)
           try {
             const ids = ["pTopName", "pBotName", "pTopNameM", "pBotNameM"];
             for (const id of ids) {
@@ -2459,8 +2403,6 @@ if (typeof window !== "undefined") window.AI = AI;
           return _plainSide(side);
         };
 
-        // Whether a side is the local player's is decided by the side id, never by
-        // comparing displayed names or translated words.
         const _isSelfSide = (side) => {
           if (side !== TOP && side !== BOT) return false;
           if (window.Online && window.Online.isActive) return !window.Online.isSpectator && side === window.Online.mySide;
@@ -2610,8 +2552,6 @@ if (typeof window !== "undefined") window.AI = AI;
           }
 
           requestAnimationFrame(() => {
-            // Keep the newest events at the top only while the user is not
-            // browsing older entries. A re-render must preserve manual scroll.
             setLogScrollTop(log, userBrowsingLog ? prevTop : 0);
           });
         };

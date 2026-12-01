@@ -137,8 +137,6 @@
 /download/safe-to-spend /assets/downloads/apps/safe-to-spend.apk 302
 /download/zad-al-muslim /assets/downloads/apps/zad-al-muslim.apk 302
 /download/almoathen-shinqiti /assets/downloads/apps/almoathen-shinqiti.apk 302
-
-# Nouakchott Land Parcel Map
 /products/nouakchott-cadastre /en/products/nouakchott-cadastre/ 301
 /products/nouakchott-cadastre.html /en/products/nouakchott-cadastre/ 301
 /en/products/nouakchott-cadastre /en/products/nouakchott-cadastre/ 301
@@ -169,10 +167,7 @@
 /fr/legal/nouakchott-cadastre/terms-of-use /fr/legal/nouakchott-cadastre/terms-of-use/ 301
 /legal/nouakchott-cadastre/fr/terms-of-use /fr/legal/nouakchott-cadastre/terms-of-use/ 301
 /legal/nouakchott-cadastre/fr/terms-of-use.html /fr/legal/nouakchott-cadastre/terms-of-use/ 301
-
 /download/nouakchott-cadastre /assets/downloads/apps/nouakchott-cadastre.apk 302
-
-# My Agenda
 /products/my-agenda /en/products/my-agenda/ 301
 /products/my-agenda.html /en/products/my-agenda/ 301
 /ar/products/my-agenda /ar/products/my-agenda/ 301
@@ -192,8 +187,6 @@
 /legal/my-agenda/fr/terms-of-use /fr/legal/my-agenda/terms-of-use/ 301
 /legal/my-agenda/fr/terms-of-use.html /fr/legal/my-agenda/terms-of-use/ 301
 /download/my-agenda /assets/downloads/apps/my-agenda.apk 302
-
-# Website legal pages
 /privacy-policy /en/legal/website/privacy-policy/ 301
 /legal/website/privacy-policy /en/legal/website/privacy-policy/ 301
 /legal/website/ar/privacy-policy /ar/legal/website/privacy-policy/ 301
@@ -204,8 +197,6 @@
 /legal/website/ar/terms-of-use /ar/legal/website/terms-of-use/ 301
 /legal/website/fr/terms-of-use /fr/legal/website/terms-of-use/ 301
 /legal/website/en/terms-of-use /en/legal/website/terms-of-use/ 301
-
-# --- Short aliases (generated)
 /about /en/about/ 301
 /services /en/services/ 301
 /contact /en/contact/ 301

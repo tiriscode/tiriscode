@@ -1,9 +1,6 @@
 'use strict';
-// حفظ جلسة الحاسوب: تعبئة سجل التراجع ثم فكّها يعيد السجل كما كان تماماً، وتقلّ الحجم.
 const path = require('path'); const D = path.join(__dirname, '..', '..');
 require('./load.cjs');
-// The script registers itself on globalThis (as in the browser); it is read from there because, under a
-// package.json with "type": "module" (the repository root has one), require() does not return module.exports.
 require(path.join(D, 'site/js/modes/pvc-session.js'));
 const S = globalThis.DhametPvCSession;
 const assert = require('assert');
@@ -17,18 +14,17 @@ const rec = { snapshot: snap(300, board), history, logEvents: [], killTimerMs: 0
 const full = JSON.stringify(rec.history).length;
 const saved = S.normalizeSaveRecord(rec);
 assert.strictEqual(saved.historyFormat, 'delta-v1');
-const again = S.normalizeSaveRecord(JSON.parse(JSON.stringify(saved)));       // idempotent
+const again = S.normalizeSaveRecord(JSON.parse(JSON.stringify(saved)));
 assert.deepStrictEqual(again.history, saved.history);
 const raw = JSON.parse(JSON.stringify(saved));
 const back = S.validateRestoreRecord(raw, { allowGameOver: true });
 assert.strictEqual(back.historyFormat, undefined);
-assert.deepStrictEqual(back.history, history);                                  // lossless
-const twice = S.validateRestoreRecord(back, { allowGameOver: true });           // restore path validates twice
+assert.deepStrictEqual(back.history, history);
+const twice = S.validateRestoreRecord(back, { allowGameOver: true });
 assert.deepStrictEqual(twice.history, history);
-const legacy = S.validateRestoreRecord({ snapshot: rec.snapshot, history, gameOver: false });  // older save: full snapshots
+const legacy = S.validateRestoreRecord({ snapshot: rec.snapshot, history, gameOver: false });
 assert.deepStrictEqual(legacy.history, history);
 const packed = JSON.stringify(saved.history).length;
-// non-standard boards stay as they are
 const odd = [Object.assign(snap(1, board), { board: [[9]] }), snap(2, board)];
 const oddBack = S.validateRestoreRecord(S.normalizeSaveRecord({ snapshot: rec.snapshot, history: odd }), {}).history;
 assert.deepStrictEqual(oddBack[0].board, [[9]]);

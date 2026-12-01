@@ -1,8 +1,5 @@
 ;(function(){
 
-// Build-level browser storage migration.
-// Clear an incompatible pre-rebuild automatic PvC snapshot once, while preserving user settings,
-// manual saves, account data, language, theme, and compatible sessions from later engine builds.
 (function () {
   var BUILD = "__DHAMET_BUILD__";
   try {
@@ -30,9 +27,6 @@
     var prev = null;
     try { prev = localStorage.getItem(key); } catch (_) { prev = null; }
     if (prev !== BUILD) {
-      // A missing/legacy marker means the stored automatic game can contain the
-      // state from the removed computer engine. Sessions created by the clean PVS engine are schema-
-      // compatible across maintenance releases and must not be discarded.
       if (!prev || String(prev).indexOf("computer-pvs-1.") !== 0) {
         try { sessionStorage.removeItem("zamat.session.game.pvc.v1"); } catch (_) {}
       }
@@ -69,14 +63,9 @@ function isPhoneLike() {
   var ua = "", touch = 0;
   try { touch = Math.max(0, navigator.maxTouchPoints || 0); ua = String(navigator.userAgent || navigator.vendor || ""); } catch (_) {}
 
-  // Device classification must be stable while hovering, scrolling, opening a
-  // scrollbar, or resizing a desktop window.  Generic touch capability is not
-  // sufficient: many Windows laptops and large monitors expose touch input.
   if (/Android.+Mobile|iPhone|iPod|Windows Phone|Opera Mini|IEMobile|Mobile Safari/i.test(ua)) return true;
   if (/iPad|Tablet|Silk|Android(?!.*Mobile)/i.test(ua)) return screenShort <= 1024;
 
-  // A desktop-class UA stays in the desktop layout even when it has a coarse
-  // pointer.  Only genuinely phone-sized physical screens use the mobile DOM.
   if (/Windows NT|Macintosh|X11|CrOS|Linux x86_64/i.test(ua)) return touch > 0 && screenShort > 0 && screenShort <= 600;
   return touch > 0 && screenShort > 0 && screenShort <= 600;
 }
@@ -103,10 +92,6 @@ if (isPhoneLike()) {
 if (!window.__zamatRuntimeDiagnosticsBound) {
   window.__zamatRuntimeDiagnosticsBound = true;
 
-  // Unexpected errors are also sent to analytics as an "exception" event so that
-  // failures on real devices become visible. Each distinct error is sent once and a
-  // page sends at most five; only a short description (no address, no query string)
-  // leaves the device.
   var reportedExceptions = Object.create(null);
   var reportedExceptionCount = 0;
   var reportException = function (kind, text, file, line) {
@@ -344,8 +329,6 @@ function persistNickIcon(session){
       try { stored = String(sessionStorage.getItem(NICK_LS_KEY) || "").trim(); } catch {}
       try { explicit = String(sessionStorage.getItem(NICK_EXPLICIT_KEY) || "") === "1"; } catch {}
 
-      // Preserve a nickname explicitly chosen during this browser session, but
-      // clear the generated guest placeholder that older builds marked explicit.
       if (generatedGuestNick && (!explicit || !stored || stored === nickname)) {
         try { sessionStorage.removeItem(NICK_LS_KEY); } catch {}
         try { sessionStorage.removeItem(NICK_EXPLICIT_KEY); } catch {}
@@ -1132,7 +1115,7 @@ const btnRegister = qs("#btnRegister", root);
             if (a.getAttribute("data-company-home") === "true" || (a.classList && a.classList.contains("z-nav-home"))) {
               e.preventDefault();
               e.stopPropagation();
-              try { location.href = "https://ouglsoft.com"; } catch (_) {}
+              try { location.href = "https://tiriscode.com"; } catch (_) {}
               return;
             }
 
@@ -1189,7 +1172,7 @@ if (isHome && shouldResume()) {
 
       function getCompanyPublicUrl(kind, lang) {
         var l = normalizePublicLang(lang || AppPref.getLang());
-        var legalBase = "https://ouglsoft.com/legal/dhamet";
+        var legalBase = "https://tiriscode.com/legal/dhamet";
         if (l === "ar") legalBase += "/ar";
         else if (l === "fr") legalBase += "/fr";
 
@@ -1197,11 +1180,11 @@ if (isHome && shouldResume()) {
         if (kind === "privacy") return legalBase + "/privacy-policy.html";
         if (kind === "terms") return legalBase + "/terms-of-use.html";
         if (kind === "contact") {
-          if (l === "ar") return "https://ouglsoft.com/ar/pages/contact.html";
-          if (l === "fr") return "https://ouglsoft.com/fr/pages/contact.html";
-          return "https://ouglsoft.com/pages/contact.html";
+          if (l === "ar") return "https://tiriscode.com/ar/pages/contact.html";
+          if (l === "fr") return "https://tiriscode.com/fr/pages/contact.html";
+          return "https://tiriscode.com/pages/contact.html";
         }
-        return "https://ouglsoft.com";
+        return "https://tiriscode.com";
       }
 
       function getPublicLinks(base) {
@@ -1218,8 +1201,8 @@ if (isHome && shouldResume()) {
       function syncCompanyPublicLinks(root, lang) {
         var scope = root || document;
         var useLang = normalizePublicLang(lang || AppPref.getLang());
-        qsa('[data-ouglsoft-link]', scope).forEach(function (a) {
-          var kind = String(a.getAttribute('data-ouglsoft-link') || '').trim();
+        qsa('[data-tiriscode-link]', scope).forEach(function (a) {
+          var kind = String(a.getAttribute('data-tiriscode-link') || '').trim();
           if (!kind) return;
           a.href = getCompanyPublicUrl(kind, useLang);
         });
@@ -1228,7 +1211,7 @@ if (isHome && shouldResume()) {
       function getFooterText() {
         var year = new Date().getFullYear();
         if (window.I18N && typeof window.I18N.text === 'function') return window.I18N.text('pages.footer.text', { year: year });
-        return '© ' + year + ' El Ougl Software SARL';
+        return '© ' + year + ' TirisCode';
       }
 
       function syncFooterText(root) {
@@ -1287,9 +1270,9 @@ function buildTopbar() {
                 '<span class="z-hamburger" aria-hidden="true"><span></span></span>' +
               '</button>' +
               '<nav class="z-nav" data-i18n-aria-label="aria.primaryNav">' +
-                '<a class="z-nav-home" href="https://ouglsoft.com" data-company-home="true" data-i18n="buttons.home"></a>' +
+                '<a class="z-nav-home" href="https://tiriscode.com" data-company-home="true" data-i18n="buttons.home"></a>' +
                 getPublicLinks(base).map(function (item) {
-                  var attrs = item.external ? ' data-ouglsoft-link="' + item.legalKind + '"' : '';
+                  var attrs = item.external ? ' data-tiriscode-link="' + item.legalKind + '"' : '';
                   return '<a href="' + item.href + '"' + attrs + ' data-i18n="' + item.key + '"></a>';
                 }).join('') +
               '</nav>' +

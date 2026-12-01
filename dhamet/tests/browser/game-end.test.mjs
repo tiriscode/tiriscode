@@ -1,7 +1,3 @@
-// End of a local match (against the computer): the result dialog appears for the human
-// winner (by capturing the last piece and by blocking the computer) as well as for the
-// computer's win, and a claimable Soufla is settled before a draw is read (giving the
-// right up by moving ends a king-against-king position as a draw).
 import assert from 'node:assert/strict';
 import { openBrowser, openGame } from '../helpers/browser.mjs';
 
@@ -27,7 +23,6 @@ const modal = (page) => page.evaluate(() => {
 });
 
 try {
-  // 1. the human captured the computer's last piece: the dialog must appear, with its buttons
   {
     const page = await openGame(env);
     const sides = await setup(page, [[4, 4, -1]], 'ai');
@@ -41,11 +36,9 @@ try {
     results.humanWinsByCapture = { buttons: dialog.buttons.length };
     await page.close();
   }
-  // 2. the computer's last piece cannot move: the human wins and sees the dialog
   {
     const page = await openGame(env);
     const found = await page.evaluate(() => {
-      // a deterministic search for a position where the side to move (the computer) has pieces but no move
       let seed = 11; const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
       const human = humanSide(); const ai = aiSide();
       for (let n = 0; n < 4000; n++) {
@@ -71,7 +64,6 @@ try {
     results.humanWinsByBlockade = found.outcome;
     await page.close();
   }
-  // 3. the computer wins: the dialog appears as before
   {
     const page = await openGame(env);
     const sides = await setup(page, [[4, 4, 1]], 'human');
@@ -83,8 +75,6 @@ try {
     results.computerWins = 'ok';
     await page.close();
   }
-  // 4. a claimable Soufla comes before any draw: no result while it is claimable, and when the
-  //    right-holder moves instead of claiming it, one king each is read as a draw before his move
   {
     const page = await openGame(env);
     const sides = await setup(page, [[1, 1, -2], [6, 6, 2]], 'human');

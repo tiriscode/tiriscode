@@ -1,10 +1,3 @@
-/*
- * Dhamet shared Soufla helpers v1.
- *
- * Pure runtime-neutral helpers for Soufla decision payloads. This module does
- * not apply game state by itself; it normalizes and validates the player choice
- * so client and GameRoom do not invent different shapes for the same penalty.
- */
 (function (root) {
   'use strict';
 
@@ -152,8 +145,6 @@
     if (best) fx.redPaths = [{ from: best.from, path: best.path.slice(), jumps: best.jumps.slice() }];
 
     if (decision.kind === 'remove') {
-      // The offender is named by the cell its turn started from; the piece taken
-      // off the board is the one standing where that turn ended.
       fx.removeIdx = Rules.resolveOffenderCurrentCell(pending, decision.offenderIdx);
     } else if (decision.kind === 'force') {
       fx.forcePath = [decision.offenderIdx].concat(decision.path || []);
@@ -167,8 +158,6 @@
       }
     }
 
-    // Keep this value available for old UI summaries without requiring DOM-side
-    // recomputation of longest-chain metadata.
     fx.longestForOffender = longestByPieceValue(pending, decision.offenderIdx);
     return Object.keys(fx).length ? fx : null;
   }

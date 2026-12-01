@@ -1,12 +1,9 @@
-// Serves the site the way the deployment lays it out (site/ with shared/ next to it, and the
-// cache-busting token replaced), from a temporary copy, on a free local port.
 import fs from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// DHAMET_ROOT points the tests at another copy of the code (e.g. to confirm a test fails on the old version).
 const root = process.env.DHAMET_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.ico': 'image/x-icon' };
 

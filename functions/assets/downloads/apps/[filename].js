@@ -1,4 +1,3 @@
-// Keep the public download URLs stable, whether APKs live in Pages or R2.
 const FILENAMES = new Set([
   'zad-al-muslim.apk',
   'nouakchott-cadastre.apk',
@@ -14,7 +13,7 @@ export async function onRequest(context) {
   if (!['GET', 'HEAD'].includes(request.method)) {
     return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
   }
-  const bucket = env.OUGLSOFT_APK_DOWNLOADS;
+  const bucket = env.TIRISCODE_APK_DOWNLOADS;
   if (!bucket) return context.next();
   const key = 'assets/downloads/apps/' + filename;
   const object = request.method === 'HEAD' ? await bucket.head(key) : await bucket.get(key);

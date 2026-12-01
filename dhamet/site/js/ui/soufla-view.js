@@ -226,9 +226,6 @@
     }
 
     function pickOffenderForClickedIdx(clickedIdx) {
-      // The violation belongs to the piece, not to the square it occupied when
-      // the capture was ignored: compare the click with the cell that piece
-      // occupies now, as resolved by the shared rules.
       for (const offenderIdx of offenderSet) {
         const resolved = Rules.resolveOffenderCurrentCell(pending, offenderIdx);
         const currentIdx = resolved != null ? Number(resolved) : Number(offenderIdx);
@@ -375,7 +372,6 @@
   }
 
   function showSouflaAgainstHuman(decision, pending, deps) {
-    // Giving the right up changes nothing on the board: the computer just plays on.
     if (decision.kind === "waive") return;
     const d = buildDeps(deps);
     const t = d.t;
@@ -467,8 +463,6 @@
     const by = Number(lastMove.by);
     const isSpectator = !!(deps && deps.isSpectator);
 
-    // The player who selected the penalty already saw and confirmed it in the
-    // selection dialog. Do not show that player a second confirmation message.
     if (!isSpectator && mySide != null && mySide === by) return false;
 
     const kind = decision.kind === "remove" ? "remove" : "force";

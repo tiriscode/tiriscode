@@ -1,15 +1,11 @@
-// The Worker refuses official game requests from a page of another protocol version and
-// lets matching (or unnumbered, version 1) pages through to the normal handling.
 import assert from 'node:assert/strict';
 import { stageWorker } from '../helpers/stage-worker.mjs';
 
 const staged = stageWorker();
 const worker = (await staged.importModule('index.js')).default;
 const Live = globalThis.DhametLive;
-// Past the version check the request goes to the normal handling, which for a request
-// without a session answers "unauthorized"; that counts as "went on".
 const call = async (headers) => {
-  const request = new Request('https://ouglsoft.com/dhamet/api/game/move', { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: '{}' });
+  const request = new Request('https://tiriscode.com/dhamet/api/game/move', { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: '{}' });
   const res = await worker.fetch(request, { PUBLIC_BASE_PATH: '/dhamet', INTERNAL_API_SECRET: 'x' }, { waitUntil() {} });
   return { status: res.status, body: await res.json().catch(() => ({})) };
 };

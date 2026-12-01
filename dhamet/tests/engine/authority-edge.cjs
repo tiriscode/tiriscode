@@ -7,7 +7,6 @@ const out = [];
 const rec = (name, ok, detail) => out.push({ name, ok, detail });
 function fresh(starter) { return State.normalizeGameRecord({ state: { snapshot: State.createInitialGameState({ starter, forcedEnabled: true }) }, turn: starter, moveIndex: 0, ply: 0, status: 'active' }); }
 function boardOf(g) { return g.state.snapshot.board.flat(); }
-// advance to a position with ply>=10 and (optionally) a pending soufla
 function advance(untilSoufla) {
   for (let attempt = 0; attempt < 200; attempt++) {
     const starter = rand() < 0.5 ? 1 : -1; let g = fresh(starter);
@@ -26,7 +25,6 @@ function advance(untilSoufla) {
   }
   return null;
 }
-// ---- A. basic turn / identity / staleness on a normal position
 {
   const { g } = advance(false); const side = g.turn; const bb = State.activateDeferredPromotions(g.state.snapshot.board, g.state.deferredPromotions || [], side).board.flat();
   const m = pick(R.strictMoves(bb, side).moves);
@@ -40,7 +38,6 @@ function advance(untilSoufla) {
   for (const bad of [{ from: -1, path: [3] }, { from: 3, path: [999] }, { from: 'x', path: ['y'] }, { from: 3, path: [] }, { from: 3, path: [3] }]) { let ok = true, d = ''; try { const rr = Auth.applyMoveIntent(g, pm(bad, side, g.moveIndex, 'a7'), { side }); ok = !(rr.ok && rr.committed); d = rr.error; } catch (e) { ok = false; d = 'THROWS ' + e.message; } rec('garbage move ' + JSON.stringify(bad) + ' safely rejected', ok, d); }
   r = Auth.applyMoveIntent(g, { gameId: 'g', move: null }, { side }); rec('null move rejected', !r.ok, r.error);
 }
-// ---- B. soufla pending
 {
   const adv = advance(true); const { g, m, side } = adv; const pen = -side; const pend = g.soufla.pending;
   let r = Auth.applyMoveIntent(g, pm(m, side, g.moveIndex, 'b1'), { side }); rec('violator cannot move again while the claim is pending', !(r.ok && r.committed), r.error || r.reason);
@@ -50,10 +47,8 @@ function advance(untilSoufla) {
   r = Auth.applySouflaDecision(g, { by: pen, baseMoveIndex: g.moveIndex, decision: { kind: 'force', offenderIdx: o.offenderIdx, path: [0, 1] } }, { side: pen }); rec('forged force path rejected', !(r.ok && r.committed), r.error);
   r = Auth.applySouflaDecision(g, { by: pen, baseMoveIndex: g.moveIndex, decision: dec }, { side: pen }); rec('valid penalty commits', r.ok && r.committed, r.error);
   const r2 = Auth.applySouflaDecision(r.game, { by: pen, baseMoveIndex: r.game.moveIndex, decision: dec }, { side: pen }); rec('second penalty on the same violation is rejected', !(r2.ok && r2.committed), r2.error || r2.reason);
-  // waiver: penalizer just moves
   const act = State.activateDeferredPromotions(g.state.snapshot.board, g.state.deferredPromotions || [], pen); const bb = act.board.flat(); const st = R.strictMoves(bb, pen, 100000);
   const wm = pick(st.moves); const w = Auth.applyMoveIntent(g, pm(wm, pen, g.moveIndex, 'b2'), { side: pen }); rec('penalizer may waive by moving (claim disappears)', w.ok && w.committed && !w.game.soufla, w.error);
-  // undo while a claim is pending
   const cc = A.Authority.applyControlAction(g, { kind: 'undo-request', by: side, baseMoveIndex: g.moveIndex }, { side }); rec('violator asks to undo while the claim is pending', true, cc.ok ? (cc.committed ? 'ACCEPTED (request registered)' : cc.reason) : cc.error);
   const cc2 = A.Authority.applyControlAction(g, { kind: 'undo-request', by: pen, baseMoveIndex: g.moveIndex }, { side: pen }); rec('penalizer asks to undo while his claim is pending', true, cc2.ok ? (cc2.committed ? 'ACCEPTED' : cc2.reason) : cc2.error);
 }

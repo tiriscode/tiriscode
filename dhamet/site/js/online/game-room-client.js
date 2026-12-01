@@ -1,12 +1,3 @@
-/*
- * Dhamet GameRoom client v1.
- *
- * Browser-only online transport for match moves. It deliberately knows nothing
- * about board rendering or local game rules. It accepts already-built
- * move intents, Soufla decisions, official control actions, lobby
- * view reads, spectator, chat, and RTC signaling actions from the mode controller, then sends only minimal official
- * intent payloads to Cloudflare GameRoom.
- */
 (function () {
   'use strict';
 
@@ -21,8 +12,6 @@
     return headers;
   }
 
-  // The Worker refuses official game requests from a page of another protocol version
-  // (see DhametLive.protocol). The player reloads; an unsent move waits in the outbox.
   var reloadPrompted = false;
   function promptReload() {
     if (reloadPrompted) return;
@@ -102,8 +91,6 @@
     }
     normalized = normalized || {};
 
-    // Never send client snapshots or client-side soufla decisions as official
-    // GameRoom truth. The server reads the stored game and applies shared rules.
     return {
       gameId: normalized.gameId,
       clientMoveId: normalized.clientMoveId,
@@ -223,9 +210,6 @@
   }
 
   function createLobbyInvite(payload) {
-    // Invite creation is a committed write, not a disposable lobby poll. Give the
-    // official endpoint enough time to return its committed result; aborting it at
-    // the 1.6-second lobby polling deadline caused a false failure after delivery.
     return fetchJson('/dhamet/api/lobby/invite', createLobbyInvitePayload(payload), { timeoutMs: 10000 });
   }
 

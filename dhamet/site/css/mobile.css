@@ -1,7 +1,3 @@
-/* ========================================================================== MOBILE.CSS ========================================================================== */
-
-/* ========================================================================== MOBILE FOUNDATIONS & TYPOGRAPHY ========================================================================== */
-
 body.z-mobile-on {
   --m-safe-top: calc(env(safe-area-inset-top) + 8px);
   --m-safe-right: calc(env(safe-area-inset-right) + 8px);
@@ -175,8 +171,6 @@ body.z-mobile-on .z-row-title {
   font-weight: 800;
 }
 
-/* ========================================================================== MOBILE MODALS & OVERLAYS ========================================================================== */
-
 body.z-mobile-on .modal {
   max-height: min(78dvh, 520px) !important;
   position: relative;
@@ -207,8 +201,6 @@ body.z-mobile-on .modal-backdrop {
   background: rgb(var(--rgb-primary-900) / .34);
   backdrop-filter: blur(6px);
 }
-
-/* ========================================================================== MOBILE SHARED SURFACES & CONTROLS ========================================================================== */
 
 body.z-mobile-on .z-mobile-footer,
 body.z-mobile-on .z-mobile-head-box,
@@ -264,9 +256,6 @@ body.z-mobile-on .z-mobile-auth-register {
   border-color: var(--border);
   border-radius: 24px;
 }
-
-/* ========================================================================== MOBILE SHELL,
-NAVIGATION & FOOTER ========================================================================== */
 
 .z-mobile-shell,
 .z-mobile-footer,
@@ -523,8 +512,6 @@ body.z-mobile-on[data-mobile-orientation="landscape"][data-mobile-page="auth"] .
   text-decoration-thickness: 1.5px;
 }
 
-/* ========================================================================== MOBILE PAGE SHELL SHARED RULES ========================================================================== */
-
 body.z-mobile-on[data-mobile-page="auth"],
 body.z-mobile-on[data-mobile-page="mode"],
 body.z-mobile-on[data-mobile-page="lobby"],
@@ -593,8 +580,6 @@ body.z-mobile-on[data-mobile-orientation="landscape"][data-mobile-page="lobby"]
   .z-lobby-subtitle {
   background: transparent !important;
 }
-
-/* ========================================================================== MOBILE AUTH PAGE ========================================================================== */
 
 body.z-mobile-on .z-mobile-auth-register-back {
   display: flex;
@@ -1060,8 +1045,6 @@ body.z-mobile-on[data-mobile-orientation="landscape"][data-mobile-page="auth"]
   min-width: 0;
 }
 
-/* ========================================================================== MOBILE MODE PAGE ========================================================================== */
-
 body.z-mobile-on[data-mobile-page="mode"] .z-page-inner {
   width: 100%;
   height: 100%;
@@ -1147,8 +1130,6 @@ body.z-mobile-on[data-mobile-page="mode"] .z-mode-ico img {
   height: 38px;
 }
 
-
-/* ========================================================================== MOBILE LOBBY PAGE ========================================================================== */
 
 body.z-mobile-on .z-lobby-inner,
 body.z-mobile-on .z-lobby-panel {
@@ -1511,8 +1492,6 @@ body.z-mobile-on[data-mobile-page="dashboard"] .z-page-title {
   margin: 0;
   text-align: center;
 }
-
-/* ========================================================================== MOBILE DASHBOARD PAGE ========================================================================== */
 
 body.z-mobile-on[data-mobile-page="dashboard"] .z-page {
   padding: 10px 10px 12px !important;
@@ -2095,8 +2074,6 @@ body.z-mobile-on[data-mobile-orientation="landscape"][data-mobile-page="dashboar
   font-size: var(--fs-body);
   width: 100%;
 }
-
-/* ========================================================================== MOBILE GAME PAGE ========================================================================== */
 
 body.z-mobile-on[data-mobile-page="game"] .z-mobile-game-shell {
   display: flex;
@@ -3329,8 +3306,6 @@ body:not(.z-mobile-on) .z-lobby-bottom {
   flex: 0 0 auto;
 }
 
-/* Lobby invite receiving control: mobile placement and fallback if cached layout code has not moved it yet. */
-
 body.z-mobile-on[data-mobile-page="lobby"] .z-mobile-shell-spacer > .z-lobby-invite-controls.is-mobile-portrait,
 body.z-mobile-on[data-mobile-page="lobby"] .z-mobile-head-box > .z-lobby-invite-controls.is-mobile-landscape {
   display: inline-flex !important;
@@ -3665,8 +3640,6 @@ body.z-mobile-on[data-mobile-orientation="portrait"][data-mobile-page="game"] ca
   margin-inline: -4px !important;
 }
 
-/* Shared mobile orientation control */
-
 body.z-mobile-on .z-mobile-orient {
   width: var(--m-shell-size);
   height: var(--m-shell-size);
@@ -3713,8 +3686,6 @@ body.z-mobile-on[data-mobile-page="game"] .z-mobile-orient {
 body.z-mobile-on[data-mobile-page="game"] .z-mobile-game-drawer-handle {
   z-index: 1;
 }
-
-/* Mobile login artwork copy */
 
 body.z-mobile-on[data-mobile-page="auth"] .z-auth-brand {
   position: relative;
@@ -3786,11 +3757,8 @@ body.z-mobile-on[data-mobile-orientation="landscape"][data-mobile-page="auth"] .
   font-size: clamp(11px, 2vw, 15px);
 }
 
-/* Mobile Soufla word control */
 
 
-
-/* Game-control icons: one shared visual treatment for local and online play. */
 body.z-mobile-on[data-mobile-page="game"] .z-mobile-game-controls-grid .btn .btn-ico,
 body.z-mobile-on[data-mobile-page="game"] .z-mobile-game-controls-grid .soufla-row .btn .btn-ico {
   display: block;
@@ -3862,8 +3830,6 @@ html[dir="ltr"] body.z-mobile-on[data-mobile-orientation="portrait"][data-mobile
 html[dir="ltr"] body.z-mobile-on[data-mobile-orientation="landscape"][data-mobile-page="game"] #btnSoufla .z-soufla-label {
   font-size: 16px;
 }
-
-/* One mobile capture-timer tile for local and online play */
 
 body.z-mobile-on[data-mobile-page="game"] .z-mobile-game-controls-grid .timer-row {
   position: relative;

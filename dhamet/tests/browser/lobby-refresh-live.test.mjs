@@ -1,5 +1,3 @@
-// Refreshing the lobby while the live connection is open is not reported as a failure: the lobby view
-// arrives as the connection's snapshot. It is reported as a failure only when no view arrives.
 import assert from 'node:assert/strict';
 import { openBrowser } from '../helpers/browser.mjs';
 
@@ -16,15 +14,12 @@ try {
     const O = window.Online;
     const notices = [];
     const original = { pulse: O._runUnifiedAppPulse, apply: O._applyOfficialLobbyView };
-    // no other view (the page's own pulses) may arrive while the case without a snapshot runs
     if (delay < 0) O._applyOfficialLobbyView = () => false;
     O._lastManualLobbyRefreshAt = 0; O._lobbyRefreshInFlight = false;
-    // the live connection is open: the pulse answers at once, with no view
     O._runUnifiedAppPulse = async () => {
       if (delay >= 0) setTimeout(() => O._applyOfficialLobbyView({ players: {}, roomList: {}, invites: {} }), delay);
       return { ok: true, committed: false, live: true, reason: 'manual-lobby-refresh' };
     };
-    // what the refresh itself reports: it always goes through the failure notice (a list message or a toast)
     let reported = 0;
     const origFailure = O._showLobbyLoadFailure;
     O._showLobbyLoadFailure = function (...a) {

@@ -1,6 +1,3 @@
-// The Soufla window: after the computer ignores a capture and moves the same piece
-// elsewhere, the human clicks the piece where it stands now (not where it was) and the
-// penalty removes that piece, and only that piece.
 import assert from 'node:assert/strict';
 import { openBrowser, openGame } from '../helpers/browser.mjs';
 
@@ -10,12 +7,12 @@ try {
   const setup = await page.evaluate(() => {
     const ai = aiSide(); const human = humanSide();
     const board = Array.from({ length: 9 }, () => Array(9).fill(0));
-    board[3][3] = ai; board[4][4] = human; board[7][1] = human; board[1][7] = ai; // the capture (3.3 over 4.4) is available to the computer
+    board[3][3] = ai; board[4][4] = human; board[7][1] = human; board[1][7] = ai;
     Game.board = board; Game.player = ai; Game.forcedEnabled = false; Game.forcedPly = 10;
     Game.deferredPromotions = []; Game.deferredPromotion = null; Game.gameOver = false;
     Turn.start();
     const from = 3 * 9 + 3; const to = 4 * 9 + 3;
-    applyMove(from, to, false, null);       // the computer moves the same piece without capturing
+    applyMove(from, to, false, null);
     Turn.finishTurnAndSoufla();
     const pending = Game.availableSouflaForHuman;
     return { human, ai, hasPending: !!pending, offenders: pending && pending.offenders, penalizer: pending && pending.penalizer, resolved: pending ? DhametRules.resolveOffenderCurrentCell(pending, pending.offenders[0]) : null, from, to };
@@ -35,12 +32,10 @@ try {
     return false;
   }, idx);
 
-  // a piece that is not the offender is refused with an explanation
   assert.ok(await clickCell(7 * 9 + 1));
   const refused = await page.evaluate(() => document.querySelector('#modalBackdrop .is-open, #modalBackdrop .soufla-warning.is-open') !== null || /ليست|not|n'est/i.test(document.getElementById('modalBackdrop').innerText));
   assert.ok(refused, 'a piece that did not break the rule is refused');
 
-  // the offender, at its present cell, is accepted and removed by the penalty
   assert.ok(await clickCell(setup.to));
   await page.waitForFunction(() => Array.from(document.querySelectorAll('#modalBackdrop button')).some((b) => b.offsetWidth && /إزالة|Remove|Retirer/i.test(b.textContent)), null, { timeout: 5000 });
   await page.evaluate(() => Array.from(document.querySelectorAll('#modalBackdrop button')).find((b) => b.offsetWidth && /إزالة|Remove|Retirer/i.test(b.textContent)).click());
@@ -49,20 +44,17 @@ try {
   assert.equal(after.mover, aiValue(setup), 'the computer\'s other piece is untouched');
   assert.equal(after.humanPieces, 2, 'the human lost nothing');
 
-  // The computer may give its right up: nothing is removed or forced, no window opens, and the turn passes
-  // to it exactly as if there had been no Soufla.
   const waivePage = await openGame(env);
   const waived = await waivePage.evaluate(async () => {
     const ai = aiSide(); const human = humanSide();
     const board = Array.from({ length: 9 }, () => Array(9).fill(0));
-    board[5][5] = human; board[4][4] = ai; board[1][7] = ai; board[7][7] = human; // the capture (5.5 over 4.4) is available to the human
+    board[5][5] = human; board[4][4] = ai; board[1][7] = ai; board[7][7] = human;
     Game.board = board; Game.player = human; Game.forcedEnabled = false; Game.forcedPly = 10;
     Game.deferredPromotions = []; Game.deferredPromotion = null; Game.gameOver = false;
     let scheduled = 0;
-    // the engine object is frozen: the computer is replaced by one that gives the right up and counts its own turns
     window.AI = Object.assign({}, AI, { pickSouflaDecision: async () => ({ kind: 'waive', aiLevel: 'beginner' }), scheduleMove: () => { scheduled++; } });
     Turn.start();
-    applyMove(5 * 9 + 5, 4 * 9 + 5, false, null); // the human moves the same piece forward without capturing
+    applyMove(5 * 9 + 5, 4 * 9 + 5, false, null);
     Turn.finishTurnAndSoufla();
     const waiting = !!(Game.awaitingPenalty && Game.souflaPending);
     const deadline = Date.now() + 3000;

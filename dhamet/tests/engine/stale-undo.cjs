@@ -16,11 +16,10 @@ for (let seed = 0; seed < 40; seed++) {
   let g = fresh(rand() < 0.5 ? 1 : -1); let ok = true;
   for (let i = 0; i < 16 && ok; i++) { const n = step(g, 's' + i); if (!n) ok = false; else g = n; }
   if (!ok || g.status !== 'active' || g.soufla) continue;
-  const requester = -g.turn; // last mover
+  const requester = -g.turn;
   const req = Auth.applyControlAction(g, { kind: 'undo-request', by: requester, baseMoveIndex: g.moveIndex }, { side: requester });
   if (!(req.ok && req.committed)) continue;
   let h = req.game; const reqMove = h.moveIndex;
-  // play two more half-moves ignoring the pending request
   const n1 = step(h, 'p1'); if (!n1) continue; const n2 = step(n1, 'p2'); if (!n2) continue;
   tested++;
   if (!n2.undoRequest || !['pending', 'active'].includes(n2.undoRequest.status)) { cleared++; continue; }

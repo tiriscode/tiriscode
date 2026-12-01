@@ -1,12 +1,9 @@
 'use strict';
-// Independent reference implementation written ONLY from the rules document
-// (القواعد العامة المجردة للعبة). It deliberately shares no code or tables with the app.
 const N = 9;
 const TOP = 1, BOT = -1;
 const idx = (r, c) => r * 9 + c;
 const rcOf = (i) => [Math.floor(i / 9), i % 9];
 const parse = (s) => s.split(' ').map((t) => { const [r, c] = t.split('.').map(Number); return idx(r, c); });
-// 1.1.3 (b): the only diagonal lines (copied literally from the document)
 const DIAG_LINES = [
   '0.2 1.1 2.0', '0.4 1.3 2.2 3.1 4.0', '0.6 1.5 2.4 3.3 4.2 5.1 6.0', '0.8 1.7 2.6 3.5 4.4 5.3 6.2 7.1 8.0',
   '2.8 3.7 4.6 5.5 6.4 7.3 8.2', '4.8 5.7 6.6 7.5 8.4', '6.8 7.7 8.6',
@@ -37,7 +34,7 @@ function initialBoard() {
   for (let c = 0; c <= 3; c++) b[idx(4, c)] = TOP;
   for (let c = 5; c <= 8; c++) b[idx(4, c)] = BOT;
   for (let r = 5; r <= 8; r++) for (let c = 0; c < 9; c++) b[idx(r, c)] = BOT;
-  return b; // 4.4 empty
+  return b;
 }
 const sideOf = (v) => (v > 0 ? TOP : v < 0 ? BOT : 0);
 const isKing = (v) => Math.abs(v) === 2;
@@ -86,7 +83,6 @@ function chainsFrom(b, from, budget) {
   })(b, from, [], []);
   return res;
 }
-// all maximal chains per piece + longest info
 function captureInfo(b, side, budget) {
   const per = new Map(); let L = 0;
   for (let p = 0; p < 81; p++) {
@@ -113,7 +109,6 @@ function strictMoves(b, side, budget) {
 }
 const key = (m) => `${m.from}>${m.path.join('>')}`;
 
-// physically possible (not necessarily compliant) moves: any single step, or any prefix of any chain
 function physicalMoves(b, side, budget) {
   const out = [];
   for (let p = 0; p < 81; p++) if (sideOf(b[p]) === side) {
@@ -128,7 +123,7 @@ function physicalMoves(b, side, budget) {
   }
   return out;
 }
-function apply(b, m) { // m physically legal (from + path); returns {board, ended}
+function apply(b, m) {
   const bb = b.slice(); let p = m.from;
   if (m.type === 'step') { bb[m.path[0]] = bb[p]; bb[p] = 0; return { board: bb, last: m.path[0] }; }
   m.path.forEach((to, i) => { bb[to] = bb[p]; bb[p] = 0; bb[m.jumps[i]] = 0; p = to; });
@@ -151,7 +146,6 @@ function outcome(b, sideToMove) {
   }
   return { status: 'ongoing', winner: 0 };
 }
-// Soufla (1.7): expected verdict for a played physical move at the start-of-turn board
 function souflaVerdict(startBoard, side, m, budget) {
   const { moves, info } = strictMoves(startBoard, side, budget);
   if (info.L === 0) return { soufla: false };
@@ -160,13 +154,12 @@ function souflaVerdict(startBoard, side, m, budget) {
   const options = new Set(); const offenders = info.offenders.slice().sort((a, b) => a - b);
   const last = m.path[m.path.length - 1];
   for (const o of offenders) {
-    const cur = (o === m.from) ? last : o;       // 1.7.5(a): if the offender itself moved, the piece to remove is where it now stands
+    const cur = (o === m.from) ? last : o;
     options.add(`remove|${o}`);
     for (const c of info.per.get(o).chains) if (c.path.length === info.L) options.add(`force|${o}|${c.path.join('>')}`);
   }
   return { soufla: true, offenders, options, L: info.L };
 }
-// 1.4 forced opening (copied literally from the document)
 const OPEN_TOP = [['3.5', '4.4'], ['5.3', '3.5'], ['2.6', '4.4'], null, ['1.7', '3.5'], null, ['4.4', '4.6', '4.8'], ['2.6', '4.4'], ['4.3', '4.5'], ['5.5', '3.5']];
 const OPEN_BOT = [['5.3', '4.4'], ['3.5', '5.3'], ['6.2', '4.4'], null, ['7.1', '5.3'], null, ['4.4', '4.2', '4.0'], ['6.2', '4.4'], ['4.5', '4.3'], ['3.3', '5.3']];
 const CHOICE_TOP = [['4.8', '2.6'], ['4.6', '2.6']];

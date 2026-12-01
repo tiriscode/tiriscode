@@ -1,6 +1,3 @@
-// A page of an outdated protocol version: every official game request carries the page's
-// version, and when the Worker refuses it (409 app/version-mismatch) the player is asked to
-// reload, also when the refusal answers a move sent during a live match.
 import assert from 'node:assert/strict';
 import { openBrowser } from '../helpers/browser.mjs';
 
@@ -31,13 +28,11 @@ try {
   });
   const texts = await page.evaluate(() => ({ title: I18N.text('errors.versionMismatch.title'), body: I18N.text('errors.versionMismatch.body'), reload: I18N.text('errors.versionMismatch.reload') }));
   await page.waitForFunction((t) => document.getElementById('modalBackdrop').innerText.includes(t), texts.body, { timeout: 8000 });
-  // later notices (move not sent) must not replace the reload prompt
   await page.waitForTimeout(600);
   const shown = await page.evaluate(() => document.getElementById('modalBackdrop').innerText);
   assert.ok(shown.includes(texts.body), 'the reload prompt stays on screen: ' + shown.slice(0, 120));
   assert.ok(requests.length >= 1 && requests.every((v) => v === '1'), 'the page protocol version is sent with the request: ' + JSON.stringify(requests));
 
-  // its button reloads the page
   const reloaded = page.waitForEvent('load');
   await page.evaluate((label) => Array.from(document.querySelectorAll('#modalBackdrop button')).find((b) => b.offsetWidth && b.textContent.trim() === label).click(), texts.reload);
   await reloaded;

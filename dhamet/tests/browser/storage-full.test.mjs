@@ -1,5 +1,3 @@
-// Saving a match when the device storage is full: the player is told it failed (and the
-// "saved" confirmation is not shown); nothing is thrown into the page.
 import assert from 'node:assert/strict';
 import { openBrowser, openGame } from '../helpers/browser.mjs';
 
@@ -8,7 +6,7 @@ try {
   const page = await openGame(env);
   const ok = await page.evaluate(() => {
     const quota = () => { const e = new Error('The quota has been exceeded.'); e.name = 'QuotaExceededError'; throw e; };
-    Storage.prototype.setItem = quota; // every localStorage/sessionStorage write now fails
+    Storage.prototype.setItem = quota;
     document.getElementById('btnSave').click();
     return true;
   });

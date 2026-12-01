@@ -1,6 +1,3 @@
-// The owner can take a copy of every player's results out of the object and put such a copy back, and a copy
-// of a player that holds more games is never replaced by a copy that is only newer. Runs the real Worker and
-// RealtimeObject against in-memory storage.
 import assert from 'node:assert/strict';
 import { FakeStorage } from '../helpers/fake-storage.mjs';
 import { stageWorker } from '../helpers/stage-worker.mjs';
@@ -31,13 +28,12 @@ const layoutOf = (stats) => ({ profiles: stats.root.profiles, leaderboardV1: sta
 const withStats = (stats) => { const st = new FakeStorage(); st.map.set('state', { root: REALTIME, versions: { '': T0 } }); releasedLayout(st, layoutOf(stats)); return st; };
 const results = {};
 
-// 1. of two copies of one player the one with more games is kept, however old; with equal games the newer one
 {
   const storage = withStats(players(30, (n) => 40 + n));
   const incoming = players(30, (n) => 40 + n);
-  incoming.root.leaderboardV1.u7 = { points: 2, rankedGames: 1, lastActivity: T0 + 10_000_000 };   // newer, but started from nothing
+  incoming.root.leaderboardV1.u7 = { points: 2, rankedGames: 1, lastActivity: T0 + 10_000_000 };
   incoming.root.profiles.u7 = { nickname: 'p7', updatedAt: T0 + 10_000_000, stats: { points: 2, rankedGames: 1, totalGames: 1, updatedAt: T0 + 10_000_000 } };
-  incoming.root.leaderboardV1.u9 = { ...incoming.root.leaderboardV1.u9, points: 777, lastActivity: T0 + 10_000_000 };   // equal games, newer
+  incoming.root.leaderboardV1.u9 = { ...incoming.root.leaderboardV1.u9, points: 777, lastActivity: T0 + 10_000_000 };
   const obj = await open(storage);
   const res = await (await obj._importStats({ stats: incoming, apply: true })).json();
   assert.equal(res.ok, true);
@@ -48,7 +44,6 @@ const results = {};
   results.moreGamesWins = 'ok';
 }
 
-// 2. the export reads only, and carries every player
 let exported;
 {
   const source = players(40);
@@ -68,7 +63,6 @@ let exported;
   results.exportReadsOnly = 'ok';
 }
 
-// 3. the import: a dry run changes nothing; applied, it adds the players; again it changes nothing
 {
   const storage = new FakeStorage();
   const obj = await open(storage);
@@ -81,14 +75,13 @@ let exported;
   assert.equal(done.applied, true); assert.deepEqual(done.after, exported.counts);
   const reopened = await open(storage);
   const board = await (await reopened._readLeaderboard({ limit: 100 })).json();
-  assert.equal(board.total, 39); // u0 has played no game and is not ranked
+  assert.equal(board.total, 39);
   assert.equal(board.rows[0].uid, 'u39'); assert.equal(board.rows[0].points, 390);
   const again = await (await reopened._importStats({ stats: exported.stats, apply: true })).json();
   assert.equal(again.profiles.added + again.profiles.replaced + again.leaderboard.added + again.leaderboard.replaced, 0, 'a second import changes nothing');
   results.importAdds = 'ok';
 }
 
-// 4. the import never removes a player and never lowers one
 {
   const current = players(10, (n) => 100 + n);
   current.root.profiles.extra = { nickname: 'extra', updatedAt: T0, stats: { points: 5, rankedGames: 2, totalGames: 2, updatedAt: T0 } };
@@ -96,8 +89,8 @@ let exported;
   current.root.leaderboardOrderV2.push('extra');
   const storage = withStats(current);
   const obj = await open(storage);
-  const smaller = players(10, (n) => n);           // an older copy: fewer games for everyone, and no `extra`
-  smaller.root.profiles.u3.updatedAt = T0 + 99_999_999; // newer, but with fewer games
+  const smaller = players(10, (n) => n);
+  smaller.root.profiles.u3.updatedAt = T0 + 99_999_999;
   smaller.root.leaderboardV1.u3.lastActivity = T0 + 99_999_999;
   const res = await (await obj._importStats({ stats: smaller, apply: true })).json();
   assert.equal(res.ok, true);
@@ -106,12 +99,10 @@ let exported;
   assert.equal(after.root.leaderboardV1.u3.rankedGames, 103);
   assert.ok(after.root.profiles.extra && after.root.leaderboardV1.extra, 'a player missing from the copy stays');
   assert.equal(Object.keys(after.root.profiles).length, 11);
-  // a copy with more games replaces
   const richer = players(10, (n) => 500 + n);
   const up = await (await after._importStats({ stats: richer, apply: true })).json();
   assert.equal(up.profiles.replaced, 10);
   assert.equal((await open(storage)).root.leaderboardV1.u3.rankedGames, 503);
-  // a malformed copy is refused whole
   for (const bad of [null, {}, { root: { profiles: { '../x': { stats: {} } } } }, { root: { profiles: [] } }, { root: { leaderboardV1: { u1: 5 } } }]) {
     const refused = await after._importStats({ stats: bad, apply: true });
     assert.equal(refused.status, 400, JSON.stringify(bad));
@@ -119,7 +110,6 @@ let exported;
   results.importNeverRemovesOrLowers = 'ok';
 }
 
-// 5. through the Worker: the owner's secret is required; without it (or while it is not set) nothing is given out
 {
   const stores = new Map();
   const objects = new Map();
@@ -139,20 +129,19 @@ let exported;
   };
   const REALTIME_VALUE = { roomList: {} };
   const env = { PUBLIC_BASE_PATH: '/dhamet', INTERNAL_API_SECRET: 'x', DHAMET_BACKUP_CONTROL_SECRET: 'owner-secret', REALTIME };
-  const call = (method, path, headers = {}, body) => worker.fetch(new Request('https://ouglsoft.com/dhamet/api' + path, { method, headers: { 'content-type': 'application/json', ...headers }, body }), env, { waitUntil() {} });
+  const call = (method, path, headers = {}, body) => worker.fetch(new Request('https://tiriscode.com/dhamet/api' + path, { method, headers: { 'content-type': 'application/json', ...headers }, body }), env, { waitUntil() {} });
   assert.equal((await call('GET', '/admin/stats-export')).status, 401);
   assert.equal((await call('GET', '/admin/stats-export', { 'x-dhamet-backup-control-secret': 'wrong-secret' })).status, 401);
   assert.equal((await call('POST', '/admin/stats-import?apply=1', {}, JSON.stringify({ stats: exported.stats }))).status, 401);
-  const noSecret = await worker.fetch(new Request('https://ouglsoft.com/dhamet/api/admin/stats-export', { headers: { 'x-dhamet-backup-control-secret': '' } }), { ...env, DHAMET_BACKUP_CONTROL_SECRET: '' }, { waitUntil() {} });
+  const noSecret = await worker.fetch(new Request('https://tiriscode.com/dhamet/api/admin/stats-export', { headers: { 'x-dhamet-backup-control-secret': '' } }), { ...env, DHAMET_BACKUP_CONTROL_SECRET: '' }, { waitUntil() {} });
   assert.equal(noSecret.status, 401, 'while the secret is not set the route stays closed');
   const ok = await call('GET', '/admin/stats-export', { 'x-dhamet-backup-control-secret': 'owner-secret' });
   assert.equal(ok.status, 200);
   assert.match(ok.headers.get('content-disposition') || '', /dhamet-stats-export\.json/);
   const file = await ok.json();
   assert.equal(file.counts.profiles, 12);
-  // the same file goes back through the same door: a dry run first, then applied
   const empty = { ...env, REALTIME: { idFromName: (n) => n, get: () => ({ fetch: (u, i) => objects.get('global').fetch(new Request(u, i)) }) } };
-  const dry = await worker.fetch(new Request('https://ouglsoft.com/dhamet/api/admin/stats-import', { method: 'POST', headers: { 'content-type': 'application/json', 'x-dhamet-backup-control-secret': 'owner-secret' }, body: JSON.stringify(file) }), empty, { waitUntil() {} });
+  const dry = await worker.fetch(new Request('https://tiriscode.com/dhamet/api/admin/stats-import', { method: 'POST', headers: { 'content-type': 'application/json', 'x-dhamet-backup-control-secret': 'owner-secret' }, body: JSON.stringify(file) }), empty, { waitUntil() {} });
   const dryBody = await dry.json();
   assert.equal(dryBody.dryRun, true); assert.equal(dryBody.profiles.added + dryBody.profiles.replaced, 0);
   results.workerRoutes = 'ok';
