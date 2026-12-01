@@ -240,14 +240,14 @@
             const uid = this._getGameSlotUid(side, g);
             const presMap = g && g.presence ? g.presence : null;
             if (!uid) return { online: false, disconnectedSince: null };
-    
+
             if (this.myUid && String(uid) === String(this.myUid)) {
               return {
                 online: !!this._selfConnected,
                 disconnectedSince: this._selfConnected ? null : this._selfOfflineSince || nowTs(),
               };
             }
-    
+
             const pres = presMap && presMap[uid] ? presMap[uid] : null;
             const lastSeen = Number((pres && (pres.updatedAt || pres.joinedAt)) || 0) || 0;
             const online = !!(pres && isPresenceFresh(lastSeen, GAME_PRESENCE_ONLINE_TTL_MS));
@@ -271,15 +271,15 @@
     _installViewHooksOnce: function () {
           if (this._viewHooksInstalled) return;
           this._viewHooksInstalled = true;
-    
+
           const N = 9;
-    
+
           try {
             if (!window.__zamat_orig_toViewRC) window.__zamat_orig_toViewRC = window.toViewRC;
             if (!window.__zamat_orig_fromViewRC) window.__zamat_orig_fromViewRC = window.fromViewRC;
             if (!window.__zamat_orig_drawCoords) window.__zamat_orig_drawCoords = window.drawCoords;
           } catch (e) {}
-    
+
           window.toViewRC = function (r, c) {
             try {
               if (window.Online && window.Online.isActive && window.Online.mySide === +1) {
@@ -288,7 +288,7 @@
             } catch (e) {}
             return [r, c];
           };
-    
+
           window.fromViewRC = function (r, c) {
             try {
               if (window.Online && window.Online.isActive && window.Online.mySide === +1) {
@@ -297,7 +297,7 @@
             } catch (e) {}
             return [r, c];
           };
-    
+
           if (typeof window.drawCoords === "function") {
             window.drawCoords = function (ctx, W, H) {
               try {
@@ -350,54 +350,35 @@
           try {
             const wrap = document.getElementById("onlinePresence");
             if (!wrap) return;
-    
+
             wrap.innerHTML = "";
             this._presenceWrap = wrap;
-    
+
             const mkChip = () => {
               const chip = document.createElement("span");
               chip.className = "presence-chip";
-    
+
               const nm = document.createElement("span");
               nm.className = "presence-name";
               nm.setAttribute("data-presence-name", "1");
-    
+
               const st = document.createElement("span");
               st.className = "presence-status";
               st.setAttribute("data-presence-status", "1");
-    
+
               chip.appendChild(nm);
               chip.appendChild(st);
               return chip;
             };
-    
+
             this._presenceChipTop = mkChip();
             this._presenceChipBot = mkChip();
             wrap.appendChild(this._presenceChipTop);
             wrap.appendChild(this._presenceChipBot);
-    
+
             this._presenceUiReady = true;
             this._updatePresenceUi();
           } catch (e) {}
-        },
-
-    _clearPresenceUi: function () {
-          try {
-            const wrap = document.getElementById("onlinePresence");
-            if (wrap) {
-              wrap.innerHTML = "";
-              wrap.style.display = "none";
-            }
-          } catch (e) {}
-    
-          this._presenceUiReady = false;
-          try {
-            if (this._presenceTicker) clearInterval(this._presenceTicker);
-          } catch (e) {}
-          this._presenceTicker = null;
-          this._presenceWrap = null;
-          this._presenceChipTop = null;
-          this._presenceChipBot = null;
         },
 
     _syncPresenceTicker: function () {
@@ -421,26 +402,26 @@
             const wrap = this._presenceWrap || document.getElementById("onlinePresence");
             if (wrap) wrap.style.display = this.isActive ? "flex" : "none";
           } catch (e) {}
-    
+
           const topPresence = this._getGameSlotPresence("top");
           const botPresence = this._getGameSlotPresence("bot");
-    
+
           try {
             this._topPresenceOnline = !!topPresence.online;
             this._botPresenceOnline = !!botPresence.online;
             this._topPresenceOfflineSince = topPresence.disconnectedSince || null;
             this._botPresenceOfflineSince = botPresence.disconnectedSince || null;
           } catch (e) {}
-    
+
           try {
             this._syncPresenceTicker();
           } catch (e) {}
           try {
             if (window.Mobile && typeof window.Mobile.syncGameHeadNow === "function") window.Mobile.syncGameHeadNow();
           } catch (e) {}
-    
+
           if (!this._presenceUiReady) return;
-    
+
           const setChip = (chipEl, nameText, online, disconnectedSince) => {
             try {
               if (!chipEl) return;
@@ -463,7 +444,7 @@
               }
             } catch (e) {}
           };
-    
+
           setChip(this._presenceChipTop, this._topDisplayName || "", !!topPresence.online, topPresence.disconnectedSince);
           setChip(this._presenceChipBot, this._botDisplayName || "", !!botPresence.online, botPresence.disconnectedSince);
         },
@@ -481,7 +462,7 @@
           try {
             this._ensureSyncIssueUi();
           } catch (e) {}
-    
+
           const shouldShow = !!(
             show &&
             this.isActive &&
@@ -489,7 +470,7 @@
             this._opponentIsRealtimeAvailable()
           );
           this._syncIssueVisible = shouldShow;
-    
+
           try {
             const notice = document.getElementById("syncIssueNotice");
             if (notice) {
@@ -500,7 +481,7 @@
               }
             }
           } catch (e) {}
-    
+
           try {
             const btn = document.getElementById("btnSync");
             if (btn) btn.classList.toggle("z-sync-issue", shouldShow);
@@ -538,17 +519,17 @@
               this._stopMoveCommitWatchdog();
               return;
             }
-    
+
             const startedAt = Number(this._moveCommitStartedAt || 0) || 0;
             if (!startedAt) {
               this._moveCommitStartedAt = nowTs();
               return;
             }
-    
+
             const now = nowTs();
             const elapsed = Math.max(0, now - startedAt);
             const opponentAvailable = this._opponentIsRealtimeAvailable();
-    
+
             if (!this._moveCommitEscalatedAt && elapsed >= MOVE_SYNC_STALL_MS) {
               this._moveCommitEscalatedAt = now;
               try {
@@ -577,7 +558,7 @@
                 }
               } catch (e) {}
             }
-    
+
             const shouldWarn = !!(
               opponentAvailable &&
               this._moveCommitEscalatedAt &&
@@ -747,16 +728,16 @@
           try {
             if (this.isSpectator) return;
             if (!this.isActive || !this.gameRef) return;
-    
+
             const g = this._lastGameData;
             try {
               if (g && g.status && g.status !== "active") return;
             } catch (e) {}
-    
+
             try {
               if (this._localEndedOnline) return;
             } catch (e) {}
-    
+
             const now = nowTs();
             const oppUid = g ? this._getOpponentInfoFromData(g).uid : null;
             const pres = oppUid && g && g.presence ? g.presence[oppUid] : null;
@@ -766,12 +747,12 @@
             const oppOnline = hasSocketState
               ? pres.online === true && !disconnectedAt
               : !!(pres && isPresenceFresh(lastSeen, GAME_PRESENCE_ONLINE_TTL_MS));
-    
+
             const previousOnline = this._oppOnline;
             this._oppOnline = oppOnline;
             if (lastSeen) this._oppLastSeenAt = lastSeen;
             try { this._voiceSyncOpponentAvailability(oppUid, oppOnline, previousOnline); } catch (e) {}
-    
+
             if (oppOnline) {
               this._oppOfflineSince = null;
               this._oppLeftModalShown = false;
@@ -780,17 +761,17 @@
               } catch (e) {}
               return;
             }
-    
+
             if (!this._oppOfflineSince) {
               this._oppOfflineSince = disconnectedAt || (lastSeen
                 ? Math.min(now, lastSeen + GAME_PRESENCE_ONLINE_TTL_MS)
                 : now);
             }
-    
+
             try {
               this._updatePresenceUi();
             } catch (e) {}
-    
+
             const dt = now - this._oppOfflineSince;
             if (dt >= OPPONENT_ABSENCE_MS && !this._oppLeftModalShown) {
               this._openOpponentAbsenceModal();
@@ -802,24 +783,24 @@
           try {
             if (this._oppLeftModalShown) return;
             this._oppLeftModalShown = true;
-    
+
             let opp = "";
             try {
               opp = String(this._oppName || "").trim();
             } catch (e) {}
             if (!opp) opp = window.I18N.translateArgs("online.opponent", "Opponent");
-    
+
             const titleText = window.I18N.translateArgs("online.absenceTitle");
             const bodyText = formatTpl(
               window.I18N.translateArgs("online.absencePrompt"),
               { player: opp },
             );
-    
+
             if (typeof Modal !== "undefined" && Modal && typeof Modal.open === "function") {
               const div = document.createElement("div");
               div.style.whiteSpace = "pre-wrap";
               div.textContent = bodyText;
-    
+
               Modal.open({
                 title: titleText,
                 body: div,
@@ -852,7 +833,7 @@
               });
               return;
             }
-    
+
             const msg =
               titleText +
               "\n\n" +
@@ -862,7 +843,7 @@
               " = OK\n" +
               window.I18N.translateArgs("buttons.endMatch") +
               " = Cancel";
-    
+
             const ok = confirm(msg);
             if (ok) {
               try {
@@ -920,7 +901,7 @@
           try {
             this._discardLocalInvitesOnEnterMatch && this._discardLocalInvitesOnEnterMatch();
           } catch (e) {}
-    
+
           try {
             this._pendingSteps = [];
             this._cachedSouflaPlain = null;
@@ -928,16 +909,16 @@
             this._expectedMoveIndex = null;
             this._clearMoveRetry();
           } catch (e) {}
-    
+
           const asyncContext = this._captureAsyncContext(gameId);
           this._setOnlineButtonsState(true, { keepBlocked: true });
-    
+
           try {
             if (window.DhametMatchCoordinator) DhametMatchCoordinator.resetPresentation({ draw: true });
           } catch (e) {}
-    
+
           this._applySessionState({ gameRef: this._makeOfficialGameRef(gameId) });
-    
+
           let synced = false;
           try { synced = await this._applyEntryOfficialState(gameId, initialGame, "inviter-entry"); } catch (e) { synced = false; }
           if ((entryRequest && !this._isEntryRequestCurrent(entryRequest)) || !this._isAsyncContextCurrent(asyncContext)) return false;
@@ -965,14 +946,14 @@
             return;
           }
           try { this._syncMyUidFromAuth && this._syncMyUidFromAuth(); } catch (e) {}
-    
+
           this._lobbyOpenedAt = localNow();
           this._lobbyModalOpen = true;
-    
+
           try { await this._ensureCurrentNickname(); } catch (e) {}
-    
+
           await this._setLobbyStatus("available");
-    
+
           this._bindInviteListener();
           this._openLobbyModal();
         },
@@ -985,7 +966,7 @@
               <div id="playersList" style="display:flex; flex-direction:column; gap:8px;"></div>
             </div>
           `;
-    
+
           Modal.open({
             title: window.I18N.translateArgs("lobby.playersTitle"),
             body: wrap,
@@ -1001,30 +982,30 @@
               },
             ],
           });
-    
+
           const listEl = wrap.querySelector("#playersList");
-    
+
           const render = (players) => {
             listEl.innerHTML = "";
             let entries = Object.entries(players || {}).filter(([playerUid]) => playerUid !== this.myUid);
-    
+
             const NOW = Date.now();
             const MAX_AGE_MS = PRESENCE_LIST_TTL_MS;
             entries = entries.filter(([, p]) => {
               const ts = p && typeof p.updatedAt === "number" ? p.updatedAt : 0;
               return ts && NOW - ts <= MAX_AGE_MS;
             });
-    
+
             if (!entries.length) {
               listEl.innerHTML = `<div class="muted">${window.I18N.translateArgs("online.noPlayers")}</div>`;
               return;
             }
-    
+
             entries.forEach(([uid, p]) => {
               const nick = displayPlayerName(uid, p && p.nickname);
               const statusInfo = lobbyStatusInfo(p, activeRoomMapFromView(this._lastOfficialLobbyView), uid);
               const stLabel = statusInfo.label;
-    
+
               const row = document.createElement("div");
               row.style.display = "flex";
               row.style.alignItems = "center";
@@ -1038,17 +1019,17 @@
                           <button class="btn ok" ${statusInfo.canInvite ? "" : "disabled"}>${window.I18N.translateArgs("actions.invite")}</button>
     
               `;
-    
+
               row.querySelector("button").onclick = async () => {
                 this._lobbyModalOpen = false;
                 Modal.close();
                 await this._createGame(uid);
               };
-    
+
               listEl.appendChild(row);
             });
           };
-    
+
           const showLoadFail = () => {
             const msg = window.I18N.translateArgs("online.playersLoadFail");
             Modal.open({
@@ -1097,7 +1078,7 @@
             showOnlineNotice(window.I18N.translateArgs("status.onlineInitFail"));
             return;
           }
-    
+
           try {
             const activeRoomId = String(this.gameId || this._presenceRoomId || (this._getPersistedActiveGameId && this._getPersistedActiveGameId()) || "").trim();
             if (activeRoomId) {
@@ -1105,8 +1086,7 @@
               if (!shouldContinue) return;
             }
           } catch (e) {}
-    
-    
+
           let opponentNick = "";
           let opponentStatus = "";
           let opponentRole = "";
@@ -1125,7 +1105,7 @@
             opponentRoomId = (pv && pv.roomId) || "";
             opponentAcceptsInvites = playerAcceptsInvites(pv);
           } catch (e) {}
-    
+
           try {
             if (pv) {
               const fresh = isPresenceFresh(opponentUpdatedAt, PRESENCE_LIST_TTL_MS);
@@ -1143,14 +1123,14 @@
               }
             }
           } catch (e) {}
-    
+
           const roomSetup = await askRoomName();
           const roomName = String((roomSetup && roomSetup.roomName) || "").trim();
           const visibility = normalizeRoomVisibility(roomSetup && roomSetup.visibility);
           if (!roomName) {
             return;
           }
-    
+
           let createResult = null;
           try {
             if (!window.DhametGameRoomClient || typeof window.DhametGameRoomClient.createLobbyInvite !== "function") {
@@ -1190,7 +1170,7 @@
           try {
             this._trackOutgoingInvite({ gameId, toUid: opponentUid, inviteKey, createdAt, expiresAt });
           } catch (e) {}
-    
+
           try {
             const fastDelay = this._getPendingOutgoingInvitePulseDelay ? this._getPendingOutgoingInvitePulseDelay() : 5 * 1000;
             this._scheduleUnifiedAppPulseNoLaterThan && this._scheduleUnifiedAppPulseNoLaterThan(fastDelay || 5 * 1000);
@@ -1324,7 +1304,7 @@
           try {
             this._discardLocalInvitesOnEnterMatch && this._discardLocalInvitesOnEnterMatch();
           } catch (e) {}
-    
+
           const asyncContext = this._captureAsyncContext(gameId);
           this._setOnlineButtonsState(true, { keepBlocked: true });
           try {
@@ -1335,14 +1315,13 @@
             this._cachedSouflaPlain = null;
             this._markLocalCommitSettled();
           } catch (e) {}
-    
+
           try {
             if (window.DhametMatchCoordinator) DhametMatchCoordinator.resetPresentation({ draw: true });
           } catch (e) {}
-    
+
           this._applySessionState({ gameRef: this._makeOfficialGameRef(gameId) });
-    
-    
+
           let joinedOk = false;
           try {
             joinedOk = await this._applyEntryOfficialState(gameId, initialGame, "join-entry");
@@ -1355,7 +1334,7 @@
           try { this._startPresenceHeartbeat(); } catch (e) {}
           this._setOnlineButtonsState(true);
           try { this._bindInviteListener(); } catch (e) {}
-    
+
           this._bindGameListeners();
           try {
             await this._initRoomComms();
@@ -1845,14 +1824,14 @@
               } catch (e) {}
               return;
             }
-    
+
             if (window.UI && typeof window.UI.confirmMatchExit === "function") {
               await window.UI.confirmMatchExit(async () => {
                 await this.leaveRoom();
               });
               return;
             }
-    
+
             const msg =
               (window.I18N && typeof window.I18N.text === "function" ? window.I18N.text("modals.endMatch.confirm") || "" : "") ||
               "هل تريد إنهاء المباراة؟";
@@ -1871,7 +1850,7 @@
             const gid = this.gameId || this._presenceRoomId;
             const uid = this.myUid;
             const asyncContext = this._captureAsyncContext(gid);
-    
+
             if (!gid || !uid) {
               try {
                 const back = (location.pathname || "").includes("/pages/")
@@ -1881,7 +1860,7 @@
               } catch (e) {}
               return;
             }
-    
+
             if (this.isSpectator) {
               this._spectatorLeaving = true;
               try { await this._removeSpectatorRegistration(gid, uid); } catch (e) {}
@@ -1894,7 +1873,6 @@
             return;
           } catch (e) {}
         },
-
 
     _gameLiveActionsBlocked: function () {
           return !!(this.isActive && this._gameLiveRecoveryActive);
@@ -2667,15 +2645,15 @@
           } catch (error) {
             try { Logger.warn("pvp_controls_state_failed", { error: String(error && (error.message || error)) }); } catch (_) {}
           }
-    
+
           const btnSpk = document.getElementById("btnSpk");
           const btnMic = document.getElementById("btnMic");
           const btnChat = document.getElementById("btnChat");
-    
+
           const v = this._voice || {};
           const micMuted = !!v.micMuted;
           const spkMuted = !!v.speakerMuted;
-    
+
           const setBtn = (btn, iconFile, label) => {
             if (!btn) return;
             try {
@@ -2694,7 +2672,7 @@
               btn.setAttribute("aria-label", String(label || ""));
             } catch (e) {}
           };
-    
+
           if (btnChat) {
             setBtn(btnChat, "chat.svg", window.I18N.translateArgs("pvp.chat.title"));
           }
@@ -2703,13 +2681,12 @@
             spkMuted ? "volume-off.svg" : "volume-on.svg",
             spkMuted ? window.I18N.translateArgs("pvp.voice.spkOff") : window.I18N.translateArgs("pvp.voice.spkOn"),
           );
-    
+
           setBtn(
             btnMic,
             micMuted ? "mic-off.svg" : "mic-on.svg",
             micMuted ? window.I18N.translateArgs("pvp.voice.micOff") : window.I18N.translateArgs("pvp.voice.micOn"),
           );
-    
         },
 
     toggleSpeaker: async function () {
@@ -2724,15 +2701,15 @@
               callIds: new Map(),
               reconnectTimers: new Map(),
             };
-    
+
             if (!this._voice.enabled) {
               this._voice.speakerMuted = !this._voice.speakerMuted;
               try { this.refreshPvpControls(); } catch (e) {}
               return;
             }
-    
+
             this._voice.speakerMuted = !this._voice.speakerMuted;
-    
+
             try {
               if (this._voice.remoteAudioEls && this._voice.remoteAudioEls.forEach) {
                 this._voice.remoteAudioEls.forEach((el) => {
@@ -2742,7 +2719,7 @@
                 });
               }
             } catch (e) {}
-    
+
             try {
               this._voiceKickAudio();
             } catch (e) {}
@@ -2765,17 +2742,17 @@
               reconnectTimers: new Map(),
               role: this.isSpectator ? "spectator" : "player",
             };
-    
+
             const wantUnmute = !!this._voice.micMuted;
             let ready = !!this._voice.enabled;
-    
+
             if (wantUnmute && ready && !this._voice.localStream) {
               try {
                 this._voiceLeave();
               } catch (e) {}
               ready = false;
             }
-    
+
             if (!ready) {
               try {
                 ready = !!(
@@ -2798,9 +2775,9 @@
                 return;
               }
             }
-    
+
             this._voice.micMuted = !wantUnmute;
-    
+
             try {
               const s = this._voice.localStream;
               if (s) {
@@ -2809,7 +2786,7 @@
                 });
               }
             } catch (e) {}
-    
+
             try {
               if (
                 window.DhametGameRoomClient &&
@@ -2852,7 +2829,7 @@
                 this._voice._audioCtx.resume().catch(() => {});
               }
             } catch (e) {}
-    
+
             if (this._voice && this._voice.remoteAudioEls && this._voice.remoteAudioEls.forEach) {
               this._voice.remoteAudioEls.forEach((el) => {
                 try {
@@ -2869,7 +2846,7 @@
     openChatModal: async function () {
           try {
             if (!this.isActive) return;
-    
+
             this._chat = this._chat || {
               messages: [],
               unread: 0,
@@ -2878,13 +2855,13 @@
               _myLastReadTs: 0,
               _otherLastReadTs: 0,
             };
-    
+
             try {
               if ((!this._chat || typeof this._chat._applySnapshot !== "function") && typeof this._initRoomComms === "function") {
                 await this._initRoomComms();
               }
             } catch (e) {}
-    
+
             const _chatRoleLabel = (role) => {
               try {
                 const lang = document.documentElement.lang || "ar";
@@ -2894,7 +2871,7 @@
                 return role === "spectator" ? "spectator" : "player";
               }
             };
-    
+
             const _chatMessageRole = (m) => {
               try {
                 const role = String((m && m.role) || "").trim();
@@ -2907,7 +2884,7 @@
               } catch (e) {}
               return "spectator";
             };
-    
+
             const _chatDisplayName = (m) => {
               try {
                 const fallback = String((m && m.fromNick) || "").trim() || window.I18N.translateArgs("players.player");
@@ -2924,14 +2901,14 @@
                 return "rtl";
               }
             };
-    
+
             try {
             const btn = document.getElementById("btnChat");
             if (btn) delete btn.dataset.badge;
             } catch (e) {}
             this._chat.unread = 0;
             this._chat.isOpen = true;
-    
+
             const whitePlayer = this._lastGameData && this._lastGameData.players && this._lastGameData.players.white;
             const blackPlayer = this._lastGameData && this._lastGameData.players && this._lastGameData.players.black;
             const wName = whitePlayer ? displayPlayerName(whitePlayer.uid, whitePlayer.nickname) : "";
@@ -2939,16 +2916,16 @@
             const oppName = this._getOpponentInfoFromData(this._lastGameData).nick || window.I18N.translateArgs("online.opponent");
             const roomLabel = wName && bName ? wName + " × " + bName : oppName;
             const title = `${window.I18N.translateArgs("pvp.chat.title")} — ${roomLabel}`;
-    
+
             const wrap = document.createElement("div");
             wrap.className = "pvp-chat";
             const chatDir = _chatDir();
             wrap.setAttribute("dir", chatDir);
-    
+
             const list = document.createElement("div");
             list.className = "pvp-chat-list";
             list.setAttribute("dir", chatDir);
-    
+
             let stickToBottom = true;
             try {
               list.addEventListener("scroll", () => {
@@ -2958,29 +2935,29 @@
                 } catch (e) {}
               });
             } catch (e) {}
-    
+
             const form = document.createElement("div");
             form.className = "pvp-chat-form";
             form.setAttribute("dir", chatDir);
-    
+
             const input = document.createElement("input");
             input.type = "text";
             input.maxLength = 200;
             input.placeholder = window.I18N.translateArgs("pvp.chat.placeholder");
             input.className = "pvp-chat-input";
             input.setAttribute("dir", chatDir);
-    
+
             const send = document.createElement("button");
             send.className = "btn primary pvp-chat-send";
             send.textContent = window.I18N.translateArgs("actions.send");
             send.type = "button";
-    
+
             form.appendChild(input);
             form.appendChild(send);
-    
+
             wrap.appendChild(list);
             wrap.appendChild(form);
-    
+
             const render = () => {
               try {
                 const prevBottomGap = (() => {
@@ -3004,31 +2981,31 @@
                   list.appendChild(empty);
                   return;
                 }
-    
+
                 last.forEach((m) => {
                   const row = document.createElement("div");
                   const mine = m.fromUid === this.myUid;
                   row.className = "pvp-msg " + (mine ? "me" : "them");
-    
+
                   const bubble = document.createElement("div");
                   bubble.className = "pvp-bubble";
-    
+
                   const from = document.createElement("div");
                   from.className = "pvp-from";
                   from.textContent = `${_chatDisplayName(m)}:`;
                   from.title = _chatDisplayName(m);
-    
+
                   const body = document.createElement("div");
                   body.className = "pvp-text";
                   body.textContent = m.text || "";
-    
+
                   bubble.appendChild(from);
                   bubble.appendChild(body);
-    
+
                   row.appendChild(bubble);
                   list.appendChild(row);
                 });
-    
+
                 if (stickToBottom) {
                   list.scrollTop = list.scrollHeight + 9999;
                 } else if (keepScroll) {
@@ -3038,7 +3015,7 @@
                 }
               } catch (e) {}
             };
-    
+
             const markReadToLatest = (readOpts) => {
               try {
                 const arr = this._chat && Array.isArray(this._chat.messages) ? this._chat.messages : [];
@@ -3050,7 +3027,7 @@
                 if (latest > 0) this._chatMarkRead(latest, readOpts || {});
               } catch (e) {}
             };
-    
+
             const trySend = async () => {
               try {
                 const txt = (input.value || "").trim();
@@ -3066,7 +3043,7 @@
                 }
                 this._chat.lastSendAt = now;
                 input.value = "";
-    
+
                 if ((!this._chat || typeof this._chat._applySnapshot !== "function") && typeof this._initRoomComms === "function") {
                   try { await this._initRoomComms(); } catch (e) {}
                 }
@@ -3076,7 +3053,7 @@
                     await this._ensureSpectatorRegistration(this.gameId);
                   } catch (e) {}
                 }
-    
+
                 if (!this.myUid || !this.gameId || !window.DhametGameRoomClient || typeof window.DhametGameRoomClient.commitChat !== "function") {
                   throw new Error("chat_transport_unavailable");
                 }
@@ -3091,7 +3068,7 @@
                 showOnlineNotice(window.I18N.translateArgs("pvp.chat.failed"), { allowSpectator: true });
               }
             };
-    
+
             send.addEventListener("click", trySend);
             input.addEventListener("keydown", (ev) => {
               if (ev.key === "Enter") {
@@ -3099,12 +3076,12 @@
                 trySend();
               }
             });
-    
+
             render();
             this._chat._render = render;
-    
+
             markReadToLatest();
-    
+
             Modal.open({
               title,
               body: wrap,
@@ -3263,7 +3240,6 @@
             try {
               if (this._pendingChatLiveSnapshot) applyChatSnapshot(this._pendingChatLiveSnapshot);
             } catch (e) {}
-
 
             if (typeof RTCPeerConnection !== "undefined") {
               try {
@@ -3484,11 +3460,10 @@
           }
         },
 
-
     _voiceJoin: async function (opts) {
           opts = opts || {};
           if (!this.isActive || !this.gameId || this.isSpectator) return false;
-    
+
           this._voice = this._voice || {
             enabled: false,
             speakerMuted: false,
@@ -3508,7 +3483,7 @@
           }
           if (this._voice.enabled) return true;
           this._voiceRemoteStartWatchEnabled = false;
-    
+
           let authReady = false;
           try {
             authReady = await ensureAuthReady();
@@ -3517,7 +3492,7 @@
             this._voiceShowFailureNotice("session");
             return false;
           }
-    
+
           let acquiredLocalStream = false;
           if (!opts.noMicPrompt) {
             if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
@@ -3528,7 +3503,7 @@
               const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
               this._voice.localStream = stream;
               acquiredLocalStream = true;
-    
+
               try {
                 stream.getAudioTracks().forEach((t) => {
                   t.enabled = !this._voice.micMuted;
@@ -3551,18 +3526,18 @@
               return false;
             }
           }
-    
+
           try {
             if (this._voice) this._voice.writeDenied = false;
           } catch (e) {}
-    
+
           try {
             this._voice.iceServers = await this._voiceFetchIceServers();
           } catch (e) {
             this._voice.iceServers = this._voiceDefaultIceServers();
           }
           this._voice.joinedAt = Date.now();
-    
+
           this._rtcRef = null;
           this._voiceParticipantsRef = null;
           this._voiceSignalsToMeRef = null;
@@ -3699,7 +3674,6 @@
             if (this._lastRtcLiveSnapshot) queueRtcSnapshot(this._lastRtcLiveSnapshot);
           } catch (e) {}
 
-
           this._voice.enabled = true;
           this._setVoiceSocketState(true);
           try {
@@ -3715,7 +3689,7 @@
             this._voice.enabled = false;
             this._voiceParticipantsReady = false;
             this._voiceLastParticipantMicMuted = null;
-    
+
             this._voiceApplyRtcSnapshot = null;
             this._voiceParticipantsHandler = null;
             this._voiceParticipantsRemovedHandler = null;
@@ -3730,7 +3704,7 @@
             } catch (e) {}
             this._voiceIceBatches = new Map();
             this._voicePendingRemoteIce = new Map();
-    
+
             try {
               if (this._voice.reconnectTimers && this._voice.reconnectTimers.forEach) {
                 this._voice.reconnectTimers.forEach((timer) => {
@@ -3746,7 +3720,7 @@
             this._voice.connectInFlight = new Set();
             this._voiceSeenSignals = new Set();
             this._voiceSeenSignalOrder = [];
-    
+
             try {
               if (this._voice.peers && this._voice.peers.forEach) {
                 this._voice.peers.forEach((pc) => {
@@ -3759,7 +3733,7 @@
             try {
               if (this._voice.peers) this._voice.peers.clear();
             } catch (e) {}
-    
+
             try {
               if (this._voice.remoteAudioEls && this._voice.remoteAudioEls.forEach) {
                 this._voice.remoteAudioEls.forEach((el) => {
@@ -3772,12 +3746,12 @@
             try {
               if (this._voice.remoteAudioEls) this._voice.remoteAudioEls.clear();
             } catch (e) {}
-    
+
             try {
               this._voiceReleaseLocalStream();
             } catch (e) {}
             this._voice.callIds = new Map();
-    
+
             try {
               if (window.DhametGameRoomClient && typeof window.DhametGameRoomClient.commitRtcLeave === "function" && this.gameId) {
                 window.DhametGameRoomClient.commitRtcLeave({
@@ -4030,20 +4004,20 @@
             if (payload && payload.type === "ice") {
               return this._voiceQueueIceSignal(toUid, payload);
             }
-    
+
             if (!requireAuthUid(this.myUid)) return false;
             if (!this._voiceParticipantsReady) return false;
             try {
               if (this._voiceKnownParticipants && !this._voiceKnownParticipants.has(String(toUid)))
                 return false;
             } catch (e) {}
-    
+
             const msg = Object.assign({ ts: Date.now() }, payload || {});
             try {
               const currentCallId = msg.callId || (this._voice && this._voice.callIds && this._voice.callIds.get(String(toUid)));
               if (currentCallId) msg.callId = currentCallId;
             } catch (e) {}
-    
+
             try {
               if (msg && typeof msg.sdp === "string" && msg.sdp.length > 4900) {
                 const sdp = msg.sdp;
@@ -4126,7 +4100,7 @@
           this._voice.reconnectTimers = this._voice.reconnectTimers || new Map();
           if (!opts.forceNew && this._voice.peers && this._voice.peers.has(otherUid))
             return this._voice.peers.get(otherUid);
-    
+
           if (opts.forceNew) {
             try {
               this._voiceDropPeer(otherUid, {
@@ -4135,11 +4109,11 @@
               });
             } catch (e) {}
           }
-    
+
           const pc = new RTCPeerConnection({
             iceServers: this._voiceFilterIceServers(this._voice.iceServers),
           });
-    
+
           try {
             if (this._voice.localStream) {
               this._voice.localStream
@@ -4151,20 +4125,20 @@
               } catch (e) {}
             }
           } catch (e) {}
-    
+
           pc.onicecandidate = (ev) => {
             try {
               if (!this._voice || this._voice.peers.get(otherUid) !== pc || this._oppOnline === false) return;
               if (ev.candidate) this._voiceSendSignal(otherUid, { type: "ice", candidate: ev.candidate });
             } catch (e) {}
           };
-    
+
           pc.ontrack = (ev) => {
             try {
               if (!this._voice || this._voice.peers.get(otherUid) !== pc) return;
               const stream = ev.streams && ev.streams[0] ? ev.streams[0] : null;
               if (!stream) return;
-    
+
               let el = this._voice.remoteAudioEls.get(otherUid);
               if (!el) {
                 el = document.createElement("audio");
@@ -4186,7 +4160,7 @@
               } catch (e) {}
             } catch (e) {}
           };
-    
+
           pc.onconnectionstatechange = () => {
             try {
               if (!this._voice || this._voice.peers.get(otherUid) !== pc) return;
@@ -4203,7 +4177,7 @@
               this.refreshPvpControls();
             } catch (e) {}
           };
-    
+
           this._voice.peers.set(otherUid, pc);
           return pc;
         },
@@ -4280,17 +4254,17 @@
 
     _voiceHandleSignal: async function (fromUid, msg) {
           if (!msg || !fromUid || !this._voice || !this._voice.enabled || this.isSpectator) return;
-    
+
           try {
             if (!msg.sdp && msg.sdpParts && Array.isArray(msg.sdpParts)) {
               msg.sdp = msg.sdpParts.join("");
             }
           } catch (e) {}
-    
+
           try {
             const incomingCallId = msg.callId ? String(msg.callId) : "";
             const knownCallId = this._voice.callIds && this._voice.callIds.get(fromUid);
-    
+
             if (msg.type === "offer" && msg.sdp) {
               if (incomingCallId && knownCallId && knownCallId !== incomingCallId) {
                 try {
@@ -4300,11 +4274,11 @@
               try {
                 this._voice.callIds.set(fromUid, incomingCallId || knownCallId || this._voiceNewCallId(fromUid));
               } catch (e) {}
-    
+
               const pc = this._voiceEnsurePeer(fromUid);
               const iOffer = String(this.myUid || "") < String(fromUid || "");
               if (iOffer && pc.signalingState !== "stable") return;
-    
+
               await pc.setRemoteDescription({ type: "offer", sdp: msg.sdp });
               await this._voiceFlushRemoteIce(fromUid, this._voice.callIds.get(fromUid), pc);
               const ans = await pc.createAnswer();
@@ -4316,19 +4290,19 @@
               });
               return;
             }
-    
+
             if (incomingCallId && knownCallId && incomingCallId !== knownCallId) {
               return;
             }
-    
+
             const pc = this._voiceEnsurePeer(fromUid);
-    
+
             if (msg.type === "answer" && msg.sdp) {
               await pc.setRemoteDescription({ type: "answer", sdp: msg.sdp });
               await this._voiceFlushRemoteIce(fromUid, knownCallId || incomingCallId, pc);
               return;
             }
-    
+
             if (msg.type === "ice" && msg.candidate) {
               const callId = incomingCallId || knownCallId || "";
               if (!pc.remoteDescription) {
@@ -4345,13 +4319,13 @@
           if (!data) return;
           const oppUid = this._getOpponentInfoFromData(data).uid;
           if (!oppUid) return;
-    
+
           const pres = data.presence ? data.presence[oppUid] : null;
           const now = nowTs();
           const tsRaw = pres && (pres.updatedAt || pres.joinedAt);
           const lastSeen = Number(tsRaw || 0) || 0;
           const online = !!(pres && isPresenceFresh(lastSeen, GAME_PRESENCE_ONLINE_TTL_MS));
-    
+
           try {
             const previousOnline = this._oppOnline;
             this._oppOnline = online;
@@ -5277,35 +5251,35 @@
             if (!ur) return;
             if (ur.status !== "pending" && ur.status !== "active") return;
             if (!ur.requesterUid || ur.requesterUid !== this.myUid) return;
-    
+
             const key = this._undoWaitKeyOf(ur);
             if (!key) return;
-    
+
             if (this._undoWaitOpen) return;
             if (this._undoWaitDismissedKey && this._undoWaitDismissedKey === key) return;
-    
+
             this._undoWaitOpen = true;
             this._undoWaitKey = key;
-    
+
             showOnlineNotice(window.I18N.translateArgs("undo.wait.body"), {
               title: window.I18N.translateArgs("modals.undo.title"),
               onClose: (reason) => {
                 const k = this._undoWaitKey;
                 this._undoWaitOpen = false;
                 this._undoWaitKey = null;
-    
+
                 if (this._undoWaitAutoClose) {
                   this._undoWaitAutoClose = false;
                 } else if (k && reason !== "replaced" && reason !== "state-change") {
                   this._undoWaitDismissedKey = k;
                 }
-    
+
                 try {
                   Modal.clearBackdropTag();
                 } catch (e) {}
               },
             });
-    
+
             try {
               Modal.setBackdropTag("undo-wait");
             } catch (e) {}
@@ -5324,13 +5298,13 @@
               this._undoWaitKey = null;
               return;
             }
-    
+
             if (Modal.isOpen() && Modal.getBackdropTag() === "undo-wait") {
               this._undoWaitAutoClose = true;
               Modal.close();
               return;
             }
-    
+
             this._undoWaitOpen = false;
             this._undoWaitKey = null;
             this._undoWaitAutoClose = false;
@@ -5433,12 +5407,12 @@
             }
             return;
           }
-    
+
           if ((ur.status === "pending" || ur.status === "active") && ur.requesterUid === this.myUid) {
             this._openUndoWaitModal(ur);
             return;
           }
-    
+
           if (
             (ur.status === "pending" || ur.status === "active") &&
             ur.requesterUid &&
@@ -5465,13 +5439,13 @@
             try { Modal.setBackdropTag("undo-request"); } catch (e) {}
             return;
           }
-    
+
           if (ur.status === "accepted") {
             if (ur.requesterUid === this.myUid) this._closeUndoWaitModal();
             try { this._forceResync(); } catch (e) {}
             return;
           }
-    
+
           if (ur.status === "rejected" && ur.requesterUid === this.myUid) {
             this._closeUndoWaitModal();
             const key = this._undoWaitKeyOf(ur) || [ur.requesterUid || "", ur.respondedAt || ur.requestedAt || "", "rejected"].join("|");
@@ -5558,9 +5532,9 @@
               window.ZLeaderboard.bindOpeners(document);
             }
           } catch (_) {}
-    
+
           const playersEl = document.getElementById(opts.playersListId || "playersList");
-    
+
           try {
             const setLoading = (el, msg) => {
               if (!el) return;
@@ -5569,32 +5543,32 @@
             setLoading(playersEl, window.I18N.translateArgs("lobby.loadingPlayers"));
             setLoading(roomsEl, window.I18N.translateArgs("lobby.loadingRooms"));
           } catch (e) {}
-    
+
           const ok = await this.initPresence({ deferHeartbeat: true });
           if (!ok) {
             try { this._showLobbyLoadFailure && this._showLobbyLoadFailure(true); } catch (e) {}
             return false;
           }
-    
+
           try { await this._ensureCurrentNickname(); } catch (e) {}
-    
+
           await this._syncLobbyAvailabilityFromActiveGame({ deferPulse: true });
 
           try {
             await this.initInvitesPassive({ deferHeartbeat: true, deferPulse: true });
           } catch (e) {}
-    
+
           try {
             if (this._lobbyPlayersRef && this._lobbyPlayersCb) {
               try { this._lobbyPlayersRef.off && this._lobbyPlayersRef.off("value", this._lobbyPlayersCb); } catch (e) {}
             }
             this._lobbyPlayersRef = null;
-    
+
             const cb = (snap) => {
               this._lobbyPlayersLastSnap = snap || null;
               const all = snap && snap.val ? snap.val() : null;
               const rows = [];
-    
+
               if (all) {
                 for (const [uid, p] of Object.entries(all)) {
                   if (!p) continue;
@@ -5603,7 +5577,7 @@
                   if (!isPresenceFresh(ts, PRESENCE_LIST_TTL_MS)) {
                     if (!isSelf) continue;
                   }
-    
+
                   const nick = displayPlayerName(uid, p.nickname);
                   const statusInfo = lobbyStatusInfo(p, this._lobbyActivePlayerRooms || {}, uid);
                   const canInvite = !isSelf && statusInfo.canInvite;
@@ -5621,7 +5595,7 @@
                   });
                 }
               }
-    
+
               rows.sort((a, b) => a.nick.localeCompare(b.nick));
               let guestIndex = 0;
               rows.forEach((r) => {
@@ -5632,13 +5606,13 @@
                   r.icon = iconSrcForPage(r.icon);
                 }
               });
-    
+
               if (!playersEl) return;
               if (!rows.length) {
                 playersEl.innerHTML = `<div class="z-empty">${window.I18N.translateArgs("lobby.emptyPlayers")}</div>`;
                 return;
               }
-    
+
               playersEl.innerHTML = rows
                 .map((r) => {
                   const playerStatusClass = r.st === "available"
@@ -5691,7 +5665,7 @@
                 });
               });
             };
-    
+
             this._lobbyPlayersCb = cb;
             try {
               if (this._lastOfficialLobbyView && this._lastOfficialLobbyView.players) {
@@ -5699,17 +5673,17 @@
               }
             } catch (e) {}
           } catch (e) {}
-    
+
           try {
             if (this._lobbyRoomsRef && this._lobbyRoomsCb) {
               try { this._lobbyRoomsRef.off && this._lobbyRoomsRef.off("value", this._lobbyRoomsCb); } catch (e) {}
             }
             this._lobbyRoomsRef = null;
-    
+
             const cbG = (snap) => {
               const all = snap && snap.val ? snap.val() : null;
               const rooms = [];
-    
+
               const activePlayerRooms = {};
               if (all) {
                 for (const [gid, g] of Object.entries(all)) {
@@ -5719,7 +5693,7 @@
                   if (!wuid || !buid) continue;
                   activePlayerRooms[String(wuid)] = String(gid);
                   activePlayerRooms[String(buid)] = String(gid);
-    
+
                   const name = (g.roomName || g.name || "").trim() || window.I18N.translateArgs("lobby.roomDefault");
                   const w = g.players && g.players.white ? displayPlayerName(g.players.white.uid, g.players.white.nickname) : "";
                   const b = g.players && g.players.black ? displayPlayerName(g.players.black.uid, g.players.black.nickname) : "";
@@ -5744,13 +5718,13 @@
                 if (this._lobbyPlayersLastSnap && this._lobbyPlayersCb) this._lobbyPlayersCb(this._lobbyPlayersLastSnap);
               } catch (e) {}
               rooms.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-    
+
               if (!roomsEl) return;
               if (!rooms.length) {
                 roomsEl.innerHTML = `<div class="z-empty">${window.I18N.translateArgs("lobby.emptyRooms")}</div>`;
                 return;
               }
-    
+
               try { this._syncMyUidFromOfficialResult && this._syncMyUidFromOfficialResult(this._lastOfficialLobbyView || null); } catch (e) {}
               try { if (!this.myUid) this._syncMyUidFromAuth && this._syncMyUidFromAuth(); } catch (e) {}
               roomsEl.innerHTML = rooms
@@ -5774,7 +5748,6 @@
                          <span>${spectatorLabel}${!isPrivateRoom ? ` (${Number(r.spectatorCount || 0)})` : ""}</span>
                        </button>`
                     : "";
-                  const roomStateLabel = r.reconnecting ? window.I18N.translateArgs("lobby.reconnectingRoom") : "";
                   const roomStateClass = r.reconnecting
                     ? "is-reconnecting"
                     : (r.ownerOnly ? "is-private" : "is-live");
@@ -5812,7 +5785,7 @@
                 });
               });
             };
-    
+
             this._lobbyRoomsCb = cbG;
             try {
               if (this._lastOfficialLobbyView && this._lastOfficialLobbyView.roomList) {
@@ -5978,7 +5951,6 @@
           return null;
         },
 
-
     _autoEnterFromUrl: async function () {
           if (!isGamePage()) return;
           try {
@@ -6003,7 +5975,7 @@
             showOnlineNotice(window.I18N.translateArgs("status.onlineInitFail"));
             return;
           }
-    
+
           let preparedSpectatorRegistration = null;
           let g = null;
           if (forceSpectator) {
@@ -6043,13 +6015,13 @@
             return false;
           }
           try { this._setOnlineEntryLoading(false); } catch (e) {}
-    
+
           const statusText = String((g && g.status) || "").trim();
           if (statusText && statusText !== "active" && statusText !== "pending") {
             await this._showUnavailableGameAndLeave();
             return;
           }
-    
+
           const wuid = g.players && g.players.white && g.players.white.uid ? String(g.players.white.uid) : "";
           const buid = g.players && g.players.black && g.players.black.uid ? String(g.players.black.uid) : "";
           const access = this._lastGameAccess || null;
@@ -6062,7 +6034,7 @@
           const uid = String(this.myUid || accessUid || "").trim();
           const isPlayerByAccess = access && (access.role === "player" || accessSide === -1 || accessSide === 1);
           const amPlayer = !!(isPlayerByAccess || (uid && (uid === wuid || uid === buid)));
-    
+
           if (!amPlayer) {
             if (statusText !== "active") {
               await this._showUnavailableGameAndLeave();
@@ -6071,12 +6043,12 @@
             await this._startSpectator(gameId, entryRequest, g);
             return;
           }
-    
+
           if (!g.acceptedAt || statusText !== "active") {
             showOnlineNotice(window.I18N.translateArgs("online.waitingAcceptance"));
             return;
           }
-    
+
           if (accessSide === -1 || uid === wuid) {
             await this._startInviterGame(gameId, entryRequest, g);
           } else {
@@ -6089,7 +6061,7 @@
           const ok = await this.initPresence({ deferHeartbeat: true });
           if (entryRequest && !this._isEntryRequestCurrent(entryRequest)) return false;
           if (!ok) return false;
-    
+
           const registration = preparedRegistration || await this._registerSpectatorInRoom(gameId);
           if (entryRequest && !this._isEntryRequestCurrent(entryRequest)) {
             try { if (registration && registration.ok) await this._removeSpectatorRegistration(gameId, this.myUid); } catch (e) {}
@@ -6119,7 +6091,7 @@
             }
             return false;
           }
-    
+
           this._applySessionState({
             active: true,
             spectator: true,
@@ -6134,10 +6106,10 @@
             reason: "online-spectator-enter",
           });
           this._applySessionState({ gameRef: this._makeOfficialGameRef(gameId) });
-    
+
           const asyncContext = this._captureAsyncContext(gameId);
           this._setOnlineButtonsState(true, { keepBlocked: true });
-    
+
           try {
             if (window.DhametMatchCoordinator) DhametMatchCoordinator.resetPresentation({ draw: true });
           } catch (e) {
@@ -6152,7 +6124,7 @@
           try { this._setOnlineEntryLoading(false); } catch (e) {}
           try { this._startPresenceHeartbeat(); } catch (e) {}
           this._setOnlineButtonsState(true);
-    
+
           try {
             this._bindInviteListener();
           } catch (e) {}
@@ -6388,7 +6360,6 @@
               return false;
             }
           };
-
 
           if (data.status && data.status !== "active") {
             let enteredPostMatch = false;
@@ -6645,7 +6616,6 @@
           window.addEventListener("pagehide", flush, { capture: true });
           window.addEventListener("beforeunload", flush, { capture: true });
         },
-
   });
 
   window.addEventListener("load", function () {

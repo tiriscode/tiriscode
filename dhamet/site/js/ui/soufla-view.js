@@ -43,8 +43,6 @@
 
     if (!pending) return;
 
-
-
     Game.awaitingPenalty = true;
     Game.souflaPending = pending;
     Game.availableSouflaForHuman = pending;
@@ -266,7 +264,6 @@
 
       forcesWrap.textContent = "";
       for (let i = 0; i < forces.length; i++) {
-        const f = forces[i];
         const b = document.createElement("button");
         b.type = "button";
         b.className = "primary";
@@ -368,7 +365,6 @@
     try {
       Modal.toggleModalClass("soufla-modal", true);
     } catch {}
-  
   }
 
   function showSouflaAgainstHuman(decision, pending, deps) {
@@ -427,7 +423,6 @@
       okLabel: t("actions.close"),
       okClassName: "primary",
     });
-  
   }
 
   function escapeMessageHtml(value) {
@@ -450,7 +445,6 @@
     });
     return html;
   }
-
 
   function showAppliedSummary(lastMove, deps) {
     const d = buildDeps(deps);

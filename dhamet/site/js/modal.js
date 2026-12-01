@@ -157,7 +157,6 @@
     }
   }
 
-
   function open(opts) {
     opts = opts || {};
 
@@ -357,7 +356,6 @@
     });
   }
 
-
   function twoActionModal(opts) {
     var cfg = opts && typeof opts === "object" && !opts.nodeType && !Array.isArray(opts) ? opts : {};
     var onFirst = typeof cfg.onFirst === "function" ? cfg.onFirst : null;
@@ -399,7 +397,6 @@
       ],
     });
   }
-
 
   function formModal(opts) {
     var cfg = opts && typeof opts === "object" && !opts.nodeType && !Array.isArray(opts) ? opts : {};
@@ -488,7 +485,6 @@
     });
   }
 
-
   var Modal = (window.Modal = window.Modal || {});
   Modal.open = open;
   Modal.close = close;
@@ -511,7 +507,6 @@
       setDir(b);
     } catch (_) {}
   };
-
 
   if (!window.qs) window.qs = qs;
   if (!window.qsa) window.qsa = qsa;

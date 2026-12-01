@@ -110,7 +110,6 @@ function parseCookies(request) {
   return out;
 }
 
-
 function publicBasePath(env) {
   const raw = String((env && env.PUBLIC_BASE_PATH) || '/dhamet').trim().replace(/\/+$/, '');
   return raw && raw[0] === '/' ? raw : '/dhamet';
@@ -299,8 +298,6 @@ async function removePresenceForUid(env, uid) {
   }
 }
 
-
-
 async function cleanupGuestSessionBeforeAuthChange(env, request) {
   const s = await currentSession(env, request).catch(() => null);
   const user = s && s.user ? s.user : null;
@@ -411,7 +408,6 @@ async function requireRecentReauth(env, s) {
   if (row && Number(row.reauth_until || 0) > unixNow()) return true;
   throw Object.assign(new Error('requires-recent-login'), { status: 401, code: 'auth/requires-recent-login' });
 }
-
 
 async function authUpdateProfile(request, env) {
   const s = await requireSession(env, request);
@@ -682,7 +678,6 @@ async function googleCallback(request, env) {
   return redirect(`${origin}/index.html?oauth=google`, { 'set-cookie': sessionCookie(token, request) });
 }
 
-
 function sanitizeRealtimeScope(scope) {
   scope = String(scope || '').trim();
   if (!scope) return 'global';
@@ -695,7 +690,6 @@ function getRealtimeStub(env, scope = 'global') {
   if (!env.REALTIME) throw new Error('Durable Object binding REALTIME is missing');
   return env.REALTIME.get(env.REALTIME.idFromName(sanitizeRealtimeScope(scope)));
 }
-
 
 async function readRealtimeValue(env, scope, path) {
   const stub = getRealtimeStub(env, scope || 'global');
@@ -800,7 +794,6 @@ async function gameEndEndpoint(request, env, ctx) {
   return gameRoutes.end(request, env, ctx);
 }
 
-
 async function gameChatEndpoint(request, env) {
   return gameRoutes.chat(request, env);
 }
@@ -812,7 +805,6 @@ async function gameRtcEndpoint(request, env) {
 async function gameLiveEndpoint(request, env) {
   return gameRoutes.live(request, env);
 }
-
 
 async function lobbyInviteEndpoint(request, env) {
   return lobbyRoutes.invite(request, env);
@@ -833,7 +825,6 @@ async function lobbyPulseEndpoint(request, env, ctx) {
 async function lobbyViewEndpoint(request, env) {
   return lobbyRoutes.view(request, env);
 }
-
 
 function profileFromRealtime(uid, profile, user) {
   const p = profile && typeof profile === 'object' ? profile : {};
@@ -880,7 +871,6 @@ async function accountLeaderboardEndpoint(request, env) {
   const data = await res.json().catch(() => ({ ok: false, error: 'leaderboard/invalid-response' }));
   return json(data, res.status || (data.ok === false ? 500 : 200));
 }
-
 
 async function accountPvcResultEndpoint(request, env) {
   const session = await requireSession(env, request);
@@ -1004,7 +994,6 @@ async function accountPvcResultEndpoint(request, env) {
   });
 }
 
-
 function splitCsv(value) {
   return String(value || '').split(',').map((x) => x.trim()).filter(Boolean);
 }
@@ -1086,7 +1075,6 @@ async function turnEndpoint(request, env) {
   });
 }
 
-
 function publicBackendRouteControl(control) {
   const value = control && typeof control === 'object' ? control : {};
   const available = value.available !== false;
@@ -1165,7 +1153,6 @@ async function backendRouteControlEndpoint(request, env) {
     control: publicBackendRouteControl(control),
   }, 200, { 'cache-control': 'no-store' });
 }
-
 
 async function adminStatsEndpoint(request, env, url, action) {
   if (!await authorizeBackupControl(request, env)) {

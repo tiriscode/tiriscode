@@ -1,5 +1,4 @@
 ;(function(){
-
 (function () {
   var BUILD = "__DHAMET_BUILD__";
   try {
@@ -34,7 +33,6 @@
     }
   } catch (_) {}
 })();
-
 
 function readStoredTheme() {
   var theme = null;
@@ -199,7 +197,6 @@ function sanitizeUserIconPathShared(p){
   return resolved;
 }
 
-
 function getAllowedUserIcons(){
   var raw = window.ZIconManifest && Array.isArray(window.ZIconManifest) ? window.ZIconManifest : null;
   var fb = [];
@@ -256,7 +253,6 @@ window.ZCommon.sanitizeUserIconPath = sanitizeUserIconPathShared;
 window.ZCommon.mountDesktopLanguageSelect = mountDesktopLanguageSelect;
 window.ZCommon.bindDesktopLanguageSelect = bindDesktopLanguageSelect;
 
-
 (function () {
   "use strict";
 
@@ -265,7 +261,6 @@ window.ZCommon.bindDesktopLanguageSelect = bindDesktopLanguageSelect;
   const LANG_KEY = "zamat.lang";
 
 const ICON_LS_KEY = "zamat.icon";
-
 
 const NICK_LS_KEY = "zamat.nick";
 const NICK_EXPLICIT_KEY = "zamat.nickExplicit";
@@ -277,7 +272,6 @@ const DEFAULT_ICON = "assets/icons/users/user1.png";
   function qsa(sel, root){ return Array.from((root||document).querySelectorAll(sel)); }
 
   function nowMs(){ return Date.now(); }
-
 
 function sanitizeUserIconPath(p){
   p = String(p || "").trim();
@@ -347,8 +341,6 @@ function persistNickIcon(session){
   } catch {}
 }
 
-
-  
   function withTimeout(promise, ms, errCode){
     ms = Number(ms || 0);
     if (!ms || ms < 1000) ms = 10000;
@@ -407,20 +399,17 @@ function persistNickIcon(session){
     return obj;
   }
 
-  
 function writeSession(s){
   try {
     s = s || {};
     s.lastActiveAt = nowMs();
-    
+
     if (s.icon) s.icon = sanitizeUserIconPath(s.icon);
     sessionStorage.setItem(SESSION_KEY, JSON.stringify(s));
   } catch {}
 
-  
   try { persistNickIcon(s); } catch {}
 }
-
 
   function clearSession(){
     try { sessionStorage.removeItem(SESSION_KEY); } catch (_) {}
@@ -441,7 +430,7 @@ function writeSession(s){
 
   function normalizeNick(n){
     n = String(n||"").trim();
-    
+
     n = n.replace(/\s+/g, " ");
     return n;
   }
@@ -462,7 +451,6 @@ function writeSession(s){
     return cloudflareAuthReady();
   }
 
-
   function syncSessionUidToAuth(authUid){
     try{
       authUid = String(authUid || "").trim();
@@ -470,7 +458,6 @@ function writeSession(s){
       const s = readSession();
       if (!s || typeof s !== "object") return;
 
-      
       if (s.uid !== authUid) {
         if (isGuest(s)) {
           if (!s.guestLocalId) s.guestLocalId = s.uid;
@@ -492,7 +479,6 @@ function writeSession(s){
     } catch (_) {}
   }
 
-
   async function ensureAnonymousAuth(){
     if (!window.CloudflareAuth || typeof window.CloudflareAuth.signInGuest !== "function") return null;
     try {
@@ -508,7 +494,6 @@ function writeSession(s){
       return null;
     }
   }
-
 
   async function loginEmail(email, pass){
     if (!window.CloudflareAuth || typeof window.CloudflareAuth.signInEmail !== "function") throw new Error("cloudflare-auth-unavailable");
@@ -540,8 +525,6 @@ function writeSession(s){
     if (!window.CloudflareAuth || typeof window.CloudflareAuth.requestPasswordReset !== "function") throw new Error("cloudflare-auth-unavailable");
     await withTimeout(window.CloudflareAuth.requestPasswordReset(email), 12000, "auth-timeout");
   }
-
-
 
   var logoutInFlight = null;
 
@@ -656,7 +639,6 @@ function writeSession(s){
     } catch {}
   }
 
-
   async function initIndexPage(){
     const root = qs("#authRoot");
     if (!root) return;
@@ -673,7 +655,6 @@ function writeSession(s){
     });
 
     const msgEl = qs("#authMsg", root);
-   
 
     async function ensureProfileForUser(user, preferredNick){
       try {
@@ -731,18 +712,14 @@ function writeSession(s){
       };
       writeSession(s);
 
-      
       location.href = "pages/dashboard.html";
     }
 
     function go(view){
       setView(root, view);
       showMsg(msgEl, "", null);
-      
     }
 
-    
-    
     try {
       consumeGoogleRedirectIfAny().then(function(user){
         if (!user || !user.uid) return;
@@ -750,7 +727,6 @@ function writeSession(s){
       });
     } catch (_) {}
 
-    
     let session = readSession();
     if (session && isRegistered(session) && session.uid) {
       location.href = "pages/dashboard.html";
@@ -766,7 +742,6 @@ function writeSession(s){
       } catch (_) {}
     }
 
-    
     qsa("[data-go]", root).forEach(function(a){
       a.addEventListener("click", function(e){
         e.preventDefault();
@@ -775,7 +750,6 @@ function writeSession(s){
       });
     });
 
-    
     const btnLogin = qs("#btnLogin", root);
     if (btnLogin) btnLogin.addEventListener("click", async function(){
       const email = String(qs("#loginEmail", root)?.value || "").trim();
@@ -795,7 +769,6 @@ function writeSession(s){
       }
     });
 
-    
     const btnGuest = qs("#btnGuest", root);
     if (btnGuest) btnGuest.addEventListener("click", async function(){
       btnGuest.disabled = true;
@@ -820,13 +793,12 @@ function writeSession(s){
       }
     });
 
-    
 const btnLoginGoogle = qs("#btnLoginGoogle", root);
 if (btnLoginGoogle) btnLoginGoogle.addEventListener("click", async function(){
   btnLoginGoogle.disabled = true;
   try {
     const user = await loginGoogle();
-    
+
     if (!user) return;
     await finalizeRegisteredSession(user);
   } catch (e) {
@@ -860,7 +832,6 @@ const btnRegister = qs("#btnRegister", root);
       }
     });
 
-    
     const btnRecover = qs("#btnRecover", root);
     if (btnRecover) btnRecover.addEventListener("click", async function(){
       const email = String(qs("#recEmail", root)?.value || "").trim();
@@ -946,13 +917,11 @@ const btnRegister = qs("#btnRegister", root);
   else if (qs("#authRoot")) initIndexPage();
 })();
 
-
-
 (function(){
   function __z_init_pages_shell(){
     (function () {
       "use strict";
-    
+
       var Common = window.ZCommon || {};
       var qs = typeof Common.qs === "function" ? Common.qs : function (sel, root) { return (root || document).querySelector(sel); };
       var qsa = typeof Common.qsa === "function" ? Common.qsa : function (sel, root) { return Array.from((root || document).querySelectorAll(sel)); };
@@ -962,26 +931,25 @@ const btnRegister = qs("#btnRegister", root);
       function safeJSONParse(s) {
         try { return JSON.parse(s); } catch (_) { return null; }
       }
-    
+
       function pathLower() { return String(location.pathname || "").toLowerCase(); }
       function isInfoPage() { return pathLower().includes("/pages/"); }
-    
+
       function isGamePage() {
         var p = pathLower();
         if (p.endsWith("/pages/game.html") || p.endsWith("/game.html") || p.endsWith("/pages/game") || p.endsWith("/game")) return true;
         try { return !!(document.body && document.body.classList && document.body.classList.contains("z-game-page")); } catch (_) { return false; }
       }
-    
-    
+
       function getBaseHref() { return isInfoPage() ? ".." : "."; }
-    
+
       function isLoginPage() {
         var p = pathLower();
         return (p.endsWith("/index.html") || p === "/" || p.endsWith("/"));
       }
-    
+
       var SESSION_KEY = "zamat.session.user.v1";
-    
+
       function readSessionAny() {
         var auth = getAuthApi();
         if (auth && typeof auth.readSession === "function") {
@@ -995,7 +963,7 @@ const btnRegister = qs("#btnRegister", root);
         var obj = raw ? safeJSONParse(raw) : null;
         return obj && typeof obj === "object" ? obj : null;
       }
-    
+
       function isRegisteredSession(session) {
         var auth = getAuthApi();
         if (auth && typeof auth.isRegistered === "function") {
@@ -1016,9 +984,9 @@ const btnRegister = qs("#btnRegister", root);
         }
         auth.bindLogoutTrigger(button, nextHref, beforeLogout);
       }
-    
+
       var HOME_FIXED_DIR = null;
-    
+
       var AppPref = globalThis.AppPref || (globalThis.AppPref = Object.freeze({
         getLang: function () {
           try {
@@ -1036,11 +1004,11 @@ const btnRegister = qs("#btnRegister", root);
           return readStoredTheme();
         }
       }));
-    
+
       function applyTheme() {
         try { document.documentElement.classList.toggle("dark", AppPref.getTheme() === "dark"); } catch (_) {}
       }
-    
+
       function setTopbarDirAndLang(lang) {
         var dir = (lang === "ar") ? "rtl" : "ltr";
         var tb = qs(".z-topbar");
@@ -1049,28 +1017,25 @@ const btnRegister = qs("#btnRegister", root);
           tb.setAttribute("lang", lang);
         }
       }
-    
-      
-      
-      
+
       function applyShellLanguage(lang) {
         if (!lang) lang = "ar";
         var dir = (lang === "ar") ? "rtl" : "ltr";
-    
+
         document.documentElement.lang = lang;
-    
+
         if (isInfoPage()) {
           document.documentElement.dir = dir;
         } else if (HOME_FIXED_DIR) {
           document.documentElement.dir = HOME_FIXED_DIR;
         }
-    
+
         document.documentElement.classList.remove("lang-ar", "lang-en", "lang-fr");
         document.documentElement.classList.add("lang-" + lang);
-    
+
         setTopbarDirAndLang(lang);
         try { if (window.Modal && typeof window.Modal.setDir === "function") window.Modal.setDir(); } catch (_) {}
-    
+
         try {
           if (window.I18N && typeof window.I18N.apply === "function") {
             window.I18N.apply(document, lang);
@@ -1079,7 +1044,7 @@ const btnRegister = qs("#btnRegister", root);
             }
           }
         } catch (_) {}
-    
+
         syncFooterText(document);
         syncCompanyPublicLinks(document, lang);
         ensureMobileNavToggle(qs(".z-topbar"), lang);
@@ -1119,14 +1084,11 @@ const btnRegister = qs("#btnRegister", root);
               return;
             }
 
-            
             if (/^https?:\/\//i.test(href) || /^mailto:/i.test(href)) return;
             if (a.target && a.target !== "" && a.target !== "_self") return;
 
-            
             _navMarkInternal();
 
-            
 var cls = a.classList;
 var isHome = !!(cls && (cls.contains("z-nav-home") || cls.contains("z-nav-home-title")));
 if (isHome && shouldResume()) {
@@ -1135,11 +1097,9 @@ if (isHome && shouldResume()) {
   goToGame();
   return;
 }
-
           }, true);
         } catch (_) {}
 
-        
         try {
           if (document && !document._z_internalNavBound) {
             document._z_internalNavBound = true;
@@ -1156,12 +1116,6 @@ if (isHome && shouldResume()) {
           }
         } catch (_) {}
       }
-
-
-    
-      
-
-
 
       function normalizePublicLang(lang) {
         lang = String(lang || "").toLowerCase();
@@ -1211,7 +1165,7 @@ if (isHome && shouldResume()) {
       function getFooterText() {
         var year = new Date().getFullYear();
         if (window.I18N && typeof window.I18N.text === 'function') return window.I18N.text('pages.footer.text', { year: year });
-        return '© ' + year + ' TirisCode';
+        return '© ' + year + ' ' + (normalizePublicLang(AppPref.getLang()) === 'ar' ? 'تيرس كود' : 'TirisCode');
       }
 
       function syncFooterText(root) {
@@ -1288,7 +1242,7 @@ function buildTopbar() {
 
         var langMount = qs("#zTopbarLangMount", wrap);
         mountDesktopLanguageSelect(langMount, "zLangSel");
-    
+
         var p = pathLower();
         qsa("a", wrap).forEach(function (a) {
           var href = String(a.getAttribute("href") || "").toLowerCase();
@@ -1296,12 +1250,12 @@ function buildTopbar() {
             (p.endsWith("/index.html") && href.endsWith("/index.html"));
           if (isActive) a.classList.add("active");
         });
-    
+
         try { _navBindGuards(wrap, base); } catch (_) {}
 
         return wrap;
       }
-    
+
       function buildFooter() {
         var wrap = document.createElement("div");
         wrap.className = "z-footer-wrap";
@@ -1312,78 +1266,72 @@ function buildTopbar() {
         wrap.appendChild(footer);
         return wrap;
       }
-    
-      
-
 
       function ensureMobileNavToggle(topbarEl, lang) {
         if (!topbarEl) return;
-    
+
         var btn = qs(".z-nav-toggle", topbarEl);
         var nav = qs(".z-nav", topbarEl);
         if (!btn || !nav) return;
-    
+
         function setLabel() {
           try { btn.setAttribute("aria-label", window.I18N.translateArgs("aria.menu")); } catch (_) {}
         }
-    
+
         setLabel();
-    
+
         if (btn._z_bound) return;
         btn._z_bound = true;
-    
+
         function close() {
           topbarEl.classList.remove("is-nav-open");
           try { btn.setAttribute("aria-expanded", "false"); } catch (_) {}
         }
-    
+
         function toggle() {
           var open = !topbarEl.classList.contains("is-nav-open");
           if (open) topbarEl.classList.add("is-nav-open");
           else topbarEl.classList.remove("is-nav-open");
           try { btn.setAttribute("aria-expanded", open ? "true" : "false"); } catch (_) {}
         }
-    
+
         btn.addEventListener("click", function (e) {
           e.preventDefault();
           e.stopPropagation();
           toggle();
         });
-    
+
         qsa("a", nav).forEach(function (a) {
           a.addEventListener("click", function () { close(); });
         });
-    
+
         document.addEventListener("click", function (e) {
           if (!topbarEl.contains(e.target)) close();
         });
-    
+
         document.addEventListener("keydown", function (e) {
           if (e.key === "Escape") close();
         });
       }
-    
-      
-
 
       function wrapGameApplyLanguageIfNeeded() {
         if (isInfoPage()) return;
         if (typeof window.applyLanguage !== "function") return;
         if (window.applyLanguage._z_wrapped) return;
-    
+
         var original = window.applyLanguage;
-    
+
         function wrapped(lang) {
           try { AppPref.setLang(lang); } catch (_) {}
           try { original(lang); } catch (_) {}
-    
+
           if (HOME_FIXED_DIR) {
             try { document.documentElement.dir = HOME_FIXED_DIR; } catch (_) {}
           }
-    
+
           try { applyShellLanguage(lang); } catch (_) {}
         }
-    
+
         wrapped._z_wrapped = true;
         wrapped._z_original = original;
         window.applyLanguage = wrapped;
@@ -1402,18 +1350,14 @@ function buildTopbar() {
           }
         } catch (_) {}
       }
-    
-      
 
-
-      
       function updateAccountArea() {
         var area = qs("#zAccountArea");
         if (!area) return;
-    
+
         var loggedIn = hasSession();
         var base = getBaseHref();
-    
+
         if (!loggedIn) {
           if (isLoginPage()) {
             area.innerHTML = "";
@@ -1427,9 +1371,7 @@ function buildTopbar() {
           applyCurrentShellLanguage();
           return;
         }
-    
-        
-        
+
         area.innerHTML =
           '<div class="z-acc-desktop">' +
             '<button type="button" class="btn small secondary z-acc-menu-btn" id="zAccMenuBtn" aria-expanded="false" data-i18n-title="dashboard.title">' +
@@ -1444,7 +1386,7 @@ function buildTopbar() {
         var btn = qs("#zAccMenuBtn");
         var menu = qs("#zAccMenu");
         var logout = qs("#zAccLogout");
-    
+
         function closeMenu(){
           if (!menu) return;
           menu.hidden = true;
@@ -1456,7 +1398,7 @@ function buildTopbar() {
           menu.hidden = !open;
           if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
         }
-    
+
         if (btn && !btn._z_bound) {
           btn._z_bound = true;
           btn.addEventListener("click", function(e){
@@ -1468,10 +1410,10 @@ function buildTopbar() {
           });
         }
         if (logout) bindAccountLogout(logout, base + "/index.html", closeMenu);
-    
+
         applyCurrentShellLanguage();
       }
-    
+
       function ensureDesktopLoginTopbar() {
         if (!isLoginPage() || !document.body) return;
 
@@ -1488,26 +1430,25 @@ function buildTopbar() {
 
       function ensureShell() {
         applyTheme();
-    
+
         if (document.body && !document.body.classList.contains("z-page-body")) {
           document.body.classList.add("z-page-body");
         }
-    
-        
+
         try {
           if (isGamePage()) document.body.classList.add("z-game-page");
           else document.body.classList.remove("z-game-page");
         } catch (_) {}
-    
+
         var hideTopbar = false;
-    
+
         if (!hideTopbar) {
           document.body.classList.add("z-has-topbar");
         } else {
           document.body.classList.remove("z-has-topbar");
         }
         document.body.classList.add(isInfoPage() ? "z-info-page" : "z-home-page");
-    
+
         if (!hideTopbar) {
           if (!qs(".z-topbar")) {
             document.body.insertBefore(buildTopbar(), document.body.firstChild);
@@ -1515,20 +1456,18 @@ function buildTopbar() {
           updateAccountArea();
           ensureDesktopLoginTopbar();
         } else {
-          
           var ex = qs(".z-topbar");
           if (ex && ex.parentNode) ex.parentNode.removeChild(ex);
         }
-    
+
         if (!isInfoPage() && !HOME_FIXED_DIR) {
           HOME_FIXED_DIR = document.documentElement.getAttribute("dir") || "rtl";
         }
-    
+
         if (isInfoPage() && !isGamePage() && !qs(".z-footer-wrap")) {
           document.body.appendChild(buildFooter());
         }
-    
-        
+
         if (isGamePage()) {
           try {
             qsa(".z-footer-wrap").forEach(function (el) {
@@ -1536,13 +1475,13 @@ function buildTopbar() {
             });
           } catch (_) {}
         }
-    
+
         wrapGameApplyLanguageIfNeeded();
-    
+
         var lang = AppPref.getLang();
-    
+
         applyShellLanguage(lang);
-    
+
         var langSel = qs("#zLangSel");
 
         function setLang(v){
@@ -1559,17 +1498,14 @@ function buildTopbar() {
           setLang(v);
         });
       }
-    
-    
-      
+
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", ensureShell);
       } else {
         ensureShell();
       }
       try { window.addEventListener("pageshow", ensureDesktopLoginTopbar); } catch (_) {}
-    
-      
+
       window.ZShell = window.ZShell || {};
       window.ZShell.getLang = function () {
         try { return (AppPref && typeof AppPref.getLang === "function") ? AppPref.getLang() : "ar"; } catch (_) { return "ar"; }
@@ -1603,9 +1539,7 @@ function buildTopbar() {
         applyCurrentShellLanguage(lang);
       };
     })();
-
   }
   __z_init_pages_shell();
 })();
-
 })();

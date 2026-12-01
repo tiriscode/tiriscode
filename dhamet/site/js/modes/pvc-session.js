@@ -39,7 +39,6 @@
     return KEY_PVC;
   }
 
-
   const HISTORY_FORMAT = 'delta-v1';
 
   function packBoard(board) {

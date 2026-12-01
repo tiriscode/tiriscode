@@ -1,10 +1,6 @@
 (function (root) {
   'use strict';
 
-  function cancelledError() {
-    return new Error('ai_worker_cancelled');
-  }
-
   function unavailableError() {
     return new Error('ai_worker_unavailable');
   }

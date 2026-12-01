@@ -596,7 +596,6 @@ const Visual = (() => {
       } catch (_) {}
       drawStackedNumbers(ctx, __numLabels);
 
-
       for (const idx of S.crownQueue) {
         drawCrownPulse(ctx, idx);
       }
@@ -611,7 +610,6 @@ const Visual = (() => {
     } finally {
       S._activeCanvas = prevCv;
     }
-
   }
 
   function cellCenter(idx) {
@@ -646,11 +644,6 @@ const Visual = (() => {
       arrowStacks: S._arrowStacks || null,
       boardStyle:
         Game && Game.settings && Game.settings.boardStyle === "3d" ? "3d" : "2d",
-      requestRedraw: () => {
-        try {
-          draw();
-        } catch {}
-      },
       ...extra,
     };
   }
@@ -696,7 +689,6 @@ const Visual = (() => {
   return {
     draw,
     setSuspended,
-    getHighlightCells: () => S.highlightCells || [],
     setLastMove,
     setLastMovePath,
     clearPrevMove,
@@ -751,7 +743,6 @@ try {
   if (typeof window !== "undefined") window.Visual = Visual;
   if (typeof globalThis !== "undefined") globalThis.Visual = Visual;
 } catch (_) {}
-
 
 function _pvcFinalizeOnce(reason) {
   try {
@@ -1283,7 +1274,6 @@ const Input = {
         Game.lastMovedTo = toIdx;
         Visual.setLastMovePath(Game.lastMoveFrom, Game.lastMovePath);
 
-
         const caps = generateCapturesFrom(toIdx, valueAt(toIdx));
         if (caps.length === 0) {
           syncEndKillAvailability(true);
@@ -1303,7 +1293,6 @@ const Input = {
         Game.chainPos = null;
         Game.lastMovedTo = toIdx;
         Visual.setLastMove(fromIdx, toIdx);
-
 
         maybeQueueDeferredPromotion(toIdx);
         Turn.finishTurnAndSoufla();
@@ -1346,7 +1335,6 @@ function restoreCaptureContinuationVisualState() {
   Visual.draw();
   return true;
 }
-
 
 function syncEndKillAvailability(active) {
   CaptureTimerModule.syncEndKillAvailability(active);
@@ -1534,9 +1522,6 @@ const UI = {
     try {
       SessionGame.saveSoon();
     } catch {}
-  },
-  _setStatusWithPawn(txt, pawnSide) {
-    StatusViewModule.setStatusWithPawn(txt, pawnSide, { TOP, BOT });
   },
 
   updateStatus() {
@@ -2380,7 +2365,6 @@ async function souflaPressed() {
     }
   } catch (_) {}
 
-
   try {
     if (
       window.Online &&
@@ -2818,4 +2802,3 @@ function init() {
 window.addEventListener("load", () => {
   init();
 });
-

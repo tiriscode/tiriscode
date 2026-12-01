@@ -29,7 +29,7 @@
   --rgb-danger-800: 80 18 27;
   --rgb-azure-mid: 44 155 255;
   --rgb-azure-bright: 116 192 255;
-  --color-surface-inverse: rgb(var(--rgb-neutral-900));
+
   --color-on-dark: rgb(var(--rgb-white));
   --color-on-primary: rgb(var(--rgb-white));
   --color-on-accent: rgb(var(--rgb-white));
@@ -44,7 +44,7 @@
   --game-move-top: rgb(var(--rgb-secondary-600));
   --game-move-bottom: rgb(var(--rgb-light-primary-600));
   --game-capture: rgb(var(--rgb-gold-600));
-  --game-danger: rgb(var(--rgb-danger-500));
+
   --game-soufla-green: rgb(var(--rgb-success-600));
   --game-soufla-red: rgb(var(--rgb-danger-500));
   --board-point: rgb(var(--rgb-light-primary-500));
@@ -66,7 +66,7 @@
   --gradient-success: linear-gradient(135deg, rgb(var(--rgb-success-700)) 0%, rgb(var(--rgb-success-500)) 100%);
   --gradient-profile: linear-gradient(135deg, rgb(var(--rgb-light-primary-700)) 0%, rgb(var(--rgb-light-primary-500)) 58%, rgb(var(--rgb-secondary-500)) 100%);
   --gradient-action-sync: linear-gradient(145deg, rgb(var(--rgb-secondary-700)) 0%, rgb(var(--rgb-secondary-500)) 100%);
-  --gradient-action-soufla: linear-gradient(145deg, rgb(var(--rgb-gold-700)) 0%, rgb(var(--rgb-gold-600)) 56%, rgb(var(--rgb-danger-400)) 100%);
+
   --gradient-action-undo: linear-gradient(145deg, rgb(var(--rgb-gold-600)) 0%, rgb(var(--rgb-gold-500)) 100%);
   --gradient-action-settings: linear-gradient(145deg, rgb(var(--rgb-neutral-700)) 0%, rgb(var(--rgb-neutral-500)) 100%);
   --gradient-action-save: linear-gradient(145deg, rgb(var(--rgb-success-700)) 0%, rgb(var(--rgb-success-500)) 100%);
@@ -77,18 +77,16 @@
   --gradient-action-mic: linear-gradient(145deg, rgb(var(--rgb-danger-600)) 0%, rgb(var(--rgb-danger-400)) 100%);
   --gradient-action-danger: linear-gradient(145deg, rgb(var(--rgb-danger-600)) 0%, rgb(var(--rgb-danger-400)) 100%);
   --mode-card-text: rgb(var(--rgb-ink));
-  --mode-card-muted: rgb(var(--rgb-muted-ink));
+
   --mode-card-border: rgb(var(--rgb-white) / .74);
   --mode-card-glow: rgb(var(--rgb-white) / .40);
   --mode-icon-bg: rgb(var(--rgb-white) / .76);
   --mode-icon-border: rgb(var(--rgb-light-primary-400) / .24);
   --mode-icon-filter: none;
-  --mode-badge-bg: rgb(var(--rgb-white) / .84);
-  --mode-badge-text: rgb(var(--rgb-light-primary-700));
+
   --lobby-rooms-accent: rgb(var(--rgb-light-primary-500));
   --lobby-players-accent: rgb(var(--rgb-gold-500));
-  --row-room-badge-bg: rgb(var(--rgb-light-primary-500) / .12);
-  --row-room-badge-text: rgb(var(--rgb-light-primary-700));
+
   --row-player-badge-bg: rgb(var(--rgb-gold-500) / .18);
   --row-player-badge-text: rgb(var(--rgb-gold-800));
   --shadow-xs: 0 4px 12px rgb(var(--rgb-light-primary-700) / .06);
@@ -96,22 +94,16 @@
   --shadow-md-unified: 0 18px 42px rgb(var(--rgb-light-primary-700) / .15), 0 3px 10px rgb(var(--rgb-light-primary-700) / .05), inset 0 3px 0 rgb(var(--rgb-gold-500));
   --shadow-lg-unified: 0 28px 68px rgb(var(--rgb-light-primary-700) / .20), inset 0 3px 0 rgb(var(--rgb-gold-500));
   --shadow-primary: 0 18px 38px rgb(var(--rgb-light-primary-500) / .24);
-  --shadow-secondary: 0 16px 34px rgb(var(--rgb-secondary-600) / .20);
+
   --shadow-warning: 0 14px 30px rgb(var(--rgb-gold-700) / .18);
   --radius-card: 16px;
   --radius-control: 10px;
   --fs-title: 30px;
   --primary-green: var(--color-success);
   --primary-gold: var(--color-warning);
-  --primary-red: var(--color-danger);
-  --sand-beige: var(--color-bg-alt);
-  --desert-orange: var(--color-primary);
-  --desert-brown: var(--color-primary);
-  --sky-blue: var(--color-secondary);
-  --dark-blue: var(--color-surface-inverse);
-  --light-sand: var(--color-bg-alt);
+
   --bg: var(--color-bg);
-  --bg-soft: var(--color-bg-alt);
+
   --panel: var(--color-surface);
   --panel-weak: var(--color-surface-muted);
   --panel-strong: var(--color-surface-solid);
@@ -119,7 +111,7 @@
   --text-strong: var(--color-text-strong);
   --muted: var(--color-text-muted);
   --accent: var(--color-primary);
-  --accent-2: var(--color-secondary);
+
   --accent-soft: var(--color-primary-soft);
   --danger: var(--color-danger);
   --warn: var(--color-warning);
@@ -128,9 +120,7 @@
   --diag: var(--game-board-diag);
   --border: var(--color-border);
   --border-strong: var(--color-border-strong);
-  --arrow-green: var(--game-move-top);
-  --arrow-yellow: var(--game-capture);
-  --arrow-red: var(--game-danger);
+
   --shadow-sm: var(--shadow-sm-unified);
   --shadow: var(--shadow-md-unified);
   --shadow-lg: var(--shadow-lg-unified);
@@ -146,23 +136,23 @@
   --board-bg-start: var(--game-board-start);
   --board-bg-end: var(--game-board-end);
   --board-depth-shadow: rgb(var(--rgb-light-primary-700) / .20);
-  --surface-elev-1: var(--color-surface);
+
   --surface-elev-2: var(--color-surface-solid);
-  --surface-stroke: var(--color-border);
+
   --surface-stroke-strong: var(--color-border-strong);
   --icon-dark-bg: var(--color-surface-solid);
   --piece-shadow: rgb(3 14 48 / .32);
   --rgb-sand-50: 246 249 255;
   --rgb-sand-100: 234 241 252;
   --rgb-sand-200: 214 226 246;
-  --rgb-sand-300: 188 206 238;
+
   --rgb-light-primary-200: 200 220 250;
   --rgb-light-primary-300: 150 188 240;
   --rgb-light-primary-400: 44 120 225;
   --rgb-light-primary-500: 5 64 174;
   --rgb-light-primary-600: 4 48 140;
   --rgb-light-primary-700: 3 34 106;
-  --rgb-light-primary-800: 2 24 80;
+
   --rgb-primary-100: 230 240 255;
   --rgb-primary-200: 196 218 252;
   --rgb-primary-300: 140 186 250;
@@ -186,19 +176,19 @@
   --rgb-dark-border: 30 70 140;
   --rgb-dark-muted: 166 185 226;
   --color-bg: rgb(var(--rgb-sand-50));
-  --color-bg-alt: rgb(var(--rgb-sand-100));
+
   --color-surface: rgb(var(--rgb-white) / .94);
   --color-surface-solid: rgb(var(--rgb-white) / .99);
-  --color-surface-raised: rgb(var(--rgb-white));
+
   --color-surface-muted: rgb(var(--rgb-sand-100) / .92);
   --color-text: rgb(var(--rgb-ink));
   --color-text-strong: rgb(var(--rgb-ink));
   --color-text-muted: rgb(var(--rgb-muted-ink));
   --color-primary: rgb(var(--rgb-light-primary-500));
-  --color-primary-hover: rgb(var(--rgb-light-primary-600));
+
   --color-primary-soft: rgb(var(--rgb-light-primary-500) / .12);
   --color-secondary: rgb(var(--rgb-secondary-600));
-  --color-secondary-hover: rgb(var(--rgb-secondary-700));
+
   --color-secondary-soft: rgb(var(--rgb-secondary-500) / .13);
   --color-border: rgb(var(--rgb-light-primary-300) / .46);
   --color-border-strong: rgb(var(--rgb-light-primary-500) / .42);
@@ -238,7 +228,6 @@
 }
 
 :root.dark {
-  --color-surface-inverse: rgb(var(--rgb-primary-100));
   --color-success: rgb(var(--rgb-success-500));
   --color-success-soft: rgb(var(--rgb-success-500) / .16);
   --color-warning: rgb(var(--rgb-gold-500));
@@ -249,12 +238,12 @@
   --game-move-top: rgb(var(--rgb-secondary-400));
   --game-move-bottom: rgb(var(--rgb-primary-400));
   --game-capture: rgb(var(--rgb-gold-500));
-  --game-danger: rgb(var(--rgb-danger-400));
+
   --game-soufla-green: rgb(var(--rgb-success-500));
   --game-soufla-red: rgb(var(--rgb-danger-400));
   --gradient-profile: linear-gradient(135deg, rgb(var(--rgb-primary-700)) 0%, rgb(var(--rgb-primary-500)) 58%, rgb(var(--rgb-azure-mid)) 100%);
   --gradient-action-sync: linear-gradient(145deg, rgb(var(--rgb-secondary-700)) 0%, rgb(var(--rgb-secondary-400)) 100%);
-  --gradient-action-soufla: linear-gradient(145deg, rgb(var(--rgb-gold-700)) 0%, rgb(var(--rgb-gold-500)) 56%, rgb(var(--rgb-danger-400)) 100%);
+
   --gradient-action-undo: linear-gradient(145deg, rgb(var(--rgb-gold-700)) 0%, rgb(var(--rgb-gold-500)) 100%);
   --gradient-action-settings: linear-gradient(145deg, rgb(var(--rgb-neutral-700)) 0%, rgb(var(--rgb-neutral-500)) 100%);
   --gradient-action-save: linear-gradient(145deg, rgb(var(--rgb-success-700)) 0%, rgb(var(--rgb-success-500)) 100%);
@@ -265,18 +254,16 @@
   --gradient-action-mic: linear-gradient(145deg, rgb(var(--rgb-danger-600)) 0%, rgb(var(--rgb-danger-400)) 100%);
   --gradient-action-danger: linear-gradient(145deg, rgb(var(--rgb-danger-600)) 0%, rgb(var(--rgb-danger-400)) 100%);
   --mode-card-text: rgb(var(--rgb-white));
-  --mode-card-muted: rgb(var(--rgb-white) / .82);
+
   --mode-card-border: rgb(var(--rgb-white) / .22);
   --mode-card-glow: rgb(var(--rgb-white) / .12);
   --mode-icon-bg: rgb(var(--rgb-white) / .14);
   --mode-icon-border: rgb(var(--rgb-white) / .28);
   --mode-icon-filter: brightness(0) invert(1);
-  --mode-badge-bg: rgb(var(--rgb-white) / .14);
-  --mode-badge-text: rgb(var(--rgb-white));
+
   --lobby-rooms-accent: rgb(var(--rgb-primary-400));
   --lobby-players-accent: rgb(var(--rgb-gold-500));
-  --row-room-badge-bg: rgb(var(--rgb-primary-400) / .16);
-  --row-room-badge-text: rgb(var(--rgb-primary-100));
+
   --row-player-badge-bg: rgb(var(--rgb-gold-500) / .18);
   --row-player-badge-text: rgb(var(--rgb-gold-400));
   --shadow-xs: 0 4px 14px rgb(var(--rgb-black) / .22);
@@ -284,25 +271,25 @@
   --shadow-md-unified: 0 20px 48px rgb(var(--rgb-black) / .44), inset 0 3px 0 rgb(var(--rgb-gold-500) / .9);
   --shadow-lg-unified: 0 30px 76px rgb(var(--rgb-black) / .55), inset 0 3px 0 rgb(var(--rgb-gold-500) / .9);
   --shadow-primary: 0 16px 36px rgb(var(--rgb-primary-900) / .56);
-  --shadow-secondary: 0 16px 36px rgb(var(--rgb-black) / .44);
+
   --shadow-warning: 0 14px 32px rgb(var(--rgb-black) / .38);
   --btn-start: rgb(var(--rgb-primary-400));
   --btn-end: rgb(var(--rgb-azure-bright));
   --board-depth-shadow: rgb(var(--rgb-black) / .56);
   --color-bg: rgb(var(--rgb-primary-900));
-  --color-bg-alt: rgb(var(--rgb-dark-surface-alt));
+
   --color-surface: rgb(var(--rgb-dark-surface) / .95);
   --color-surface-solid: rgb(var(--rgb-dark-surface));
-  --color-surface-raised: rgb(var(--rgb-primary-800));
+
   --color-surface-muted: rgb(var(--rgb-primary-800) / .88);
   --color-text: rgb(var(--rgb-primary-100));
   --color-text-strong: rgb(var(--rgb-white));
   --color-text-muted: rgb(var(--rgb-dark-muted));
   --color-primary: rgb(var(--rgb-primary-300));
-  --color-primary-hover: rgb(var(--rgb-primary-200));
+
   --color-primary-soft: rgb(var(--rgb-primary-300) / .16);
   --color-secondary: rgb(var(--rgb-secondary-300));
-  --color-secondary-hover: rgb(var(--rgb-secondary-200));
+
   --color-secondary-soft: rgb(var(--rgb-secondary-300) / .16);
   --color-border: rgb(var(--rgb-dark-border) / .92);
   --color-border-strong: rgb(var(--rgb-primary-300) / .48);
@@ -673,10 +660,6 @@ button.ghost {
 .z-mode-card p {
   color: var(--mode-card-text) !important;
 }
-
-
-
-
 
 @media (min-width: 900px) {
   .z-mode-card.pvc {
@@ -1303,8 +1286,6 @@ body.z-mobile-on[data-mobile-page="game"] .z-mobile-game-controls-grid #btnLeave
   background: var(--gradient-game-control-danger) !important;
 }
 
-
-
 body.z-mobile-on[data-mobile-page="game"] .z-mobile-game-controls-grid .btn:not(#btnSoufla) .btn-text {
   display: none !important;
 }
@@ -1347,8 +1328,6 @@ body.z-game-page:not(.z-mobile-on) #btnSync.z-sync-issue {
   background: var(--gradient-game-control-danger) !important;
 }
 
-
-
 .z-auth-page #btnLogin,
 .z-auth-page #btnRegister,
 .z-auth-page #btnRecover,
@@ -1376,12 +1355,6 @@ body.z-game-page:not(.z-mobile-on) #btnSync.z-sync-issue {
   box-shadow: 0 0 0 4px rgb(28 159 92 / .15) !important;
 }
 
-.z-row-status-dot.is-busy,
-.z-player-row.is-busy .z-row-status-dot {
-  background: rgb(204 67 74) !important;
-  box-shadow: 0 0 0 4px rgb(204 67 74 / .14) !important;
-}
-
 body.z-mobile-on[data-mobile-page="game"] .z-mobile-game-controls-grid .btn,
 body.z-mobile-on[data-mobile-page="game"] .z-mobile-game-controls-grid .soufla-row .btn,
 body.z-mobile-on[data-mobile-page="game"] .z-mobile-game-controls-grid #btnSync,
@@ -1405,10 +1378,6 @@ body.z-mobile-on[data-mobile-orientation="portrait"][data-mobile-page="game"] .z
   padding: 0 !important;
   border-radius: 10px !important;
 }
-
-
-
-
 
 html.dark body.z-mobile-on .z-mobile-shell-btn img{
   filter: brightness(0) invert(1) drop-shadow(0 1px 2px rgb(var(--rgb-black) / .48)) !important;
@@ -1519,10 +1488,6 @@ html.dark body.z-mobile-on[data-mobile-page="dashboard"] .btn {
   overflow: visible;
 }
 
-
-
-
-
 html.dark .z-auth-foot,
 html.dark .z-auth-foot a,
 html.dark body.z-mobile-on .z-mobile-footer,
@@ -1579,20 +1544,10 @@ canvas#board {
   box-shadow: inset 0 0 0 1px rgb(var(--rgb-white) / .18), 0 14px 34px rgb(var(--rgb-primary-900) / .20) !important;
 }
 
-
-
-
-
-
-
-
-
 body.z-game-page .soufla-row .btn,
 body.z-mobile-on[data-mobile-page="game"] .z-mobile-game-controls-grid .soufla-row .btn {
   overflow: hidden !important;
 }
-
-
 
 .z-lobby-panel {
   padding-top: 0 !important;
@@ -1648,10 +1603,6 @@ html.dark body.z-mobile-on[data-mobile-page="auth"] .z-mobile-footer-rights a,
 html.dark body.z-mobile-on[data-mobile-page="auth"] .z-mobile-footer-nav a {
   color: rgb(var(--rgb-white)) !important;
 }
-
-
-
-
 
 html.dark body.z-mobile-on[data-mobile-page="mode"] .z-mode-card p {
   color: rgb(var(--rgb-white) / .88) !important;
@@ -1835,10 +1786,6 @@ html.dark .z-player-row .z-invite-btn:disabled {
   border-color: rgb(var(--rgb-danger-400) / .42) !important;
 }
 
-
-
-
-
 .z-lobby-panel .z-player-row .z-row-actions .z-invite-btn.is-invite-disabled:disabled,
 body.z-mobile-on[data-mobile-page="lobby"] .z-lobby-panel .z-player-row .z-row-actions .z-invite-btn.is-invite-disabled:disabled {
   opacity: 1 !important;
@@ -1913,7 +1860,6 @@ body.z-mobile-on[data-mobile-page="game"] .z-mobile-game-drawer .log {
   touch-action: pan-y;
   scrollbar-gutter: stable;
 }
-
 
 .timer-row,
 .timer-row .clock,

@@ -1,15 +1,9 @@
 :root {
   --primary-green: rgb(var(--rgb-success-600));
   --primary-gold: rgb(var(--rgb-gold-600));
-  --primary-red: rgb(var(--rgb-danger-500));
-  --sand-beige: rgb(var(--rgb-primary-200));
-  --desert-orange: rgb(var(--rgb-primary-500));
-  --desert-brown: rgb(var(--rgb-primary-500));
-  --sky-blue: rgb(var(--rgb-secondary-400));
-  --dark-blue: rgb(var(--rgb-primary-900));
-  --light-sand: rgb(var(--rgb-primary-200));
+
   --bg: rgb(var(--rgb-primary-200));
-  --bg-soft: rgb(var(--rgb-primary-200));
+
   --panel: rgb(var(--rgb-white) / .92);
   --panel-weak: rgb(var(--rgb-primary-200));
   --panel-strong: rgb(var(--rgb-white));
@@ -17,7 +11,7 @@
   --text-strong: rgb(var(--rgb-primary-900));
   --muted: rgb(var(--rgb-primary-500));
   --accent: rgb(var(--rgb-primary-500));
-  --accent-2: rgb(var(--rgb-secondary-500));
+
   --accent-soft: rgb(var(--rgb-primary-500) / .12);
   --danger: rgb(var(--rgb-danger-500));
   --warn: rgb(var(--rgb-gold-600));
@@ -26,9 +20,7 @@
   --diag: rgb(var(--rgb-primary-700));
   --border: rgb(var(--rgb-primary-200));
   --border-strong: rgb(var(--rgb-primary-300));
-  --arrow-green: rgb(var(--rgb-success-600));
-  --arrow-yellow: rgb(var(--rgb-gold-500));
-  --arrow-red: rgb(var(--rgb-danger-400));
+
   --shadow-sm: 0 10px 24px rgb(var(--rgb-primary-900) / .06);
   --shadow: 0 18px 44px rgb(var(--rgb-primary-900) / .08);
   --shadow-lg: 0 24px 60px rgb(var(--rgb-primary-900) / .12);
@@ -50,9 +42,9 @@
   --board-bg-start: rgb(var(--rgb-secondary-100));
   --board-bg-end: rgb(var(--rgb-primary-200));
   --board-depth-shadow: rgb(var(--rgb-primary-900) / .18);
-  --surface-elev-1: rgb(var(--rgb-white) / .78);
+
   --surface-elev-2: rgb(var(--rgb-white) / .92);
-  --surface-stroke: rgb(var(--rgb-primary-400) / .24);
+
   --surface-stroke-strong: rgb(var(--rgb-primary-500) / .34);
   --z-modal-backdrop: 2147483646;
   --z-modal: 2147483647;
@@ -63,7 +55,7 @@
 
 :root.dark {
   --bg: rgb(var(--rgb-primary-900));
-  --bg-soft: rgb(var(--rgb-primary-900));
+
   --panel: rgb(var(--rgb-primary-900) / .92);
   --panel-weak: rgb(var(--rgb-primary-900));
   --panel-strong: rgb(var(--rgb-primary-900));
@@ -71,7 +63,7 @@
   --text-strong: rgb(var(--rgb-primary-200));
   --muted: rgb(var(--rgb-primary-400));
   --accent: rgb(var(--rgb-primary-400));
-  --accent-2: rgb(var(--rgb-secondary-400));
+
   --accent-soft: rgb(var(--rgb-primary-400) / .18);
   --danger: rgb(var(--rgb-danger-400));
   --warn: rgb(var(--rgb-gold-500));
@@ -80,9 +72,7 @@
   --diag: rgb(var(--rgb-primary-200));
   --border: rgb(var(--rgb-primary-800));
   --border-strong: rgb(var(--rgb-primary-700));
-  --arrow-green: rgb(var(--rgb-success-500));
-  --arrow-yellow: rgb(var(--rgb-gold-500));
-  --arrow-red: rgb(var(--rgb-danger-400));
+
   --shadow-sm: 0 14px 28px rgb(var(--rgb-black) / .28);
   --shadow: 0 24px 58px rgb(var(--rgb-black) / .42);
   --shadow-lg: 0 32px 72px rgb(var(--rgb-black) / .52);
@@ -96,9 +86,9 @@
   --board-bg-start: rgb(var(--rgb-primary-900));
   --board-bg-end: rgb(var(--rgb-primary-900));
   --board-depth-shadow: rgb(var(--rgb-black) / .42);
-  --surface-elev-1: rgb(var(--rgb-primary-900) / .82);
+
   --surface-elev-2: rgb(var(--rgb-primary-900) / .94);
-  --surface-stroke: rgb(var(--rgb-primary-400) / .18);
+
   --surface-stroke-strong: rgb(var(--rgb-primary-400) / .28);
 }
 
@@ -280,7 +270,6 @@ html.dark .z-nav-toggle {
 body.z-game-page .z-footer-wrap,
 body.z-game-page footer,
 .mode-pvp .ai-level-box,
-.z-spectator .btn-grid,
 .z-spectator #btnEndOnline,
 .z-spectator #pvpVoiceBar,
 .z-spectator .soufla-row {
@@ -774,11 +763,6 @@ body[dir="rtl"] #aiLevelBox {
   text-align: center;
 }
 
-body.z-game-page .btn-grid .btn {
-  padding-top: 6px;
-  padding-bottom: 6px;
-}
-
 body.z-game-page:not(.z-mobile-on) .app {
   max-width: none;
   margin: 0;
@@ -803,16 +787,6 @@ body.z-game-page:not(.z-mobile-on) .side {
   height: 100%;
 }
 
-body.z-game-page:not(.z-mobile-on) .btn-grid {
-  gap: clamp(2px, 0.6vw, 4px) !important;
-  margin-top: clamp(2px, 0.6vw, 4px) !important;
-}
-
-body.z-game-page:not(.mode-pvp):not(.z-mobile-on) .btn-grid {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-}
-
-body.z-game-page:not(.mode-pvp):not(.z-mobile-on) .btn-grid .btn,
 .online-box .btn {
   width: 100%;
 }
@@ -1123,19 +1097,6 @@ body.z-game-page:not(.mode-pvp):not(.z-mobile-on) #btnNew {
   transform: translateY(-1px);
   background: rgb(var(--rgb-gold-600) / .08);
   box-shadow: none;
-}
-
-.btn[data-ico] {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.btn[data-ico]::before {
-  content: attr(data-ico);
-  display: inline-block;
-  margin-inline-end: 8px;
-  line-height: 1;
 }
 
 .btn.ghost:hover:not(:disabled) {
@@ -1898,12 +1859,6 @@ body[dir="rtl"] .settings-control {
   max-width: 100%;
 }
 
-.range-control .mono {
-  flex: 0 0 54px;
-  text-align: end;
-  font-weight: 800;
-}
-
 .settings-control .checkline {
   display: inline-flex;
   align-items: center;
@@ -1970,9 +1925,7 @@ body[dir="rtl"] .settings-control {
   .settings-control select {
     width: 100%;
   }
-  .range-control .mono {
-    flex-basis: 46px;
-  }
+
 }
 
 .modal.z-invite-modal #modalFooterButtons {
@@ -2067,10 +2020,6 @@ body.z-game-page:not(.z-mobile-on) .side::-webkit-scrollbar-thumb:hover {
 .z-notice-player-name {
   font-weight: 850;
   color: var(--text-strong);
-}
-
-.z-room-reconnecting .z-room-state {
-  color: var(--accent);
 }
 
 .z-room-owner-only {
@@ -2402,7 +2351,6 @@ html.z-mobile-preinit body * {
   padding: 14px;
 }
 
-
 body.z-game-page:not(.z-mobile-on) .side .btn .btn-ico,
 body.z-game-page:not(.z-mobile-on) .controls-box .btn .btn-ico {
   display: block;
@@ -2418,7 +2366,6 @@ body.z-game-page:not(.z-mobile-on) .controls-box .btn .btn-ico {
   filter: brightness(0) invert(1) drop-shadow(0 1px 1px rgb(var(--rgb-black) / .28));
   opacity: 1;
 }
-
 
 .directional-exit-icon {
   transform: none;

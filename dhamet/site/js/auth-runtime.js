@@ -280,8 +280,6 @@
   });
   window.DhametAuth = window.CloudflareAuth;
 
-
-
   handleResetTokenFromUrl();
   try {
     var raw = localStorage.getItem('dhamet.cf.user.v1');

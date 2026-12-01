@@ -30,7 +30,6 @@
     return Date.now();
   }
 
-
   function opponent(side) {
     return side === TOP ? BOT : TOP;
   }
@@ -1009,7 +1008,6 @@
     return count;
   }
 
-
   function trapPromotionOrderingAdjustment(pos, move, ctx) {
     const from = Number(move && move.from);
     const to = moveDestination(move);
@@ -1446,7 +1444,6 @@
     });
   }
 
-
   function exactTTRecord(pos, minDepth) {
     const entry = TT.get(hashPosition(pos), verificationKey(pos));
     if (!entry || entry.bound !== 'exact' || entry.depth < Math.max(0, minDepth | 0)) return null;
@@ -1841,7 +1838,6 @@
     });
   }
 
-
   function analyzePenalty(input, pending, rememberedPlan) {
     const analysisStarted = nowMs();
     const penaltyOptions = pending && Array.isArray(pending.options) ? pending.options : [];
@@ -2122,7 +2118,6 @@
     let thinking = false;
     let scheduled = false;
     let timer = null;
-    let lastAnalysis = null;
     let scheduledEpochToken = null;
     let failureSignature = '';
     let failureCount = 0;
@@ -2250,7 +2245,6 @@
         if (coordinator && taskToken && !coordinator.isCurrent(taskToken)) return;
         if (root.DhametMatchMode && typeof root.DhametMatchMode.isPvC === 'function' && !root.DhametMatchMode.isPvC()) return;
         if (signature !== positionSignature()) return;
-        lastAnalysis = analysis;
         executeMove(analysis.move);
         if (typeof PvCResultRecorder !== 'undefined' && PvCResultRecorder) PvCResultRecorder.noteComputerLevel(analysis.aiLevel);
         failureSignature = '';
@@ -2352,8 +2346,6 @@
       scheduleMove,
       cancelScheduledMove,
       pickSouflaDecision,
-      _lastAnalysis: () => lastAnalysis,
-      _debug: () => ({ version: ENGINE_VERSION, ttSize: TT.map.size, ttGeneration: TT.generation }),
     });
   }
 

@@ -362,7 +362,6 @@ body.z-mobile-on .z-mobile-shell-btn img {
   display: block;
 }
 
-
 body.z-mobile-on .z-mobile-shell-menu {
   position: fixed;
   top: calc(100% + 6px);
@@ -1129,7 +1128,6 @@ body.z-mobile-on[data-mobile-page="mode"] .z-mode-ico img {
   width: 38px;
   height: 38px;
 }
-
 
 body.z-mobile-on .z-lobby-inner,
 body.z-mobile-on .z-lobby-panel {
@@ -2533,8 +2531,6 @@ body.z-mobile-on[data-mobile-orientation="portrait"][data-mobile-page="game"]
   min-height: 44px;
 }
 
-
-
 body.z-mobile-on[data-mobile-orientation="landscape"][data-mobile-page="mode"]
   .z-page-inner,
 body.z-mobile-on[data-mobile-orientation="landscape"][data-mobile-page="lobby"]
@@ -2624,8 +2620,6 @@ body.z-mobile-on[data-mobile-page="game"] .z-mobile-game-controls-grid .sync-iss
   border-radius: 12px;
   font-size: 10px;
 }
-
-
 
 body.z-mobile-on[data-mobile-page="game"]
   .z-mobile-game-controls-grid
@@ -3017,8 +3011,6 @@ body.z-mobile-on[data-mobile-orientation="landscape"][data-mobile-page="game"]
   min-height: 44px;
 }
 
-
-
 body.z-mobile-on[data-mobile-orientation="landscape"][data-mobile-page="game"]
   .z-mobile-game-drawer {
   position: relative;
@@ -3143,10 +3135,6 @@ body.z-mobile-on[data-mobile-page="game"]
   .btn:hover:not(:disabled) {
   border-color: transparent !important;
 }
-
-
-
-
 
 body.z-mobile-on[data-mobile-page="game"] .z-mobile-game-controls-grid #btnSync.z-sync-issue {
   border-color: rgb(var(--rgb-danger-700) / .55) !important;
@@ -3366,14 +3354,6 @@ body.z-mobile-on[data-mobile-page="lobby"] .z-row-actions .btn {
   padding-inline: 9px;
 }
 
-body.z-mobile-on[data-mobile-page="lobby"] .z-lobby-list.rooms .z-row-sub {
-  display: flex;
-}
-
-body.z-mobile-on[data-mobile-page="lobby"] .z-lobby-list.rooms .z-room-meta {
-  margin-top: 3px;
-}
-
 body.z-mobile-on[data-mobile-page="game"] .z-mobile-game-controls-grid .btn,
 body.z-mobile-on[data-mobile-page="game"] .z-mobile-game-controls-grid .soufla-row .btn {
   position: relative;
@@ -3406,8 +3386,6 @@ body.z-mobile-on[data-mobile-page="game"] .z-mobile-game-controls-grid .btn .btn
   color: inherit;
   max-width: 100%;
 }
-
-
 
 body.z-mobile-on[data-mobile-page="game"] .z-mobile-game-controls-grid #btnSync,
 body.z-mobile-on[data-mobile-page="game"] .z-mobile-game-controls-grid #btnRefreshLocal {
@@ -3475,8 +3453,6 @@ body.z-mobile-on[data-mobile-orientation="landscape"][data-mobile-page="game"] .
   border-radius: 18px;
   padding-block: 6px !important;
 }
-
-
 
 body.z-mobile-on[data-mobile-orientation="landscape"][data-mobile-page="game"] .z-mobile-game-controls-grid .btn .btn-text {
   font-size: 9px;
@@ -3575,8 +3551,6 @@ body.z-mobile-on[data-mobile-page="game"] .z-mobile-game-controls-grid .soufla-r
   background: linear-gradient(145deg, rgb(var(--rgb-light-primary-700)) 0%, rgb(var(--rgb-light-primary-500)) 58%, rgb(var(--rgb-secondary-500)) 100%) !important;
 }
 
-
-
 body.z-mobile-on[data-mobile-page="game"] .z-mobile-game-controls-grid .btn .btn-text {
   font-size: 9px;
   letter-spacing: -.01em;
@@ -3607,8 +3581,6 @@ body.z-mobile-on[data-mobile-orientation="portrait"][data-mobile-page="game"] .z
 body.z-mobile-on[data-mobile-orientation="portrait"][data-mobile-page="game"] .z-mobile-game-controls-grid .soufla-row {
   min-height: 52px;
 }
-
-
 
 body.z-mobile-on[data-mobile-orientation="landscape"][data-mobile-page="game"] .z-mobile-game-controls-grid .btn,
 body.z-mobile-on[data-mobile-orientation="landscape"][data-mobile-page="game"] .z-mobile-game-controls-grid .soufla-row {
@@ -3756,8 +3728,6 @@ body.z-mobile-on[data-mobile-orientation="landscape"][data-mobile-page="auth"] .
 body.z-mobile-on[data-mobile-orientation="landscape"][data-mobile-page="auth"] .z-auth-brand-copy p {
   font-size: clamp(11px, 2vw, 15px);
 }
-
-
 
 body.z-mobile-on[data-mobile-page="game"] .z-mobile-game-controls-grid .btn .btn-ico,
 body.z-mobile-on[data-mobile-page="game"] .z-mobile-game-controls-grid .soufla-row .btn .btn-ico {

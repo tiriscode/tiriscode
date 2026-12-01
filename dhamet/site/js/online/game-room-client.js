@@ -122,7 +122,6 @@
     });
   }
 
-
   function createSouflaDecisionPayload(payload) {
     var src = payload && typeof payload === 'object' ? payload : {};
     var normalized = null;
@@ -188,7 +187,6 @@
     return fetchJson('/dhamet/api/game/end', createMatchEndPayload(payload));
   }
 
-
   function createLobbyInvitePayload(payload) {
     var src = payload && typeof payload === 'object' ? payload : {};
     var normalized = null;
@@ -231,7 +229,6 @@
   function respondLobbyInvite(payload) {
     return fetchJson('/dhamet/api/lobby/invite', createLobbyInviteResponsePayload(payload));
   }
-
 
   function createSpectatorPayload(payload) {
     var src = payload && typeof payload === 'object' ? payload : {};
@@ -294,7 +291,6 @@
     return fetchJson('/dhamet/api/lobby/pulse', createAppPulsePayload(payload));
   }
 
-
   function readLobbyView(payload) {
     var src = payload && typeof payload === 'object' ? payload : {};
     return fetchJson('/dhamet/api/lobby/view', {
@@ -305,7 +301,6 @@
       outgoingGameIds: Array.isArray(src.outgoingGameIds) ? src.outgoingGameIds.slice(0, 12) : [],
     });
   }
-
 
   function createChatPayload(payload) {
     var src = payload && typeof payload === 'object' ? payload : {};
@@ -331,7 +326,6 @@
   function commitChatRead(payload) {
     return fetchJson('/dhamet/api/game/chat', createChatPayload(Object.assign({}, payload || {}, { kind: 'read' })));
   }
-
 
   function createRtcPayload(payload) {
     var src = payload && typeof payload === 'object' ? payload : {};
@@ -380,7 +374,6 @@
   function commitRtcAcks(payload) {
     return commitRtc(Object.assign({}, payload || {}, { kind: 'acks-batch' }));
   }
-
 
   function officialWsUrl(path, gameId) {
     var proto = location.protocol === 'https:' ? 'wss:' : 'ws:';

@@ -59,8 +59,6 @@ const KING = DhametRulesShared.KING;
 
 const N_CELLS = BOARD_N * BOARD_N;
 const ACTION_ENDCHAIN = N_CELLS * N_CELLS;
-const ACTION_SOUFLA_REMOVE = ACTION_ENDCHAIN + 1;
-const ACTION_SOUFLA_FORCE = ACTION_ENDCHAIN + 2;
 const N_ACTIONS = ACTION_ENDCHAIN + 3;
 
 const APP_BASE_PATH = (() => {
@@ -847,7 +845,6 @@ const Turn = {
     Game.inChain = false;
     Game.chainPos = null;
 
-
     if (pending) {
       if (window.Online?.isActive) {
         try {
@@ -975,8 +972,6 @@ const Turn = {
   },
 };
 try { if (typeof window !== "undefined") window.Turn = Turn; } catch (_) {}
-
-
 
 function serializeSouflaPending(pending) {
   if (!pending || typeof pending !== "object") return null;
@@ -1624,7 +1619,6 @@ function applySouflaDecision(requestedDecision, pending) {
       armSouflaFXPersistence(-pending.penalizer);
       if (Game.player !== pending.penalizer) switchPlayer();
     } else {
-
       restoreSnapshotSilent(pending.turnStartSnapshot);
       if (
         pending.lastMoveFrom != null &&
@@ -1909,7 +1903,6 @@ function scheduleComputerMoveIfNeeded() {
   return false;
 }
 
-
 function resumePendingGameWorkAfterRestore() {
   try {
     if (window.DhametMatchMode && typeof DhametMatchMode.isPvC === "function" && !DhametMatchMode.isPvC()) return false;
@@ -1934,7 +1927,6 @@ function resumePendingGameWorkAfterRestore() {
     return true;
   } catch (_) { return false; }
 }
-
 
 const PvCResultRecorder = (() => {
   let current = null;
@@ -2167,31 +2159,10 @@ if (typeof window !== "undefined") window.AI = AI;
 
       const DhametDOMShared = window.DhametDOM || {};
       const qs = DhametDOMShared.qs || ((sel, root = document) => root.querySelector(sel));
-      const qsa = DhametDOMShared.qsa || ((sel, root = document) => Array.from(root.querySelectorAll(sel)));
       const nowHHMMSS = DhametDOMShared.nowHHMMSS || (() => {
         const d = new Date();
         return d.toLocaleTimeString("en-GB", { hour12: false });
       });
-      const popup = (msg, title = window.I18N.text("modals.notice", null, currentGameLang) || "تنبيه") => {
-        const okLabel = window.I18N.text("actions.ok", null, currentGameLang) || "حسناً";
-        if (DhametDOMShared.popup) {
-          return DhametDOMShared.popup(msg, title, { Modal: window.Modal, okLabel });
-        }
-        const div = document.createElement("div");
-        div.style.whiteSpace = "pre-wrap";
-        div.textContent = String(msg ?? "");
-        Modal.open({
-          title,
-          body: div,
-          buttons: [
-            {
-              label: okLabel,
-              className: "primary",
-              onClick: () => Modal.close(),
-            },
-          ],
-        });
-      };
       const fmtHHMMSS = DhametDOMShared.fmtHHMMSS || ((ts) => {
         try {
           const d = new Date(ts);
@@ -2209,7 +2180,6 @@ if (typeof window !== "undefined") window.AI = AI;
             _events: [],
           }
         : (() => {
-
         const events = [];
         const MAX = 500;
 
@@ -2934,7 +2904,6 @@ if (typeof window !== "undefined") window.AI = AI;
         gamePreferences.setLang(lang);
       }
       try { window.applyLanguage = applyLanguage; } catch (_) {}
-
 
       function sideLabel(side) {
         try {

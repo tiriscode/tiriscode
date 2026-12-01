@@ -116,7 +116,6 @@ export function createLobbyRouteHandlers(deps) {
     return Number(PresencePolicy.appPulseSlowInitialMs || 0) || 2 * 60 * 1000;
   }
 
-
   function gamePlayerUids(game) {
     const players = game && game.players && typeof game.players === 'object' ? game.players : {};
     const white = players.white && players.white.uid ? cleanString(players.white.uid, 160) : '';
@@ -531,7 +530,6 @@ export function createLobbyRouteHandlers(deps) {
     return json({ ok: true, committed: true, gameId, inviteKey });
   }
 
-
   async function spectator(request, env) {
     const session = await requireSession(env, request);
     const body = await requestBody(request);
@@ -601,8 +599,6 @@ export function createLobbyRouteHandlers(deps) {
       game: committed.data.game || null,
     });
   }
-
-
 
   function mapActivePlayerRooms(roomList) {
     const out = Object.create(null);
@@ -971,8 +967,6 @@ export function createLobbyRouteHandlers(deps) {
       throw error;
     }
   }
-
-
 
   async function live(request, env) {
     const session = await requireSession(env, request);

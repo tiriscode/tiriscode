@@ -70,7 +70,6 @@
     return false;
   }
 
-
   function navigationIsBackForward() {
     try {
       var entries = performance && typeof performance.getEntriesByType === 'function'
@@ -1319,7 +1318,6 @@ if (!icon) {
     if (inner) inner.style.direction = 'ltr';
   }
 
-
   function ensureDashboardSummaryTable() {
     if (pageType() !== 'dashboard') return;
     var summary = qs('.z-dash-summary');
@@ -1450,7 +1448,6 @@ function refreshMobileText() {
     refreshDashboardSummaryText();
     ensureLobbyHead();
   }
-
 
   function clearPreinitState() {
     try {

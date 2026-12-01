@@ -731,7 +731,6 @@
     ctx.restore();
   }
 
-
   var api = Object.freeze({
     diagLinesFromSegments: diagLinesFromSegments,
     drawGrid: drawGrid,

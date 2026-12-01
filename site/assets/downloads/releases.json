@@ -7,7 +7,7 @@
       "version": "2.2.1",
       "version_code": 221,
       "min_sdk": 26,
-      "package": "com.ouglsoft.zadalmuslim",
+      "package": "com.tiriscode.zadalmuslim",
       "updated": "",
       "size": "",
       "sha256": ""
@@ -19,7 +19,7 @@
       "version": "1.16.3",
       "version_code": 42,
       "min_sdk": 23,
-      "package": "com.ouglsoft.nouakchottcadastre",
+      "package": "com.tiriscode.nouakchottcadastre",
       "updated": "",
       "size": "",
       "sha256": ""
@@ -31,7 +31,7 @@
       "version": "2.3.1",
       "version_code": 231,
       "min_sdk": 26,
-      "package": "com.ouglsoft.almoathenshinqiti",
+      "package": "com.tiriscode.almoathenshinqiti",
       "updated": "",
       "size": "",
       "sha256": ""
@@ -55,10 +55,10 @@
       "version": "1.2.15",
       "version_code": 135,
       "min_sdk": 23,
-      "package": "com.ouglsoft.safetospend",
+      "package": "com.tiriscode.safetospend",
       "updated": "",
-      "size": "1.71 MB",
-      "sha256": "40aabc1aa6e575d37937fad069181d65b48177da4fd47d0ec89880324bbdd0bc"
+      "size": "",
+      "sha256": ""
     }
   }
 }

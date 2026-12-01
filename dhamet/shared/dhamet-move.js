@@ -47,7 +47,6 @@
     return from == null || to == null ? [] : [{ from, to, capture: false, jumped: null }];
   }
 
-
   function stepsFromMove(move) {
     const m = move && typeof move === 'object' ? move : {};
     const from0 = validIndex(m.from);
@@ -187,7 +186,6 @@
       logEntry: src.logEntry,
     });
   }
-
 
   function normalizeGameRoomMovePayload(payload) {
     const src = payload && typeof payload === 'object' ? payload : {};

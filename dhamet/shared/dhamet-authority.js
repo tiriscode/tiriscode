@@ -157,7 +157,6 @@
     });
   }
 
-
   function getSouflaPendingFromGame(game, normalizedRecord) {
     const rawGameSoufla = game && game.soufla && typeof game.soufla === 'object' ? game.soufla : null;
     const normalizedSoufla = normalizedRecord && normalizedRecord.soufla && typeof normalizedRecord.soufla === 'object'
@@ -409,7 +408,6 @@
     };
   }
 
-
   function normalizeControlPayload(payload) {
     return Control.normalizeControlPayload(payload);
   }
@@ -562,8 +560,6 @@
     });
     return { ok: true, committed: true, game: nextGame, moveIndex: mi, ply: prev.ply, undoRequest: null, events: ev ? [ev] : [] };
   }
-
-
 
   function normalizeMatchEndPayload(payload) {
     return MatchEnd.normalizeMatchEndPayload(payload);

@@ -10,7 +10,6 @@ const outDir = path.join(root, '.deploy', 'site');
 
 const dhametPublishedEntries = new Set(['index.html', 'assets', 'css', 'js', 'pages']);
 
-
 function readDhametBuild() {
   const packageJsonPath = path.join(root, 'package.json');
   try {

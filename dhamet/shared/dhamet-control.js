@@ -87,7 +87,6 @@
     };
   }
 
-
   function isMandatoryOpeningSnapshot(snapshot) {
     const snap = snapshot && typeof snapshot === 'object' ? snapshot : null;
     if (!snap || !snap.forcedEnabled) return false;

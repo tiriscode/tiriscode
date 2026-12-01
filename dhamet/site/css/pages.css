@@ -2,14 +2,10 @@
   --z-topbar-h: 40px;
   --z-info-side-w: 200px;
   --z-page-max: 1400px;
-  --z-title-sand: rgb(var(--rgb-gold-400));
+
   --z-mode-card-fixed-w: clamp(280px, 30vw, 360px);
   --z-mode-card-fixed-h: clamp(200px, 32vh, 280px);
   --z-lobby-card-fixed-w: clamp(300px, 32vw, 520px);
-}
-
-html.dark {
-  --z-title-sand: rgb(var(--rgb-gold-700));
 }
 
 body.z-page-body {
@@ -869,9 +865,6 @@ html.dark .z-lobby-panel::after {
   border-color: rgb(var(--rgb-primary-500) / .24);
 }
 
-
-
-
 .z-mode-ico {
   display: grid;
   place-items: center;
@@ -1305,12 +1298,6 @@ html.dark .z-footer {
   color: var(--muted);
 }
 
-.z-start-play-wrap .z-start-play-btn {
-  width: 100%;
-  justify-content: center;
-  text-decoration: none;
-}
-
 .z-dashboard-page .z-acc-btn {
   color: rgb(var(--rgb-white)) !important;
 }
@@ -1332,17 +1319,6 @@ html.dark .z-dash-summary-card {
   background: rgb(var(--rgb-primary-900) / .74);
 }
 
-.z-dash-summary-card.is-action {
-  cursor: pointer;
-}
-
-.z-dash-summary-card.is-action:hover,
-.z-dash-summary-card.is-action:focus-visible {
-  border-color: rgb(var(--rgb-primary-500) / .48);
-  box-shadow: 0 0 0 3px rgb(var(--rgb-primary-500) / .14), var(--shadow-sm);
-  outline: none;
-}
-
 .z-icon-grid {
   max-height: none;
   overflow: visible;
@@ -1360,15 +1336,6 @@ html.dark .z-dash-summary-card {
 }
 
 .modal.z-edit-icon-modal .z-icon-grid {
-  max-height: none;
-  overflow: visible;
-}
-
-.modal.z-leaderboard-modal .modal-body {
-  overflow-y: auto;
-}
-
-.modal.z-leaderboard-modal .z-leaderboard-list {
   max-height: none;
   overflow: visible;
 }
@@ -1493,8 +1460,6 @@ html.dark .z-auth-seo-card a {
   box-shadow: 0 0 0 4px var(--color-success-soft);
 }
 
-.z-row-status-dot.is-busy,
-.z-player-row.is-busy .z-row-status-dot,
 .z-room-row.is-reconnecting .z-row-status-dot {
   background: var(--color-danger);
   box-shadow: 0 0 0 4px var(--color-danger-soft);

@@ -42,7 +42,6 @@
     roomListOrphanTtlMs: 5 * 60 * 1000,
     opponentAbsenceMs: 2 * 60 * 1000,
 
-
     lobbyHeartbeatMs: 30 * 1000,
     lobbyTtlMs: 180 * 1000,
     gameHeartbeatMs: 20 * 1000,
@@ -57,7 +56,6 @@
   const cleanString = Utils.cleanStringTrim;
   const cleanDisplay = Utils.cleanDisplayText || Utils.cleanText;
   const nowMs = Utils.nowMs;
-
 
   function normalizePresencePayload(payload) {
     const src = payload && typeof payload === 'object' ? payload : {};
@@ -121,8 +119,6 @@
     out.clientPulseId = cleanString(src.clientPulseId || src.clientActionId, 160);
     return out;
   }
-
-
 
   function playerAcceptsInvites(player) {
     if (!player || typeof player !== 'object') return true;

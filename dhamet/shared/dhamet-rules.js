@@ -280,7 +280,6 @@
     return true;
   }
 
-
   const COMPACT_NEXT = Array.from({ length: N_CELLS }, () => new Int16Array(DIRS_ALL.length).fill(-1));
   for (let cellIdx = 0; cellIdx < N_CELLS; cellIdx++) {
     const [r, c] = rc(cellIdx);

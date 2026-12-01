@@ -61,12 +61,6 @@
 /ar/products/safe-to-spend.html /ar/products/safe-to-spend/ 301
 /fr/products/safe-to-spend /fr/products/safe-to-spend/ 301
 /fr/products/safe-to-spend.html /fr/products/safe-to-spend/ 301
-/products/ougl-budget /en/products/safe-to-spend/ 301
-/products/ougl-budget.html /en/products/safe-to-spend/ 301
-/ar/products/ougl-budget /ar/products/safe-to-spend/ 301
-/ar/products/ougl-budget.html /ar/products/safe-to-spend/ 301
-/fr/products/ougl-budget /fr/products/safe-to-spend/ 301
-/fr/products/ougl-budget.html /fr/products/safe-to-spend/ 301
 /legal/dhamet/privacy-policy /en/legal/dhamet/privacy-policy/ 301
 /legal/dhamet/privacy-policy.html /en/legal/dhamet/privacy-policy/ 301
 /legal/dhamet/ar/privacy-policy /ar/legal/dhamet/privacy-policy/ 301
@@ -121,8 +115,6 @@
 /legal/safe-to-spend/ar/terms-of-use.html /ar/legal/safe-to-spend/terms-of-use/ 301
 /legal/safe-to-spend/fr/terms-of-use /fr/legal/safe-to-spend/terms-of-use/ 301
 /legal/safe-to-spend/fr/terms-of-use.html /fr/legal/safe-to-spend/terms-of-use/ 301
-/legal/ougl-budget /en/legal/safe-to-spend/terms-of-use/ 301
-/legal/ougl-budget/* /en/legal/safe-to-spend/terms-of-use/ 301
 /pages /en/ 301
 /pages/ /en/ 301
 /ar/pages /ar/ 301
@@ -133,7 +125,6 @@
 /products/ /en/products/ 301
 /legal /en/legal/ 301
 /legal/ /en/legal/ 301
-/download/ougl-budget /download/safe-to-spend 301
 /download/safe-to-spend /assets/downloads/apps/safe-to-spend.apk 302
 /download/zad-al-muslim /assets/downloads/apps/zad-al-muslim.apk 302
 /download/almoathen-shinqiti /assets/downloads/apps/almoathen-shinqiti.apk 302

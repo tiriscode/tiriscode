@@ -7,7 +7,6 @@
     return Array.prototype.slice.call((root || document).querySelectorAll(sel));
   };
 
-
   async function updateOfficialProfilePatch(patch) {
     if (window.CloudflareAuth && typeof window.CloudflareAuth.updateProfile === "function") {
       return await window.CloudflareAuth.updateProfile(patch || {});
@@ -248,7 +247,6 @@
       showDashboardResultKey("auth.msgNetwork", "error");
     }
   }
-
 
   function createFormBody(className) {
     const body = document.createElement("div");

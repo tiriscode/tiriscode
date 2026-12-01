@@ -506,7 +506,6 @@
     } catch (e) {}
   }
 
-
   function ensureCloudflareAuth() {
     if (auth) return true;
     try {
@@ -1330,7 +1329,6 @@
 
     _lastAcceptsInvites: true,
 
-
     _lastLobbyPresenceWriteAt: 0,
 
     _lastLobbyPresencePayload: null,
@@ -1369,7 +1367,6 @@
 
     _isApplyingRemote: false,
 
-
     _awaitingLocalCommit: false,
 
     _expectedMoveIndex: null,
@@ -1387,7 +1384,6 @@
     _souflaCommitInFlight: null,
 
     _outboxReplayAttemptId: null,
-
 
     _viewHooksInstalled: false,
 
@@ -1444,7 +1440,6 @@
     _localDisplayLogEvents: [],
 
     _displayLogGameId: "",
-
 
     _selfConnected: true,
 
@@ -1598,14 +1593,14 @@
           try {
             if (this._reconnectRecoveryBound) return;
             this._reconnectRecoveryBound = true;
-    
+
             window.addEventListener("offline", () => {
               try {
                 if (!this.isActive) return;
                 this._noteReconnectLoss("browser");
               } catch (e) {}
             });
-    
+
             window.addEventListener("online", () => {
               try {
                 this._handleReconnectRecovery();
@@ -1630,17 +1625,17 @@
             if (!this.isActive || !this.gameRef) return "none";
             const now = nowTs();
             if (this._autoReconnectActionAt && now - this._autoReconnectActionAt < 500) return "none";
-    
+
             const starts = [];
             if (this._browserOfflineSince) starts.push(Number(this._browserOfflineSince) || 0);
             if (this._gameDisconnectedAt) starts.push(Number(this._gameDisconnectedAt) || 0);
             this._browserOfflineSince = null;
             this._gameDisconnectedAt = null;
-    
+
             const base = starts.filter((v) => v > 0).sort((a, b) => a - b)[0] || 0;
             const downtimeMs = base ? Math.max(0, now - base) : 0;
             if (!downtimeMs) return "none";
-    
+
             this._autoReconnectActionAt = now;
             const reconnectGameId = String(this.gameId || "");
             try {
@@ -1734,12 +1729,10 @@
           }
         },
 
-
     _getKnownActivePlayerRoomId: function () {
           const gid = String(this.gameId || this._presenceRoomId || "").trim();
           return gid || "";
         },
-
 
     _rememberPresenceWrite: function (kind, payload) {
           try {
@@ -1756,7 +1749,6 @@
             }
           } catch (e) {}
         },
-
 
     _rememberUnifiedPulseReason: function (reason) {
           try {
@@ -1955,7 +1947,6 @@
           } catch (e) { return true; }
         },
 
-
     _getUnifiedAppStatePulseInterval: function () {
           try {
             if (!this._isUnifiedPeriodicPulsePage || !this._isUnifiedPeriodicPulsePage()) return 0;
@@ -2070,8 +2061,6 @@
           return payload;
         },
 
-
-
     _makeCompatSnapshot: function (value) {
           return {
             val: function () {
@@ -2160,7 +2149,6 @@
             return false;
           }
         },
-
 
     _applyPulseNotifications: async function (notifications) {
           try {
@@ -2735,7 +2723,6 @@
           } catch (e) {
             return false;
           }
-
           }).call(this);
           this._presenceInitPromise = initPromise;
           try {
@@ -2767,7 +2754,7 @@
           try {
             if (this._lifecycleBound) return;
             this._lifecycleBound = true;
-    
+
             let cleanupSent = false;
             const cleanup = () => {
               if (cleanupSent) return;
@@ -2786,7 +2773,7 @@
                 this._stopPresenceHeartbeat();
               } catch (e) {}
             };
-    
+
             window.addEventListener("pagehide", cleanup, { capture: true });
             window.addEventListener("beforeunload", cleanup, { capture: true });
             window.addEventListener("pageshow", (event) => {
@@ -2816,16 +2803,16 @@
             }
             const user = auth && auth.currentUser;
             if (!user) return;
-    
+
             this.myUid = user.uid;
-    
+
             if (this._invitesPassiveOn) return;
             this._invitesPassiveOn = true;
-    
+
             if (typeof this._listenInvites === "function") {
               this._listenInvites({ deferPulse });
             }
-    
+
             try {
               if (typeof this._startOutgoingInviteWatches === "function")
                 this._startOutgoingInviteWatches();
@@ -2848,16 +2835,6 @@
             this._restoreInviteToggleFromCache && this._restoreInviteToggleFromCache();
           } catch (e) {}
           return false;
-        },
-
-    _unbindInvitePreferenceListener: function () {
-          try {
-            if (this._invitePreferenceRef && this._invitePreferenceCb) {
-              this._invitePreferenceRef.off("value", this._invitePreferenceCb);
-            }
-          } catch (e) {}
-          this._invitePreferenceRef = null;
-          this._invitePreferenceCb = null;
         },
 
     _setAcceptsInvites: async function (enabled) {
@@ -3290,24 +3267,6 @@
           } catch (e) {}
         },
 
-    _stopOutgoingInviteWatches: function () {
-          try {
-            if (this._outInviteWatchTimer) clearInterval(this._outInviteWatchTimer);
-          } catch (e) {}
-          this._outInviteWatchTimer = null;
-          try {
-            const m = this._outInviteWatchMap || {};
-            for (const gid of Object.keys(m)) {
-              const w = m[gid];
-              try {
-                if (w && w.ref && w.cb) w.ref.off("value", w.cb);
-              } catch (e) {}
-            }
-          } catch (e) {}
-          this._outInviteWatchMap = {};
-          this._outInviteWatchStarted = false;
-        },
-
     _refreshOutgoingInviteWatches: function () {
           try {
             const now = nowTs();
@@ -3366,7 +3325,6 @@
           return true;
         },
 
-
     _goToGameAsPlayer: function (gameId) {
           try {
             const gid = String(gameId || "").trim();
@@ -3408,7 +3366,7 @@
             const createdAt = Number(inv.createdAt || 0) || 0;
             const expiresAt = Number(inv.expiresAt || 0) || (createdAt ? createdAt + INVITE_TTL_MS : 0);
             if (expiresAt && nowTs() >= expiresAt) return { ok: false };
-    
+
             return { ok: true, invite: inv, game: null };
           } catch (e) {
             return { ok: false };
@@ -3444,7 +3402,7 @@
               showOnlineNotice(window.I18N.translateArgs("status.onlineInitFail"));
               return;
             }
-    
+
             const validated = await this._validateInviteBeforeAccept(inv);
             if (!validated || !validated.ok) {
               try {
@@ -3453,7 +3411,7 @@
               showOnlineNotice(window.I18N.translateArgs("online.inviteInvalidated"));
               return;
             }
-    
+
             inv = validated.invite || inv;
             const gameId = inv.gameId;
             let accepted = null;
@@ -3495,11 +3453,11 @@
               this._lastGameUserActivityAt = nowTs();
               this._rememberUnifiedPulseReason && this._rememberUnifiedPulseReason("accept-invite");
             } catch (e) {}
-    
+
             try {
               this._discardLocalInvitesOnEnterMatch();
             } catch (e) {}
-    
+
             this._goToGameAsPlayer(gameId);
           } catch (err) {
             handleDbError(err, window.I18N.translateArgs("online.inviteInvalidated"), { ctx: "invite.join" });
@@ -3556,6 +3514,5 @@
     if (window.__ZAMAT_ONLINE_FULL_LOADED__) return;
     try { Online._restoreInviteToggleFromCache(); } catch (_) {}
     try { Online.initInvitesPassive(); } catch (_) {}
-
   });
 })();

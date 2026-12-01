@@ -724,7 +724,6 @@ export class RealtimeObject {
     return this._socketAuthorizedAgainstRoot(sess, this.root || {});
   }
 
-
   _snapshotForPaths(paths) {
     const list = Array.isArray(paths) ? paths : [paths];
     if (list.some((path) => !cleanPath(path || ''))) return clone(this.root || {});
@@ -798,7 +797,6 @@ export class RealtimeObject {
     game.appliedClientActions = ledger;
     return game;
   }
-
 
   _consumeBurst(key, limit, windowMs) {
     const k = String(key || '').slice(0, 240);
@@ -1067,7 +1065,6 @@ export class RealtimeObject {
     return uniqueChanged;
   }
 
-
   _gamePlayerSide(game, uid) {
     uid = String(uid || '');
     const players = game && game.players ? game.players : {};
@@ -1086,8 +1083,6 @@ export class RealtimeObject {
     game.log.push(clone(entry));
     if (game.log.length > 80) game.log = game.log.slice(-80);
   }
-
-
 
   _setGameRecord(gameId, game) {
     const path = 'games/' + cleanPath(gameId);
@@ -1569,8 +1564,6 @@ export class RealtimeObject {
     return new Response(null, { status: 101, webSocket: client });
   }
 
-
-
   async _removeAppPresence(body) {
     const uid = cleanPath(body && body.uid || '');
     if (!uid) return json({ ok: false, error: 'presence/missing-uid' }, 400);
@@ -1850,8 +1843,6 @@ export class RealtimeObject {
       game,
     });
   }
-
-
 
   async _runGameLifecycleCleanup(gameId, options = {}) {
     const gid = cleanPath(gameId);
@@ -2210,7 +2201,6 @@ export class RealtimeObject {
     return json({ ok: true, committed: true, kind, gameId, signalId: ids[ids.length - 1] || null, signalIds: ids, signalCount: ids.length, pruned: pruned.removedCount || 0 });
   }
 
-
   _chatMessageId(uid) {
     return 'cf_' + String(now()).padStart(13, '0') + '_' + String(uid || 'u').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 16) + '_' + randomToken(8);
   }
@@ -2294,8 +2284,6 @@ export class RealtimeObject {
       pruned: pruned.removedCount || 0,
     });
   }
-
-
 
   async _cleanupDeletedUser(body) {
     const uid = String((body && body.uid) || '').trim();
@@ -2430,7 +2418,6 @@ export class RealtimeObject {
     });
   }
 
-
   async _persistCommittedGame(gameId, path, game, beforeRoot) {
     const gid = cleanPath(gameId);
     const changed = [path];
@@ -2523,7 +2510,6 @@ export class RealtimeObject {
     return json({ ok: true, committed: true, game, moveIndex: reduced.moveIndex || game.moveIndex || 0, ply: reduced.ply || game.ply || 0 });
   }
 
-
   async _commitGameControl(body) {
     const limited = this._limitGameAction(body, 'control', 12, 10 * 1000);
     if (limited) return limited;
@@ -2586,8 +2572,6 @@ export class RealtimeObject {
     await this._broadcast([path], beforeRoot);
     return json({ ok: true, committed: true, game, moveIndex: reduced.moveIndex || game.moveIndex || 0, ply: reduced.ply || game.ply || 0, controlOnly: !!reduced.controlOnly });
   }
-
-
 
   async _commitGameEnd(body) {
     const limited = this._limitGameAction(body, 'end', 4, 10 * 1000);
@@ -3817,7 +3801,6 @@ export class RealtimeObject {
     }
     return payloads;
   }
-
 
   async _handleSocketGone(ws) {
     const sess = this.sessions.get(ws) || null;

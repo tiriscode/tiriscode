@@ -85,8 +85,6 @@ export function createGameRouteHandlers(deps) {
     return json(data, forwarded.status || 200);
   }
 
-
-
   const CLIENT_TRUTH_KEYS = new Set([
     'state', 'snapshot', 'board', 'boards', 'states',
     'winner', 'result', 'status', 'turn', 'nextTurn', 'ply', 'moveIndex',
@@ -118,8 +116,6 @@ export function createGameRouteHandlers(deps) {
     return bad('client truth fields are not accepted by official GameRoom endpoints', 400, 'game/client-truth-field-rejected');
   }
 
-
-
   async function ensureOfficialPvpResult(env, gameId, triggerKind) {
     const gid = cleanPath(gameId || '');
     if (!gid) return { ok: true, skipped: true, reason: 'missing-game-id' };
@@ -138,9 +134,6 @@ export function createGameRouteHandlers(deps) {
       return { ok: true, pending: true, reason: 'stats/pending-retry' };
     }
   }
-
-
-
 
   async function move(request, env, ctx) {
     const session = await requireSession(env, request);
@@ -217,7 +210,6 @@ export function createGameRouteHandlers(deps) {
   async function live(request, env) {
     return openOfficialGameSocket(request, env, '/api/game/live', 'live');
   }
-
 
   return Object.freeze({
     move,
