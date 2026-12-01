@@ -32,4 +32,4 @@ jobs:
         run: npm ci
 
       - name: Prepare and deploy Pages
-        run: env -u GITHUB_REF_NAME CLOUDFLARE_PAGES_BRANCH=main npm run deploy:pages
+        run: npm run deploy:pages
