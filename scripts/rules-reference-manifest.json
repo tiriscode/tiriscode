@@ -1,0 +1,42 @@
+{
+  "source": "primary-application-shared-rules",
+  "files": {
+    "dhamet-utils.js": {
+      "sha256": "d7d13ebde7997c4fd0c4e52e90ace5331d921a6a083c610a95a7b48a80271b9c",
+      "bytes": 2563
+    },
+    "dhamet-rules.js": {
+      "sha256": "f4e446c5495a2aacab19632e4dc9bf3dcd417bbefd636bc557e112448d0ccea6",
+      "bytes": 55434
+    },
+    "dhamet-state.js": {
+      "sha256": "e88d305383266f8801532e4e397633e286194bd4a1f0e1566fc75c703b8758fd",
+      "bytes": 13463
+    },
+    "dhamet-turn-resolution.js": {
+      "sha256": "b7c4684c2f9f07ef5c6196945fb6cad55b1d1fc0c9c56a81cf02da75a518f2a0",
+      "bytes": 4719
+    },
+    "dhamet-move.js": {
+      "sha256": "d2b8ae890ed7af5f5646f45d6513ea876847e15276084469a86a0afeec937dd7",
+      "bytes": 9461
+    },
+    "dhamet-soufla.js": {
+      "sha256": "e8171e7c8f093ed36b49fac1643773554fd8fbb8749fea5eecb46167d395e4a0",
+      "bytes": 6873
+    },
+    "dhamet-control.js": {
+      "sha256": "a3953f179786082f9362bd773ad56b3273c928afca059d2c2b20f9dfcdb454f9",
+      "bytes": 8942
+    },
+    "dhamet-result.js": {
+      "sha256": "0f0eca63cb165b7d6ccf91068165e2d6f9ea7f447a3bab246df47ab09e94bef4",
+      "bytes": 4026
+    },
+    "dhamet-match-end.js": {
+      "sha256": "47fc86f0c720d164d9e7aafddc9bfda7c7e565bb8a8572fc2236f5bb76ba8391",
+      "bytes": 12002
+    }
+  },
+  "reference": "tiriscode-main"
+}

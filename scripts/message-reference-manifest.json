@@ -1,0 +1,53 @@
+{
+  "languages": [
+    "ar",
+    "en",
+    "fr"
+  ],
+  "onlineOnlyLeafCount": 256,
+  "allowedExtraKeys": [
+    "online.errors.joinFailed",
+    "buttons.home",
+    "online.inviteRejected"
+  ],
+  "necessaryChangedKeys": [
+    "status.onlineInitHelp",
+    "online.permissionDenied",
+    "online.errors.authRequired",
+    "online.errors.inviteWriteDenied"
+  ],
+  "primaryModuleHashes": {
+    "js/modal.js": "6a86f9949bc492dcc6cfb2d55186c696b7335163c73da2615b961691edbfcf20",
+    "js/ui/dropdown-view.js": "a80dacc42f2c715d575097bd9f9ee5512f22a4a4b7c6cc84b2727131df68add7",
+    "js/ui/soufla-view.js": "ac96306d507d1d20f1656f934073672025698325e529fa6443b47bce1dc2f20a"
+  },
+  "bannedLegacyKeys": [
+    "modals.gameOver.drawTitle",
+    "modals.gameOver.drawBody",
+    "modals.gameOver.winBody",
+    "modals.gameOver.loseBody",
+    "buttons.endOnline",
+    "pvp.chat.open",
+    "pvp.chat.send",
+    "pvp.voice.failedBody",
+    "online.pvpEndTitle",
+    "online.matchEndedReason.absent",
+    "online.status.vsComputer",
+    "settings.aiCapture",
+    "settings.aiIgnoreRate",
+    "settings.aiIgnoreHint",
+    "settings.aiLevel",
+    "settings.thinkTime",
+    "settings.evalNoise",
+    "settings.moveMistake",
+    "settings.mandatory",
+    "settings.random",
+    "soufla.cpu.startedFromPart",
+    "players.computer",
+    "dashboard.vsComputer",
+    "status.win",
+    "status.draw",
+    "status.lose"
+  ],
+  "reference": "approved-online-only-v34"
+}
